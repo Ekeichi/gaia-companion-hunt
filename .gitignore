@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Généré : jeux de données reproductibles depuis les graines du code
+*_data.pkl
+*_data.npz
+campaign_data.npz
+
+# Données Gaia DR4 (91 Mo) -- récupérables par dr4_fetch.py
+dr4_epochs/
+
+# Clones de dépôts tiers (ne pas redistribuer)
+epochalypse/
+ExoPlanetLab/
+
+# Résultats volumineux mais non essentiels
+nulls10k_data.pkl
+nulls10k_data.npz
+nulls_new_data.pkl
+injections_new_data.pkl
+
+# Système
+.DS_Store
+*.log

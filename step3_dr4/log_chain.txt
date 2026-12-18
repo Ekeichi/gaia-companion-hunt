@@ -1,0 +1,70 @@
+=== chain start Tue Dec 15 00:15:34 CET 2026 ===
+nulls finished Tue Dec 15 15:49:33 CET 2026
+================================================================================================
+NULL RECALIBRATION -- CORRECTED SEARCH (search2_v1), n = 10000
+================================================================================================
+
+  VOID, for comparison -- the previous run used the OLD search
+  (log-uniform period grid, no eccentricity refinement):
+      1002 nulls, median 12.4, p99 23.3, p99.9 25.8, max 26.0
+  Those numbers describe a different statistic and are not reusable.
+
+  THIS run (corrected search, frequency-uniform grid, joint e/M0 refine):
+      mean      15.447
+      median    14.937
+      sd         4.629
+      max       38.796
+
+      p50        14.937
+      p90        21.476
+      p99        28.717
+      p99.9      35.390
+      p99.99     37.598
+
+  FPR at candidate thresholds, with EXACT 95% Clopper-Pearson intervals
+
+       thr  k above         FPR      95% lo      95% hi  1 FP per N stars
+  ----------------------------------------------------------------------------
+        20     1529   1.529e-01    1.46e-01    1.60e-01                 7
+        25      343   3.430e-02    3.08e-02    3.81e-02                29
+        30       62   6.200e-03    4.76e-03    7.94e-03               161
+        35       11   1.100e-03    5.49e-04    1.97e-03               909
+        40        0   0.000e+00    0.00e+00    3.69e-04             > 1e5
+        50        0   0.000e+00    0.00e+00    3.69e-04             > 1e5
+        60        0   0.000e+00    0.00e+00    3.69e-04             > 1e5
+        80        0   0.000e+00    0.00e+00    3.69e-04             > 1e5
+       100        0   0.000e+00    0.00e+00    3.69e-04             > 1e5
+
+  Smallest RESOLVABLE false-positive rate with n = 10000: 1.00e-04
+  Highest observed null value: 38.796
+  A threshold above that is an extrapolation and is NOT quoted.
+
+  REMINDER (Claude, previous review point 5): the DEFINITIVE threshold must
+  come from REAL DR4 stars, not from these synthetic nulls.  This run
+  characterises the statistic; it does not freeze a threshold.
+
+written: nulls_new_report.txt
+null analysis done Tue Dec 15 15:49:37 CET 2026
+phase 1: 840 injections over 3 templates
+phase 1 done 4s
+injections phase1 done Tue Dec 15 15:49:45 CET 2026
+phase 2: 840 injections on 8 workers
+  200/840 (1138s, 0.18/s)
+  400/840 (2151s, 0.19/s)
+  600/840 (3187s, 0.19/s)
+  800/840 (4287s, 0.19/s)
+phase 2 done 4480s
+injections phase2 done Tue Dec 15 17:04:25 CET 2026
+==========================================================================================
+RECOVERY (period within 10%) vs injected SNR and period
+==========================================================================================
+     SNR         0         0         1         2         4         8        16      ALL
+     5.0       33%       40%        0%      100%       11%       18%       25%      28%
+     8.0       46%       30%       20%       62%       53%        0%        6%      30%
+    12.0       83%       56%       59%       81%       59%       10%       14%      51%
+    20.0       96%       83%       71%       92%       75%       14%       14%      65%
+    40.0      100%       96%       96%       96%       96%       21%        4%      72%
+
+  '%' = fraction with dchi2 > 25 (the OLD threshold, for reference
+  only -- the new threshold is not frozen yet) AND period within 10%.
+=== chain end Tue Dec 15 17:04:25 CET 2026 ===

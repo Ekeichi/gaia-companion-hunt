@@ -1,0 +1,6 @@
+logging in ...
+  logged in OK
+    job: https://gea.esac.esa.int/tap-server/tap/async/4dbe5ebd-f8a9-11f1-a306-bc97e148b76b-O
+    phase=PENDING  (0s)
+    ERROR: <?xml version="1.0" encoding="UTF-8"?>
+

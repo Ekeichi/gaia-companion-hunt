@@ -1,0 +1,153 @@
+login OK
+  band   1 1.000e+16:   0 (total     0, 13s)
+  band   2 1.100e+17:   0 (total     0, 26s)
+  band   3 2.100e+17:   7 (total     7, 51s)
+  band   4 3.100e+17:  58 (total    65, 67s)
+  band   5 4.100e+17:  60 (total   125, 74s)
+  band   6 5.100e+17:  58 (total   183, 84s)
+  band   7 6.100e+17:   0 (total   183, 98s)
+  band   8 7.100e+17:   4 (total   187, 104s)
+  band   9 8.100e+17:  13 (total   200, 114s)
+  band  10 9.100e+17:   9 (total   209, 123s)
+  band  11 1.010e+18:  60 (total   269, 127s)
+  band  12 1.110e+18:  11 (total   280, 135s)
+  band  13 1.210e+18:  60 (total   340, 142s)
+  band  14 1.310e+18:   5 (total   345, 146s)
+  band  15 1.410e+18:  34 (total   379, 160s)
+  band  16 1.510e+18:  30 (total   409, 166s)
+  band  17 1.610e+18:   1 (total   410, 171s)
+  band  18 1.710e+18:  14 (total   424, 181s)
+  band  19 1.810e+18:  60 (total   484, 196s)
+  band  20 1.910e+18:  60 (total   544, 201s)
+  band  21 2.010e+18:  60 (total   604, 211s)
+  band  22 2.110e+18:   1 (total   605, 222s)
+  band  23 2.210e+18:   0 (total   605, 234s)
+  band  24 2.310e+18:   0 (total   605, 237s)
+  band  25 2.410e+18:   0 (total   605, 241s)
+  band  26 2.510e+18:   1 (total   606, 248s)
+  band  27 2.610e+18:   0 (total   606, 254s)
+  band  28 2.710e+18:   0 (total   606, 260s)
+  band  29 2.810e+18:   2 (total   608, 269s)
+  band  30 2.910e+18:  60 (total   668, 284s)
+  band  31 3.010e+18:  22 (total   690, 302s)
+  band  32 3.110e+18:   5 (total   695, 308s)
+  band  33 3.210e+18:   1 (total   696, 314s)
+  band  34 3.310e+18:   1 (total   697, 319s)
+  band  35 3.410e+18:   3 (total   700, 337s)
+  band  36 3.510e+18:   1 (total   701, 347s)
+  band  37 3.610e+18:   0 (total   701, 358s)
+  band  38 3.710e+18:   0 (total   701, 363s)
+  band  39 3.810e+18:   0 (total   701, 369s)
+  band  40 3.910e+18:   0 (total   701, 373s)
+    retry 1/1: HTTP Error 408: 408
+  band  41: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band  42: FAIL RuntimeError
+  band  43 4.210e+18:   7 (total   708, 552s)
+  band  44 4.310e+18:  15 (total   723, 563s)
+  band  45 4.410e+18:  26 (total   749, 600s)
+  band  46 4.510e+18:  60 (total   809, 609s)
+  band  47 4.610e+18:   0 (total   809, 619s)
+  band  48 4.710e+18:   1 (total   810, 624s)
+  band  49 4.810e+18:  26 (total   836, 643s)
+  band  50 4.910e+18:  54 (total   890, 652s)
+  band  51 5.010e+18:  46 (total   936, 656s)
+  band  52 5.110e+18:   3 (total   939, 663s)
+  band  53 5.210e+18:   3 (total   942, 684s)
+  band  54 5.310e+18:  60 (total  1002, 698s)
+  band  55 5.410e+18:  60 (total  1062, 730s)
+  band  56 5.510e+18:  60 (total  1122, 739s)
+  band  57 5.610e+18:  60 (total  1182, 742s)
+  band  58 5.710e+18:  60 (total  1242, 753s)
+  band  59 5.810e+18:  60 (total  1302, 823s)
+    retry 1/1: HTTP Error 408: 408
+  band  60: FAIL RuntimeError
+  band  61 6.010e+18:  60 (total  1362, 913s)
+  band  62 6.110e+18:  36 (total  1398, 921s)
+  band  63 6.210e+18:   0 (total  1398, 927s)
+  band  64 6.310e+18:  27 (total  1425, 933s)
+  band  65 6.410e+18:  60 (total  1485, 940s)
+  band  66 6.510e+18:  17 (total  1502, 948s)
+  band  67 6.610e+18:   8 (total  1510, 971s)
+  band  68 6.710e+18:   2 (total  1512, 995s)
+  band  69 6.810e+18:   1 (total  1513, 1011s)
+  band  70 6.910e+18:   0 (total  1513, 1015s)
+  band  71 7.010e+18:   0 (total  1513, 1017s)
+  band  72 7.110e+18:   0 (total  1513, 1024s)
+  band  73 7.210e+18:   0 (total  1513, 1032s)
+  band  74 7.310e+18:   0 (total  1513, 1035s)
+  band  75 7.410e+18:   0 (total  1513, 1038s)
+  band  76 7.510e+18:   0 (total  1513, 1039s)
+  band  77 7.610e+18:   0 (total  1513, 1041s)
+  band  78 7.710e+18:   0 (total  1513, 1043s)
+  band  79 7.810e+18:   0 (total  1513, 1044s)
+  band  80 7.910e+18:   0 (total  1513, 1047s)
+  band  81 8.010e+18:   0 (total  1513, 1050s)
+  band  82 8.110e+18:   0 (total  1513, 1052s)
+  band  83 8.210e+18:   0 (total  1513, 1065s)
+  band  84 8.310e+18:   0 (total  1513, 1068s)
+  band  85 8.410e+18:   0 (total  1513, 1079s)
+  band  86 8.510e+18:   0 (total  1513, 1083s)
+  band  87 8.610e+18:   0 (total  1513, 1089s)
+  band  88 8.710e+18:   0 (total  1513, 1100s)
+  band  89 8.810e+18:   0 (total  1513, 1101s)
+  band  90 8.910e+18:   0 (total  1513, 1102s)
+  band  91 9.010e+18:   0 (total  1513, 1103s)
+  band  92 9.110e+18:   0 (total  1513, 1105s)
+  band  93 9.210e+18:   0 (total  1513, 1106s)
+    retry 1/1: HTTP Error 408: 408
+  band  94: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band  95: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band  96: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band  97: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band  98: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band  99: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 100: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 101: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 102: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 103: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 104: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 105: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 106: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 107: FAIL RuntimeError
+    retry 1/1: HTTP Error 503: Service Unavailable
+  band 108: FAIL RuntimeError
+    retry 1/1: HTTP Error 503: Service Unavailable
+  band 109: FAIL RuntimeError
+    retry 1/1: HTTP Error 503: Service Unavailable
+  band 110: FAIL RuntimeError
+    retry 1/1: HTTP Error 401: 401
+  band 111: FAIL RuntimeError
+    retry 1/1: The read operation timed out
+  band 112: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 113: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 114: FAIL RuntimeError
+    retry 1/1: The read operation timed out
+  band 115: FAIL RuntimeError
+    retry 1/1: The read operation timed out
+  band 116: FAIL RuntimeError
+    retry 1/1: The read operation timed out
+  band 117: FAIL RuntimeError
+    retry 1/1: The read operation timed out
+  band 118: FAIL RuntimeError
+    retry 1/1: The read operation timed out
+  band 119: FAIL RuntimeError
+    retry 1/1: HTTP Error 408: 408
+  band 120: FAIL RuntimeError
+
+DONE 1513 rows in 3438s -> /Users/antoine/gaia_hunt/mine/dr4_null.csv

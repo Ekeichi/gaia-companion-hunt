@@ -1,0 +1,49 @@
+============================================================================================
+CLAUDE'S POINT 2 -- IS THE PERIOD GRID FINE ENOUGH?
+============================================================================================
+
+  peak width in frequency        ~ 1/baseline = 0.1818 /yr
+  required step (>= 5 pts/peak) dnu <= 0.0364 /yr
+
+  NOTE: the range must COVER the published period of the test
+  cases -- HD 114762 has P = 83.9 d = 0.230 yr, so the earlier
+  P_min = 0.25 yr EXCLUDED it.  Now P_min = 0.100 yr (36.6 d).
+
+  NEW grid (uniform in nu): 275 points, dnu = 0.0364 /yr  -> 5.0 pts/peak  OK
+      P range 0.100 .. 40.00 yr
+
+  OLD grid (uniform in log P): 150 points
+      dnu ranges 0.0010 .. 0.3941 /yr
+      at the SHORT-period end dnu = 0.3941 /yr -> only 0.5 pts/peak
+      60 of 149 intervals are TOO COARSE (40.3 %)
+
+  VERDICT: Claude was right. The old grid is fine above P ~ 1 yr
+  and up to ~2x too coarse below it. The new grid is uniform in nu
+  and satisfies the criterion everywhere by construction.
+
+  -> using 275 period points
+
+============================================================================================
+B. SYNTHETIC -- inject a known orbit into a CLEAN star and recover it
+============================================================================================
+
+  host: source 435469040545191680  G=13.97  N=649  transits=74
+
+                    injected    P_rec(d)     P_pub   e_rec  e_inj    a0_rec   a0_inj      dchi2  ok?
+               HD114762-like       84.22     83.90   0.190  0.300    0.1486   0.1200      104.4  YES
+             HD114762-strong       83.95     83.90   0.262  0.300    1.0169   1.0000     5755.2  YES
+                 Gaia-4-like      576.54    571.30   0.486  0.338    0.3265   0.3120      563.5  YES
+                   eccentric     1190.76   1200.00   0.693  0.700    1.5243   1.5000     5189.6  YES
+
+============================================================================================
+C. REAL -- the two published orbits with P well INSIDE the baseline
+============================================================================================
+
+                  source        name    P_rec(d)     P_pub   ratio   e_rec    a0_rec   a0_pub      dchi2
+     1457486023639239296      Gaia-4      578.89    571.30   1.013   0.415    0.2551   0.3120     1734.5
+     3937211745905473024   HD 114762       83.84     83.90   0.999   0.306    1.8499        ?    53470.4
+     4318465066420528000    Gaia BH3     3842.89   4235.86   0.907   0.710   25.3609  27.3040  3677242.5
+
+  NB: BH3's period EXCEEDS the 5.5 yr baseline, so a poor astrometric
+  period there is EXPECTED (Claude's point). HD 114762 and Gaia-4 are the
+  real tests: both have P well inside the baseline.

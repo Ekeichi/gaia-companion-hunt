@@ -1,0 +1,39 @@
+{
+ "statistic": "max dchi2 over (P,e,M0) grid: 5-param null vs 9-param Keplerian",
+ "grid": {
+  "n_periods": 150,
+  "n_ecc": 5,
+  "n_m0": 6,
+  "period_range_yr": [
+   0.25,
+   40.0
+  ]
+ },
+ "period_tolerance": 0.2,
+ "epoch_source": "ESA Gaia DR4 prerelease epoch astrometry (12 sources, shipped in epochalypse)",
+ "injection_engine": "epochalypse.astrometry.simulate_along_scan (jaxoplanet + DR3 noise model)",
+ "n_null": 1002,
+ "n_inj": 1260,
+ "null_percentiles": {
+  "p50": 12.396379357103228,
+  "p90": 18.071323148340696,
+  "p99": 23.316299744577258,
+  "p99.9": 25.754995690883295
+ },
+ "null_max": 25.98400651676252,
+ "gumbel": {
+  "mu": 11.085390740234104,
+  "beta": 3.0357108976870473
+ },
+ "extrapolated_thresholds": {
+  "1e-2": 25.05011387894641,
+  "1e-3 (empirical)": 25.754995690883295,
+  "1e-4": 39.04516958697985,
+  "1e-5": 46.035288859899026,
+  "1e-6": 53.02528518021333,
+  "1e-7": 60.01526920762279
+ },
+ "FROZEN_THRESHOLD": 25.0,
+ "frozen_at": "Step 3, before any candidate data was examined",
+ "caveat": "epochalypse SNR metric divides by (1+(P/T)^2); at fixed SNR the injected amplitude varies 5.7x over P=0.5..12 yr, so completeness is reported against the injected noiseless delta-chi2 instead."
+}
