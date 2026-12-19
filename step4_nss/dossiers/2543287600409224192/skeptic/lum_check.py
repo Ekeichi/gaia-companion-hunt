@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Contre-vérification indépendante de la branche lumineuse : séquence principale EMPIRIQUE (médianes glissantes de
-DR3 x 2MASS, ϖ > 25 mas, RUWE < 1,2 : skeptic/ridge.csv ; M_G, M_RP, BP-RP en fonction de M_Ks) au lieu de Mamajek,
-masses Mann 2019 (n=5). Pour chaque a0, cherche q tel que flux Ks total = observé et a0 = a (B - beta_G)."""
+"""Independent cross-check of the luminous branch: EMPIRICAL main sequence (running medians of
+DR3 x 2MASS, ϖ > 25 mas, RUWE < 1.2: skeptic/ridge.csv; M_G, M_RP, BP-RP as functions of M_Ks) instead of Mamajek,
+Mann 2019 masses (n=5). For each a0, find q such that total Ks flux = observed and a0 = a (B - beta_G)."""
 import numpy as np, pandas as pd, os
 H = os.path.dirname(os.path.abspath(__file__))
 c = pd.read_csv(os.path.join(H, 'ridge.csv'))
@@ -14,7 +14,7 @@ for lo in np.arange(5.0, 10.0, 0.1):
 mk_c, g_c, rp_c, br_c = map(np.array, (mk_c, g_c, rp_c, br_c))
 o = np.argsort(mk_c); mk_c, g_c, rp_c, br_c = mk_c[o], g_c[o], rp_c[o], br_c[o]
 print('ridge M_Ks', mk_c.min().round(2), '-', mk_c.max().round(2), ' n stars', len(c))
-def mann(mk):  # Mann+2019 n=5, sans [Fe/H]
+def mann(mk):  # Mann+2019 n=5, without [Fe/H]
     x = mk - 7.5; a = [-0.642, -0.208, -8.43e-4, 7.87e-3, 1.42e-4, -2.13e-4]
     return 10 ** sum(ai * x ** i for i, ai in enumerate(a))
 assert abs(mann(6.59) - 0.347) < 0.002
@@ -26,9 +26,9 @@ fl = lambda m: np.nan_to_num(10 ** (-0.4 * m))
 add = lambda x, y: -2.5 * np.log10(fl(x) + fl(y))
 PLX, KS, P = 12.198, 11.160, 1071.5 / 365.25
 MKS = KS + 5 * np.log10(PLX / 100)
-print(f'M_Ks tot = {MKS:.3f}; étoile seule (ridge) : M_G {G(MKS):.2f}, BP-RP {BR(MKS):.3f}   observé 10.41, 2.864')
-# offset observé par rapport à la ridge à BP-RP fixe
-print(f'ridge à BP-RP=2.864 : M_Ks {np.interp(2.864, br_c, mk_c):.2f}, M_G {np.interp(2.864, br_c, g_c):.2f}')
+print(f'M_Ks tot = {MKS:.3f}; single star (ridge): M_G {G(MKS):.2f}, BP-RP {BR(MKS):.3f}   observed 10.41, 2.864')
+# observed offset from the ridge at fixed BP-RP
+print(f'ridge at BP-RP=2.864: M_Ks {np.interp(2.864, br_c, mk_c):.2f}, M_G {np.interp(2.864, br_c, g_c):.2f}')
 for a0 in (1.84, 2.19, 2.40, 2.85, 3.5, 4.8):
     rows = []
     for qq in np.linspace(0.05, 1.0, 400):
@@ -48,4 +48,4 @@ for a0 in (1.84, 2.19, 2.40, 2.85, 3.5, 4.8):
     k = np.flatnonzero(np.sign(d[:-1]) != np.sign(d[1:]))
     sol = ' | '.join(f'q={r[j,0]:.2f} M1={r[j,1]:.3f} M2={r[j,2]:.3f} -> MG={r[j,4]:.2f} BPRP={r[j,5]:.2f} beta={r[j,6]:.2f} a={r[j,7]:.1f}mas' for j in k)
     lm = r[r[:, 2] > 0.085]
-    print(f'a0={a0:.2f}: a0 max (compagnon MS lumineux)={lm[:,3].max():.2f} à q={lm[np.argmax(lm[:,3]),0]:.2f}\n   {sol}')
+    print(f'a0={a0:.2f}: a0 max (luminous MS companion)={lm[:,3].max():.2f} at q={lm[np.argmax(lm[:,3]),0]:.2f}\n   {sol}')

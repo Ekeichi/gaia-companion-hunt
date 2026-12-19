@@ -4,7 +4,7 @@ Also checks 3993.2-3994.9 (eclipses missing) vs 3996.6-3998.5 (eclipses back) th
 import sys, glob
 import numpy as np
 from astropy.io import fits
-sys.path.insert(0, '../dynamique')
+sys.path.insert(0, '../dynamics')
 from common import DATA
 fn = glob.glob(f'{DATA}/tess/x98/*.fits')[0]
 d = fits.open(fn)[1].data

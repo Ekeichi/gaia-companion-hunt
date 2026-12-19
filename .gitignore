@@ -4,11 +4,11 @@ __pycache__/
 .DS_Store
 *.log
 
-# Données et dépôts tiers : remplis par setup.sh, dr4_fetch.py et hunt.py
+# Data and third-party repos: filled by setup.sh, dr4_fetch.py and hunt.py
 data/
 vendor/
 step3_dr4/validation.pkl
 
-# Gros fichiers numériques des dossiers (MCMC, postérieures)
+# Large numerical files in step4_nss/dossiers (MCMC, posteriors)
 step4_nss/dossiers/**/*.npz
 step4_nss/dossiers/**/*.npy

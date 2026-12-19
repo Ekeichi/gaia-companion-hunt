@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Accélération DR3 (Acceleration7) et parallaxes DR3 prédites par l'orbite, avec l'incertitude de l'orbite
-(500 tirages du MCMC s_tr). Même modèle que fit.py §8 : orbite non projetée aux époques DR4 de la fenêtre DR3,
-ajustée par 5p (+ ½ g t², époque 2016.0), poids 1/σ².
+"""DR3 acceleration (Acceleration7) and DR3 parallaxes predicted by the orbit, with the orbit uncertainty
+(500 draws from the s_tr MCMC). Same model as fit.py §8: unprojected orbit at the DR4 epochs in the DR3 window,
+fitted with 5p (+ ½ g t², epoch 2016.0), weights 1/σ².
 
   cd step3_dr4 && JAX_PLATFORMS=cpu python ../step4_nss/dossiers/2543287600409224192/dr3_pred.py
 """
@@ -43,10 +43,10 @@ ang = np.degrees(np.arctan2(pred[:, 0], pred[:, 1]))
 out = dict(accel_ra_pred=q(pred[:, 0]), accel_dec_pred=q(pred[:, 1]), accel_obs=dict(ra=[-1.0765, 0.1749], dec=[3.2149, 0.0788]),
            pa_pred_deg=q(ang), pa_obs_deg=round(float(np.degrees(np.arctan2(-1.0765, 3.2149))), 1),
            mod_pred=q(np.hypot(pred[:, 0], pred[:, 1])), mod_obs=round(float(np.hypot(-1.0765, 3.2149)), 3),
-           # écarts de parallaxe relatifs au 6p DR4 (référence commune, indépendante du point zéro)
+           # parallax differences relative to the DR4 6p (common reference, independent of the zero point)
            dplx_dr3acc_minus_dr4_6p_pred=q(pred[:, 2]), dplx_dr3acc_minus_dr4_6p_obs=round(12.117184 - 12.386168, 3),
            dplx_dr3_5p_minus_dr4_6p_pred=q(pred[:, 3]), dplx_dr3_5p_minus_dr4_6p_obs=round(12.581689 - 12.386168, 3),
            corr_e_accel_dec=float(np.corrcoef(pred[:, 4], pred[:, 1])[0, 1]),
-           note='DR3 ½ g t² ; le DR3 a d autres étalonnages et le point zéro de parallaxe DR3 diffère de ~0,02-0,04 mas')
+           note='DR3 ½ g t²; DR3 has different calibrations and its parallax zero point differs by ~0.02-0.04 mas')
 json.dump(out, open(os.path.join(OUT, 'dr3_pred.json'), 'w'), indent=1, ensure_ascii=False)
 print(json.dumps(out, indent=1, ensure_ascii=False))

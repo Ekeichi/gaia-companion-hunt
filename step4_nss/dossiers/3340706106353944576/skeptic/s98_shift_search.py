@@ -4,7 +4,7 @@ photometry and compare with the same search after 3996.6, where eclipses are pre
 import sys, glob
 import numpy as np
 from astropy.io import fits
-sys.path.insert(0, '../dynamique')
+sys.path.insert(0, '../dynamics')
 from common import DATA
 
 BAD = 1 | 4 | 8 | 32 | 128

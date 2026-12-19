@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Photométrie d'époque DR4 : variabilité, sursauts, et test VIM (photocentre qui suit l'éclat :
-AL = (ΔF/F)(bα sinψ + bδ cosψ), 2 paramètres) comparé à l'orbite.
+"""DR4 epoch photometry: variability, flares, and the VIM test (photocentre that follows the brightness:
+AL = (ΔF/F)(bα sinψ + bδ cosψ), 2 parameters) compared with the orbit.
 
   cd step3_dr4 && JAX_PLATFORMS=cpu python ../step4_nss/dossiers/2543287600409224192/phot_vim.py
 """
@@ -18,14 +18,14 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 SID, DAY = 2543287600409224192, 365.25
 ph = pd.read_parquet(os.path.join(OUT, 'epochs/phot.parquet'))
 ph = ph[np.isfinite(ph.g_mag)].sort_values('g_obs_time')
-tp = (ph.g_obs_time.to_numpy() - 7.5 * DAY) / DAY            # années depuis J2017.5 (g_obs_time : jours depuis J2010.0)
+tp = (ph.g_obs_time.to_numpy() - 7.5 * DAY) / DAY            # years since J2017.5 (g_obs_time: days since J2010.0)
 g = ph.g_mag.to_numpy()
 gf = ph.g_flux.to_numpy()
 
 tr = pd.read_csv(os.path.join(OUT, 'diag_transits.csv'))
 ta = tr.year.to_numpy() - 2017.5
 j = np.array([np.argmin(np.abs(tp - x)) for x in ta])
-ok = np.abs(tp[j] - ta) * DAY < 0.02                          # même transit (< 30 min)
+ok = np.abs(tp[j] - ta) * DAY < 0.02                          # same transit (< 30 min)
 dF = gf[j] / np.median(gf) - 1
 
 d = D.residuals(SID)
@@ -34,7 +34,7 @@ w = 1 / sig ** 2
 o = np.argsort(t)
 lab = np.empty(len(t), int)
 lab[o] = np.cumsum(np.r_[0, np.diff(t[o]) * DAY * 86400 > 60])
-keep = ok[lab]                                                # CCD des transits appariés
+keep = ok[lab]                                                # CCDs of the matched transits
 dFc = dF[lab]
 E = D.project(np.column_stack([dFc * np.sin(psi), dFc * np.cos(psi)]) * keep[:, None], X, K)
 c0 = float(np.sum(w * r * r))

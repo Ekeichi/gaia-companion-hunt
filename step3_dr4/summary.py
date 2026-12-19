@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Après la chasse : vet.py sur chaque candidat sans drapeau, tableau de synthèse, recoupement avec
-les orbites déjà publiées par Gaia DR3 et DR4.
+"""After the hunt: vet.py on every unflagged candidate, summary table, cross-match with the
+orbits already published in Gaia DR3 and DR4.
 
   summary.py [W]   -> hunt/vet/<source_id>.json, hunt/vet_summary.csv, hunt/published_orbits.csv
 
-Un candidat est « solide » s'il a un pic unique, passe la coupure NSS a0/σ et donne le même a0 sur
-les deux moitiés des données (à moins de 3σ).
+A candidate is "solid" if it has a single peak, passes the NSS a0/σ cut and gives the same a0 on
+both halves of the data (within 3σ).
 """
 import io
 import json
@@ -29,7 +29,7 @@ def vet(sid):
     out = H / 'vet' / f'{sid}.json'
     if not out.exists():
         txt = subprocess.run([sys.executable, HERE / 'vet.py', str(sid)], capture_output=True, text=True, check=True).stdout
-        out.write_text(txt[txt.index('{'):])        # vet.py peut imprimer d'abord une bannière de l'archive
+        out.write_text(txt[txt.index('{'):])        # vet.py may first print an archive banner
     return json.loads(out.read_text())
 
 
@@ -51,13 +51,13 @@ for release, col in (('dr3', 'nss_solution_type'), ('dr4', 'solution_type')):
     txt = F.adql(f'SELECT source_id, {col} AS solution_type, period FROM gaia{release}.nss_two_body_orbit '
                  f'WHERE source_id IN ({ids})')
     pub.append(pd.read_csv(io.StringIO(txt)).assign(release=release.upper()))
-pub = pd.concat(pub)
+pub = pd.concat([p for p in pub if len(p)] or pub)   # skip empty releases
 pub['P_ours_d'] = t.set_index('source_id').loc[pub.source_id, 'P_d'].values
 pub['ratio'] = (pub.P_ours_d / pub.period).round(3)
 pub.to_csv(H / 'published_orbits.csv', index=False)
 
 same = pub[pub.ratio.between(0.9, 1.1)]
-print(f'{len(clean)} sans drapeau, {t.solid.sum()} solides ; déjà publiés : '
-      + ', '.join(f'{r} {n} (dont {same[same.release == r].source_id.nunique()} à la même période)'
+print(f'{len(clean)} unflagged, {t.solid.sum()} solid; already published: '
+      + ', '.join(f'{r} {n} ({same[same.release == r].source_id.nunique()} at the same period)'
                   for r, n in pub.groupby('release').source_id.nunique().items())
-      + f' ; jamais publiés : {t.solid.sum() - pub.source_id.nunique()}')
+      + f'; never published: {t.solid.sum() - pub.source_id.nunique()}')

@@ -1,5 +1,5 @@
 ============================================================================================================
-VALIDATION v2 (projection (I-H) appliquee) -- 800 orbites publiees
+VALIDATION v2 ((I-H) projection applied) -- 800 published orbits
 ============================================================================================================
 
              source_id     P_rec     P_pub    P/Pp   e_rec   e_pub   a0_rec   a0_pub  chi2/dof
@@ -34,15 +34,15 @@ VALIDATION v2 (projection (I-H) appliquee) -- 800 orbites publiees
      92504735039086848   1713.23   1663.92   1.030   0.323   0.350    6.757    6.563      6.46
    1380954379348298496    213.30    213.15   1.001   0.078   0.095    0.600    0.612      1.46
 
-  periode a moins de    1 %  :  620/800  ( 77.5 %)
-  periode a moins de    2 %  :  666/800  ( 83.2 %)
-  periode a moins de    5 %  :  746/800  ( 93.2 %)
-  periode a moins de   10 %  :  784/800  ( 98.0 %)
-  periode a moins de   20 %  :  791/800  ( 98.9 %)
-  periode a moins de   50 %  :  796/800  ( 99.5 %)
+  period within    1 %  :  620/800  ( 77.5 %)
+  period within    2 %  :  666/800  ( 83.2 %)
+  period within    5 %  :  746/800  ( 93.2 %)
+  period within   10 %  :  784/800  ( 98.0 %)
+  period within   20 %  :  791/800  ( 98.9 %)
+  period within   50 %  :  796/800  ( 99.5 %)
 
-  ratio median P_rec/P_pub : 1.0000
-  dispersion log10 du ratio : 0.0518 dex
-  chi2/dof median du fit    : 1.901
+  median ratio P_rec/P_pub : 1.0000
+  log10 scatter of ratio   : 0.0518 dex
+  median fit chi2/dof      : 1.901
 
-  RESULTAT : SUCCES
+  RESULT: SUCCESS

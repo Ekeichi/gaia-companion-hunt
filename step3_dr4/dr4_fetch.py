@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Téléchargement des données Gaia DR4 : requêtes TAP et astrométrie d'époque.
+"""Gaia DR4 data download: TAP queries and epoch astrometry.
 
-Les époques viennent d'abord du golden sample Parquet du CDN ESA (toutes les sources G < 16, lecture
-par plages HTTP), sinon du service DataLink (la table n'est pas dans TAP) :
+Epochs come first from the ESA CDN Parquet golden sample (all sources with G < 16, read through
+HTTP ranges), otherwise from the DataLink service (the table is not in TAP):
     POST https://gea.esac.esa.int/data-server/data
     ID=<source_ids>  RELEASE='Gaia DR4'  RETRIEVAL_TYPE=EPOCH_ASTROMETRY  FORMAT=votable
-qui renvoie un zip d'un VOTable par source.
+which returns a zip with one VOTable per source.
 
-Usage : dr4_fetch.py [N]   échantillon de validation (orbites NSS publiées, G < 11) -> dr4_known.csv
-                           et ses époques (pour validate.py)
+Usage: dr4_fetch.py [N]   validation sample (published NSS orbits, G < 11) -> dr4_known.csv
+                          and its epochs (for validate.py)
 """
 import io
 import os
@@ -27,18 +27,18 @@ import pyarrow.parquet as pq
 from paths import HERE, DR4_EPOCHS as CACHE  # noqa: E402
 DL = 'https://gea.esac.esa.int/data-server/data'
 TAP = 'https://gea.esac.esa.int/tap-server/tap/sync'
-# Golden sample : toutes les époques des sources G < 16, en Parquet sur le CDN.
+# Golden sample: all epochs of the G < 16 sources, as Parquet on the CDN.
 GOLDEN = 'https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/EpochAstrometryGoldenSample'
 
 
 def cached(s):
-    """Époques de s déjà en cache : tranche Parquet du CDN ou VOTable DataLink."""
+    """Epochs of s already cached: CDN Parquet slice or DataLink VOTable."""
     return (os.path.isfile(os.path.join(CACHE, f'EPOCH_{s}.parquet'))
             or os.path.isfile(p := os.path.join(CACHE, f'EPOCH_{s}.xml')) and os.path.getsize(p) > 5000)
 
 
 class _Range(io.RawIOBase):
-    """Fichier distant lu par requêtes HTTP Range : seuls les row groups utiles sont téléchargés."""
+    """Remote file read through HTTP Range requests: only the needed row groups are downloaded."""
     def __init__(self, url, size):
         self.url, self.pos, self.size = url, 0, size
 
@@ -74,7 +74,7 @@ class _Range(io.RawIOBase):
 
 
 def _golden_files():
-    """{région: [(chemin, taille)]}, d'après l'index du CDN (mis en cache)."""
+    """{region: [(path, size)]}, from the CDN index (cached)."""
     p = os.path.join(CACHE, 'golden_files.txt')
     if not os.path.isfile(p):
         urllib.request.urlretrieve(f'{GOLDEN}/_data_file_sizes.txt', p + '.tmp')
@@ -87,18 +87,18 @@ def _golden_files():
 
 
 def _region(pix6, files):
-    """Une région est un pixel HEALPix imbriqué : chiffre hexa du pixel de base (0-B),
-    puis un chiffre en base 4 par niveau. On prend la plus profonde qui contient pix6."""
+    """A region is a nested HEALPix pixel: hex digit of the base pixel (0-B), then one
+    base-4 digit per level. Take the deepest region that contains pix6."""
     s = '%X' % (pix6 >> 12) + ''.join(str((pix6 >> 2 * (5 - k)) & 3) for k in range(6))
     return next((s[:k] for k in range(len(s), 0, -1) if s[:k] in files), None)
 
 
 def _golden_file(path, size, sids):
-    """Écrit EPOCH_<sid>.parquet pour les sids présents dans ce fichier ; renvoie ceux écrits."""
+    """Write EPOCH_<sid>.parquet for the sids present in this file; return those written."""
     f = pq.ParquetFile(io.BufferedReader(_Range(f'{GOLDEN}/{path}', size), 1 << 16))
     m, i = f.metadata, f.schema_arrow.get_field_index('source_id')
     got = set()
-    for g in range(m.num_row_groups):        # trié par source_id : statistiques min/max par row group
+    for g in range(m.num_row_groups):        # sorted by source_id: min/max statistics per row group
         st = m.row_group(g).column(i).statistics
         mine = [s for s in sids if st.min <= s <= st.max]
         if not mine:
@@ -107,17 +107,17 @@ def _golden_file(path, size, sids):
         t = t.filter(pc.is_in(t['source_id'], pa.array(mine, pa.int64())))
         for s in set(t['source_id'].to_pylist()):
             out = os.path.join(CACHE, f'EPOCH_{s}.parquet')
-            pq.write_table(t.filter(pc.equal(t['source_id'], s)), out + '.tmp')   # ordre de l'archive, comme DataLink
+            pq.write_table(t.filter(pc.equal(t['source_id'], s)), out + '.tmp')   # archive order, as with DataLink
             os.replace(out + '.tmp', out)
             got.add(s)
     return got
 
 
 def fetch_golden(ids, workers=8):
-    """Époques depuis le golden sample du CDN (~100 Mo/s) ; renvoie les sids obtenus."""
+    """Epochs from the CDN golden sample (~100 MB/s); return the sids obtained."""
     files = _golden_files()
     jobs = {}
-    for s in ids:                             # source_id >> 47 = pixel HEALPix de niveau 6
+    for s in ids:                             # source_id >> 47 = level-6 HEALPix pixel
         for pf in files.get(_region(s >> 47, files), []):
             jobs.setdefault(pf, []).append(s)
     got, t0 = set(), time.time()
@@ -126,10 +126,10 @@ def fetch_golden(ids, workers=8):
         for k, fut in enumerate(as_completed(futs), 1):
             try:
                 got |= fut.result()
-            except Exception as e:            # fichier illisible : ses sources passeront par DataLink
+            except Exception as e:            # unreadable file: its sources will go through DataLink
                 print(f'  CDN {futs[fut][0]}: {e!r}', flush=True)
             if k % 20 == 0 or k == len(futs):
-                print(f'  CDN {k}/{len(futs)} fichiers, {len(got)} sources, {time.time()-t0:.0f}s', flush=True)
+                print(f'  CDN {k}/{len(futs)} files, {len(got)} sources, {time.time()-t0:.0f}s', flush=True)
     return got
 
 
@@ -173,7 +173,7 @@ def _get(part, timeout, tries):
              '-H', 'Content-Type: application/x-www-form-urlencoded',
              '--data', urllib.parse.urlencode(params)],
             capture_output=True, timeout=timeout + 60)
-        try:                      # réponse coupée (archive lente) : on retente au lieu de planter
+        try:                      # truncated reply (slow archive): retry instead of crashing
             with zipfile.ZipFile(io.BytesIO(r.stdout)) as zf:
                 if r.returncode == 0 and zf.testzip() is None:
                     return {n: zf.read(n) for n in zf.namelist() if n.endswith('.xml')}
@@ -195,10 +195,10 @@ def fetch_epochs(ids, chunk=4, timeout=900, tries=3, workers=10):
     if todo:
         got = fetch_golden(todo)
         todo = [s for s in todo if s not in got]
-        print(f"  CDN : {len(got)} sources ; {len(todo)} via DataLink", flush=True)
-    if todo and os.environ.get('DATALINK') == '0':   # archive lente et VM facturée : on s'en passe
-        print(f"  DATALINK=0 : {len(todo)} sources absentes du CDN, sautées", flush=True)
-        failed.update({s: 'absente du CDN, DataLink désactivé' for s in todo})
+        print(f"  CDN: {len(got)} sources; {len(todo)} via DataLink", flush=True)
+    if todo and os.environ.get('DATALINK') == '0':   # slow archive and billed VM: skip it
+        print(f"  DATALINK=0: {len(todo)} sources missing from the CDN, skipped", flush=True)
+        failed.update({s: 'missing from the CDN, DataLink disabled' for s in todo})
         todo = []
     paths = {s: CACHE for s in ids if cached(s)}
     parts = [todo[k:k + chunk] for k in range(0, len(todo), chunk)]
@@ -223,8 +223,8 @@ def fetch_epochs(ids, chunk=4, timeout=900, tries=3, workers=10):
             if n_done % 200 < chunk:
                 el = time.time() - t0
                 print(f"  {n_done}/{len(todo)}  {n_done/el:.2f}/s  "
-                      f"reste ~{(len(todo)-n_done)/(n_done/el)/3600:.1f} h  "
-                      f"({len(failed)} échecs)", flush=True)
+                      f"remaining ~{(len(todo)-n_done)/(n_done/el)/3600:.1f} h  "
+                      f"({len(failed)} failures)", flush=True)
     return paths, failed
 
 
@@ -235,4 +235,4 @@ if __name__ == '__main__':
     open(out, 'w').write(adql(KNOWN_SQL.format(n=n, gmax=11.0), timeout=900))
     ids = [int(r['source_id']) for r in csv.DictReader(open(out))]
     paths, failed = fetch_epochs(ids)
-    print(f'{len(ids)} orbites publiées -> {out} ; époques : {len(paths)} ok, {len(failed)} échecs')
+    print(f'{len(ids)} published orbits -> {out}; epochs: {len(paths)} ok, {len(failed)} failures')

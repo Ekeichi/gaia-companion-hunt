@@ -1,13 +1,13 @@
-"""Skeptic audit of the LTTE claim. Uses dynamique/eclipse_times.csv (one pipeline per sector, as dynamique/ltte_fit.py).
+"""Skeptic audit of the LTTE claim. Uses dynamics/eclipse_times.csv (one pipeline per sector, as dynamics/ue/ltte_fit.py).
 Tests: (1) slopes-only information (free offset per sector), (2) offsets-only (per-sector means), (3) T_peri phase scan with A>0,
 (4) block bootstrap by TESS orbit, (5) sign test A<0."""
 import sys, json
 import numpy as np, pandas as pd
-sys.path.insert(0, '../dynamique')
+sys.path.insert(0, '../dynamics')
 from common import G, ltte_eb
 
 BASE = {'S6': 'QLP_KSP', 'S71': 'SPOC_PDC', 'S72': 'SPOC_PDC', 'S98': 'OWN', 'S1751': 'SPOC_PDC'}
-d = pd.read_csv('../dynamique/eclipse_times.csv')
+d = pd.read_csv('../dynamics/eclipse_times.csv')
 d = d[[BASE.get(s) == p for s, p in zip(d.sector, d.pipeline)]]
 med = d.groupby('kind').depth.transform('median')
 d = d[(d.depth / med).between(0.6, 1.5) & (d.err < 3 / 1440) & ~((d.sector == 'S98') & (d.tmin < 3997))].reset_index(drop=True)
@@ -28,7 +28,7 @@ def wls(X, err):
     r = (t - X @ p) / err
     return p, np.sqrt(np.diag(cov)), float(r @ r)
 
-# per-sector error inflation from the LTTE model (as dynamique does), but done here independently
+# per-sector error inflation from the LTTE model (as dynamics/ does), but done here independently
 err = d.err.values.copy()
 for _ in range(3):
     p, _, _ = wls(design(True, False), err)

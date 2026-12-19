@@ -1,117 +1,131 @@
-# Gaia DR4 : recherche de compagnons par astrométrie d'époque
+# Gaia DR4: searching for companions in epoch astrometry
 
-Recherche d'orbites képlériennes dans l'astrométrie d'époque de Gaia DR4 (planètes géantes, naines
-brunes, étoiles de faible masse), et examen des compagnons trop massifs pour leur lumière dans les
-orbites publiées par l'ESA.
+A search for Keplerian orbits in the Gaia DR4 epoch astrometry (giant planets, brown dwarfs,
+low-mass stars), and a look at companions that are too massive for their light in the orbits
+published by ESA.
 
-## Résultats (19 décembre 2026)
+## Results (19 December 2026)
 
-- **HD 245040 (TYC 709-757-1), système triple nouveau à notre connaissance.** Une géante K tourne en
-  857 j autour d'une binaire à éclipses de 1,19 j. Le timing des éclipses suit le temps de lumière
-  prédit par l'orbite Gaia, ce qui donne des masses dynamiques (1,98 ± 0,15 et 2,29 ± 0,08 M☉).
-  Dossier et note RNAAS : [`step4_nss/dossiers/3340706106353944576/`](step4_nss/dossiers/3340706106353944576/).
-- **Chasse pré-enregistrée** sur 15 067 étoiles : 1048 candidats au-dessus du seuil gelé, 188 sans
-  drapeau, 179 qui passent les tests de vérification. Aucun n'a d'orbite dans Gaia DR4 ; 17 en ont
-  une dans DR3, dont 16 à la même période. Il reste 162 orbites absentes des catalogues Gaia, à
-  considérer comme des **candidats** (`step3_dr4/hunt/vet_summary.csv`, `published_orbits.csv`).
-- **Validation aveugle** sur 800 orbites publiées par Gaia DR4 : période retrouvée à 1 % près pour
-  77,5 % d'entre elles, à 5 % pour 93,2 %, à 10 % pour 98,0 % (`step3_dr4/validation_report.txt`).
-- **Gaia BH3** : la solution publiée est reproduite avec un ajusteur indépendant
+- **HD 245040 (TYC 709-757-1), a hierarchical triple, new to our knowledge.** A K giant orbits a
+  1.19-day eclipsing binary every 857 days. The eclipse times follow the light-travel delay
+  predicted by the Gaia orbit, which gives dynamical masses (1.98 ± 0.15 and 2.29 ± 0.08 M☉).
+  Dossier and RNAAS note: [`step4_nss/dossiers/3340706106353944576/`](step4_nss/dossiers/3340706106353944576/).
+- **Pre-registered search** of 15,067 stars: 1048 candidates above the frozen threshold, 188 without
+  a flag, 179 that pass the vetting tests. None has an orbit in Gaia DR4; 17 have one in DR3, 16 of
+  them at the same period. That leaves 162 orbits absent from the Gaia catalogues, to be treated as
+  **candidates** (`step3_dr4/hunt/vet_summary.csv`, `published_orbits.csv`).
+- **Blind validation** on 800 orbits published in Gaia DR4: period recovered within 1 % for 77.5 %
+  of them, within 5 % for 93.2 %, within 10 % for 98.0 % (`step3_dr4/validation_report.txt`).
+- **Gaia BH3**: the published solution is reproduced with an independent fitter
   (`step1-2_gaia_bh3/`).
 
 ## Installation
 
 ```sh
-./setup.sh                                          # Python 3.11 (uv), paquets figés, dépôts tiers dans vendor/
-cd step3_dr4 && ../.venv/bin/python test_suite.py   # doit afficher TOUS LES TESTS PASSENT
+./setup.sh                                          # Python 3.11 (uv), pinned packages, third-party repos in vendor/
+cd step3_dr4 && ../.venv/bin/python test_suite.py   # should print ALL TESTS PASSED
 ```
 
-Prérequis : [uv](https://docs.astral.sh/uv/), git, curl. `setup.sh` clone à des commits figés
-ExoPlanetLab (GPL-3.0, lecture des époques DR4), epochalypse (pre-release ESA de 12 sources, pour
-les tests) et `esa/gaia-bhthree` (données de BH3). Les chemins propres à la machine sont dans
-`step3_dr4/paths.py` ; `GAIA_HUNT_DATA=/un/dossier` déplace `vendor/` et `data/`.
+Requirements: [uv](https://docs.astral.sh/uv/), git, curl. `setup.sh` clones, at pinned commits,
+ExoPlanetLab (GPL-3.0, reads the DR4 epochs), epochalypse (ESA pre-release of 12 sources, used by
+the tests) and `esa/gaia-bhthree` (BH3 data). Machine-specific paths live in `step3_dr4/paths.py`;
+`GAIA_HUNT_DATA=/some/dir` moves `vendor/` and `data/`.
 
-## Utilisation
+## Usage
 
-**Chasse** (`step3_dr4/`) :
+**Search** (`step3_dr4/`):
 
 ```sh
-W=8 ./night.sh          # passe 1 ; ./night.sh pass2 enchaîne la passe 2 avec le même seuil
+W=8 ./night.sh          # pass 1; ./night.sh pass2 runs pass 2 with the same threshold
 ```
 
-Dans l'ordre : échantillon null (étoiles ordinaires) et échantillon hunt (étoiles que le modèle
-simple ajuste mal), téléchargement des époques, recherche sur le null, injections, gel du seuil,
-recherche sur hunt, candidats, puis `summary.py` (vérification de chaque candidat sans drapeau par
-`vet.py`, recoupement avec les orbites publiées DR3 et DR4). Le protocole est fixé dans
-`preregistration.json` avant toute recherche dans hunt ; `hunt.py` refuse de tourner si l'empreinte
-SHA-256 de `dr4lib.py` ou de `hunt.py` ne correspond plus.
+In order: a null sample (ordinary stars) and a hunt sample (stars the single-star model fits
+poorly), epoch download, search of the null, injections, threshold freeze, search of the hunt
+sample, candidates, then `summary.py` (`vet.py` on every unflagged candidate, cross-match with the
+orbits published in DR3 and DR4). The protocol is fixed in `preregistration.json` before any search
+of the hunt sample; `hunt.py` refuses to run if the SHA-256 hash of `dr4lib.py` or `hunt.py` no
+longer matches.
 
-**Validation** : `dr4_fetch.py` (orbites publiées et leurs époques), puis
-`validate.py scan <n> <workers>` et `validate.py report`.
+**Validation**: `dr4_fetch.py` (published orbits and their epochs), then
+`validate.py scan <n> <workers>` and `validate.py report`.
 
-**Orbites publiées** (`step4_nss/`) : `shortlist.py` cherche les compagnons massifs et sombres dans
-`nss_two_body_orbit` + `nss_masses` ; `photocentre.py` compare l'orbite du photocentre à l'orbite
-spectroscopique pour séparer compagnons sombres et compagnons lumineux.
+**Published orbits** (`step4_nss/`): `shortlist.py` looks for massive dark companions in
+`nss_two_body_orbit` + `nss_masses`; `photocentre.py` compares the photocentre orbit with the
+spectroscopic orbit to separate dark from luminous companions.
 
-## Méthode
+## Method
 
-- **Résidus.** Le modèle d'étoile seule de DR4 a 6 paramètres (5 astrométriques + pseudo-couleur).
-  Les résidus valent r = (I − H) d, donc les colonnes de l'orbite sont projetées par le même
-  opérateur avant l'ajustement. Avec 5 paramètres et sans projection, la recherche dérivait vers
-  e ≈ 0,945 et ne retrouvait que 0,5 % des orbites publiées.
-- **Recherche.** Grille de périodes uniforme en fréquence (au moins 5 points par largeur de pic),
-  excentricité et anomalie moyenne raffinées par section dorée, moindres carrés pondérés sur les
-  4 constantes de Thiele-Innes.
-- **Statistique.** F = Δχ² / s_tr, où s_tr est le χ² réduit des résidus moyennés par transit après
-  l'orbite : F ne dépend pas d'un bruit sous-estimé, même corrélé au sein d'un transit. Seuils tirés
-  de 6203 étoiles null : « candidat » F > 716,7 (taux de faux positifs 10⁻³), « fort » F > 1701,3.
-- **Drapeaux, pas coupures** : signal en angle de balayage, période proche de la durée des données,
-  alias de la loi de balayage, e au bord, χ² réduit élevé.
-- **À éviter** : un décalage libre par transit absorbe toute orbite (99,998 % d'une orbite de type
-  BH3 injectée). Filtrer par `astrometric_excess_noise` élimine précisément les étoiles à compagnon.
+- **Residuals.** The DR4 single-star model has 6 parameters (5 astrometric + pseudo-colour). The
+  residuals are r = (I − H) d, so the orbit columns are projected by the same operator before the
+  fit. With 5 parameters and no projection, the search drifted to e ≈ 0.945 and recovered only
+  0.5 % of the published orbits.
+- **Search.** Period grid uniform in frequency (at least 5 points per peak width), eccentricity and
+  mean anomaly refined by golden-section search, weighted least squares on the 4 Thiele-Innes
+  constants.
+- **Statistic.** F = Δχ² / s_tr, where s_tr is the reduced χ² of the transit-averaged residuals
+  after the orbit: F does not depend on underestimated noise, even if correlated within a transit.
+  Thresholds from 6203 null stars: "candidat" F > 716.7 (false-positive rate 10⁻³), "fort"
+  F > 1701.3.
+- **Flags, not cuts**: scan-angle signal, period close to the data span, scanning-law alias,
+  eccentricity at the grid edge, high reduced χ².
+- **Pitfalls**: a free offset per transit absorbs any orbit (99.998 % of an injected BH3-like
+  orbit). Filtering on `astrometric_excess_noise` removes precisely the stars with companions.
 
-## Données
+`dr4lib.py`, `hunt.py`, `preregistration.json` and the files they write are kept in French as
+they were: the pre-registration freezes the hashes of the code and the threshold was frozen with
+these labels. The hunt tiers are "candidat" (candidate) and "fort" (strong); the flags in
+`hunt/candidates.csv` read:
 
-L'astrométrie d'époque n'est pas dans TAP. `dr4_fetch.py` lit d'abord le golden sample Parquet du
-CDN ESA (`Golden_sample/EpochAstrometryGoldenSample`, toutes les sources G < 16, lectures HTTP
-partielles), puis le service DataLink pour le reste. Les deux donnent des résidus identiques au bit
-près (585 sources testées). Pièges de nommage DR4 : `non_single_star` et `has_epoch_astrometry` sont
-dans `all_source_flags`, `astrometric_duplicate_source_id` dans `all_source_astrometry`.
+| flag | meaning |
+|---|---|
+| `P > 0,8 x durée des données` | period longer than 0.8 × the data span |
+| `alias loi de balayage` | scanning-law alias |
+| `signal en angle de balayage` | signal in scan angle alone |
+| `e au bord` | eccentricity at the grid edge |
+| `chi2/ddl après > 3` | reduced χ² > 3 after the orbit |
+| `P < 40 j` | period shorter than 40 days |
 
-## Structure
+## Data
+
+The epoch astrometry is not in TAP. `dr4_fetch.py` reads the Parquet golden sample on the ESA CDN
+first (`Golden_sample/EpochAstrometryGoldenSample`, every source with G < 16, partial HTTP reads),
+then the DataLink service for the rest. Both give bit-identical residuals (585 sources tested). DR4
+naming pitfalls: `non_single_star` and `has_epoch_astrometry` are in `all_source_flags`,
+`astrometric_duplicate_source_id` in `all_source_astrometry`.
+
+## Layout
 
 ```
 setup.sh, requirements.txt
-step1-2_gaia_bh3/    reproduction de Gaia BH3 (bh3_fitter.py, step2_final.py, final_table.py)
+step1-2_gaia_bh3/    Gaia BH3 reproduction (bh3_fitter.py, step2_final.py, final_table.py)
 step3_dr4/
-  paths.py           chemins propres à la machine
-  dr4lib.py          résidus DR4, projection, recherche d'orbite
-  dr4_fetch.py       requêtes TAP et téléchargement des époques
-  hunt.py            chasse : échantillons, recherche, injections, seuil, candidats
-  vet.py, summary.py vérification des candidats, recoupement avec DR3/DR4
-  night.sh           chasse complète
+  paths.py           machine-specific paths
+  dr4lib.py          DR4 residuals, projection, orbit search
+  dr4_fetch.py       TAP queries and epoch download
+  hunt.py            search: samples, search, injections, threshold, candidates
+  vet.py, summary.py candidate vetting, cross-match with DR3/DR4
+  night.sh           full search run
   preregistration.json, test_suite.py, validate.py
-  hunt/              résultats de la chasse
+  hunt/              search results
 step4_nss/
   shortlist.py, photocentre.py
-  dossiers/          un dossier par système examiné en détail
+  dossiers/          one folder per system studied in detail
 ```
 
-## Limites
+## Limitations
 
-Les sorties de la chasse sont des candidats, pas des découvertes : la vérification individuelle
-reste obligatoire. Le taux de faux positifs nominal est un plancher pour l'échantillon hunt, dont les
-étoiles ajustent moins bien le modèle simple que celles du null. Pour les périodes plus longues que
-les données, l'excentricité et la taille de l'orbite sont dégénérées.
+The search outputs are candidates, not discoveries: individual vetting is required. The nominal
+false-positive rate is a floor for the hunt sample, whose stars fit the single-star model worse than
+the null stars do. For periods longer than the data span, eccentricity and orbit size are
+degenerate.
 
-## Travaux antérieurs
+## Prior work
 
-ExoPlanetLab (Hobbs 2026, arXiv:2611.13770) traite l'astrométrie DR4 de la même façon et a servi de
-référence pour la recette DataLink et la projection (I − H). Pour les compagnons sombres, le
-catalogue GAMS DR4 (Shahaf, Hallakoun et al. 2026, arXiv:2612.15890) est le recoupement de
-référence.
+ExoPlanetLab (Hobbs 2026, arXiv:2611.13770) treats the DR4 astrometry the same way and served as
+the reference for the DataLink recipe and the (I − H) projection. For dark companions, the GAMS DR4
+catalogue (Shahaf, Hallakoun et al. 2026, arXiv:2612.15890) is the reference cross-match.
 
-## Licence
+## License
 
-Code sous licence MIT. Données Gaia : crédit « ESA/Gaia/DPAC ». ExoPlanetLab (GPL-3.0) n'est pas
-redistribué ici.
+Code under the MIT license. Gaia data: credit "ESA/Gaia/DPAC". ExoPlanetLab (GPL-3.0) is not
+redistributed here.

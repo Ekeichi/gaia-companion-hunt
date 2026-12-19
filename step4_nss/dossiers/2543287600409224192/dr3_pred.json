@@ -56,5 +56,5 @@
  ],
  "dplx_dr3_5p_minus_dr4_6p_obs": 0.196,
  "corr_e_accel_dec": 0.15577076373628287,
- "note": "DR3 ½ g t² ; le DR3 a d autres étalonnages et le point zéro de parallaxe DR3 diffère de ~0,02-0,04 mas"
+ "note": "DR3 ½ g t²; DR3 has different calibrations and its parallax zero point differs by ~0.02-0.04 mas"
 }

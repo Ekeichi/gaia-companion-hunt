@@ -1,15 +1,15 @@
 {
- "observe_DR3": {
+ "observed_DR3": {
   "bp_rp": 2.858,
   "MG": 10.386,
   "dMG_vs_ridge": -0.989
  },
- "sombre": {
+ "dark": {
   "bp_rp": 2.516,
   "MG": 10.11,
   "dMG_vs_ridge": -0.196
  },
- "lumineux_q0.73": {
+ "luminous_q0.73": {
   "bp_rp": 2.75,
   "MG": 10.29,
   "dMG_vs_ridge": -0.72

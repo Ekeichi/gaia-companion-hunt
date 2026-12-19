@@ -1,16 +1,16 @@
 #!/bin/sh
-# La chasse de nuit d'un bloc. Chaque étape reprend où elle s'était arrêtée : relancer suffit.
-# Ordre imposé par le pré-enregistrement : null -> injections -> seuil gelé -> hunt.
+# Overnight hunt for one block. Each step resumes where it stopped: just rerun.
+# Order required by the pre-registration: null -> injections -> frozen threshold -> hunt.
 set -eu
 cd "$(dirname "$0")"
 PY="../.venv/bin/python -u"
 mkdir -p hunt
-# DATALINK=0 : ne pas attendre l'archive DataLink pour les sources absentes du CDN
-W=${W:-$(($(sysctl -n hw.ncpu 2>/dev/null || nproc) - 1))}   # cœurs de calcul ; W=6 pour un Mac silencieux
+# DATALINK=0: do not wait for the DataLink archive for sources missing from the CDN
+W=${W:-$(($(sysctl -n hw.ncpu 2>/dev/null || nproc) - 1))}   # compute cores; W=6 for a quiet Mac
 
 $PY hunt.py sample null 5000
 $PY hunt.py sample hunt 2500
-$PY hunt.py fetch hunt > hunt/fetch_hunt.log 2>&1 &      # réseau, pendant que le null calcule
+$PY hunt.py fetch hunt > hunt/fetch_hunt.log 2>&1 &      # network, while the null sample computes
 FETCH=$!
 $PY hunt.py fetch null
 $PY hunt.py search null $W
@@ -20,13 +20,13 @@ wait $FETCH
 $PY hunt.py search hunt $W
 $PY hunt.py candidates
 $PY summary.py $W
-echo "PASSE 1 TERMINÉE $(date)"
+echo "PASS 1 DONE $(date)"
 [ "${1:-}" = "pass2" ] || exit 0
 
-# Deuxième passe, plus large, avec le même seuil gelé
+# Second, wider pass, with the same frozen threshold
 $PY hunt.py sample hunt 15000
 $PY hunt.py fetch hunt
 $PY hunt.py search hunt $W
 $PY hunt.py candidates
 $PY summary.py $W
-echo "PASSE 2 TERMINÉE $(date)"
+echo "PASS 2 DONE $(date)"

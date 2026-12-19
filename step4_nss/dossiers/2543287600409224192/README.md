@@ -1,41 +1,41 @@
-# PM I00391+0017 : naine M à 82 pc avec une orbite de 2,9 ans (candidat naine brune, douteux)
+# PM I00391+0017: an M dwarf at 82 pc with a 2.9-year orbit (brown-dwarf candidate, doubtful)
 
-Gaia DR4 2543287600409224192 · 2MASS J00391111+0017388 · PM I00391+0017 · RA 9,7967°, Dec +0,2942° ·
-G = 14,98, BP-RP = 2,86, naine M3,5-4, ≈ 82 pc.
+Gaia DR4 2543287600409224192 · 2MASS J00391111+0017388 · PM I00391+0017 · RA 9.7967°, Dec +0.2942° ·
+G = 14.98, BP-RP = 2.86, M3.5-4 dwarf, ≈ 82 pc.
 
-Trouvé par la chasse pré-enregistrée (passe 1, `step3_dr4/hunt.py`) : F = 1430 (palier « candidat »),
-aucun drapeau. Analysé puis audité séparément (`skeptic/`) ; les deux concluent « candidat douteux ».
-Scripts et sorties dans ce dossier.
+Found by the pre-registered hunt (pass 1, `step3_dr4/hunt.py`): F = 1430 ("candidate" tier),
+no flags. Analysed, then audited separately (`skeptic/`); both conclude "doubtful candidate".
+Scripts and outputs are in this folder.
 
-## Établi
+## Established
 
-- **Orbite réelle et inédite.** Réajustement indépendant : P = 1071 (+8/−7) j, Δχ² = 7022. Les modèles
-  concurrents font tous bien moins bien : accélération seule Δχ² 337, accélération + jerk 1996, orbite
-  plus longue que la durée −2976 par rapport à l'orbite, angle de balayage seul 2588 (+12 seulement une
-  fois l'orbite ajustée).
-- Le RUWE et le bruit en excès s'expliquent par l'orbite. L'accélération publiée par Gaia DR3
-  (Acceleration7) est retrouvée en direction et, à 10 % près, en module. Ce n'est pas une confirmation
-  indépendante : les époques DR3 sont incluses dans celles de DR4.
-- Aucune orbite ni aucun compagnon publiés. Absente de GAMS DR4, des tables NSS de DR4, de WDS, SB9,
-  VSX, GCVS et ORB6. Elle figure dans les listes d'étoiles accélérées (Whiting et al. 2023) sans orbite.
-  SIMBAD était indisponible le 19/12.
+- **The orbit is real and new.** Independent refit: P = 1071 (+8/−7) d, Δχ² = 7022. All competing
+  models do much worse: acceleration only Δχ² 337, acceleration + jerk 1996, orbit longer than the
+  time span −2976 relative to the orbit, scan angle only 2588 (only +12 once the orbit is
+  fitted).
+- The RUWE and the excess noise are explained by the orbit. The acceleration published in Gaia DR3
+  (Acceleration7) is recovered in direction and, to within 10%, in magnitude. This is not an
+  independent confirmation: the DR3 epochs are included in the DR4 ones.
+- No published orbit or companion. Absent from GAMS DR4, the DR4 NSS tables, WDS, SB9,
+  VSX, GCVS and ORB6. It appears in the lists of accelerating stars (Whiting et al. 2023), without an orbit.
+  SIMBAD was unavailable on 19 December.
 
-## Pourquoi « douteux » comme naine brune
+## Why "doubtful" as a brown dwarf
 
-- **Excentricité et taille de l'orbite dégénérées.** Les deux périastres (2014,83 et 2017,77) ne sont
-  pas échantillonnés : e = 0,58-0,97 et a0 = 1,8-4,8 mas. Si le compagnon est sombre, M2 = 49-66 M_Jup
-  en médiane, mais 41-117 M_Jup à 95 %.
-- **La primaire est trop lumineuse et trop rouge pour une étoile seule** : environ 1 mag au-dessus de
-  la séquence principale empirique à sa couleur, ce qui la place dans la queue à 1-5 %. Une paire de
-  naines M (M1 ≈ 0,28-0,29, M2 ≈ 0,20 M☉, q ≈ 0,7) reproduit à la fois a0 et la plus grande partie de
-  l'écart photométrique.
-- Estimation : P(naine brune) ≈ 10-20 %, sans doute moins avec un prior de multiplicité réaliste. Le
-  scénario le plus probable est une **binaire de naines M dont l'orbite était inconnue**.
+- **Eccentricity and orbit size are degenerate.** Neither periastron (2014.83 and 2017.77) is
+  sampled: e = 0.58-0.97 and a0 = 1.8-4.8 mas. If the companion is dark, M2 = 49-66 M_Jup
+  at the median, but 41-117 M_Jup at 95%.
+- **The primary is too bright and too red for a single star**: about 1 mag above the
+  empirical main sequence at its colour, which puts it in the 1-5% tail. A pair of
+  M dwarfs (M1 ≈ 0.28-0.29, M2 ≈ 0.20 M☉, q ≈ 0.7) reproduces both a0 and most of
+  the photometric offset.
+- Estimate: P(brown dwarf) ≈ 10-20%, probably less with a realistic multiplicity prior. The
+  most likely scenario is an **M-dwarf binary whose orbit was unknown**.
 
-## Ce qui trancherait
+## What would settle it
 
-1. **Un ou deux spectres haute résolution en rouge ou proche infrarouge** (CARMENES, SPIRou, IRD,
-   MAROON-X ; J = 12,0). Si le compagnon est lumineux : système SB2 avec un rapport de flux ≈ 0,4-0,5,
-   K1 ≈ 9-15 km/s et K2 ≈ 14-21 km/s. S'il est sombre : raies simples.
-2. **Suivi en vitesse radiale de 2027 à 2029.** Pour un compagnon sombre, K1 = 2-6 km/s. Prochain
-   périastre en **2029,49 ± 0,10**.
+1. **One or two high-resolution red or near-infrared spectra** (CARMENES, SPIRou, IRD,
+   MAROON-X; J = 12.0). If the companion is luminous: an SB2 system with a flux ratio ≈ 0.4-0.5,
+   K1 ≈ 9-15 km/s and K2 ≈ 14-21 km/s. If it is dark: single-lined spectrum.
+2. **Radial-velocity monitoring from 2027 to 2029.** For a dark companion, K1 = 2-6 km/s. Next
+   periastron in **2029.49 ± 0.10**.

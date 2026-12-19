@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Masses par Monte-Carlo : M1 (Mann et al. 2019, M_Ks), orbite (MCMC s_tr, bootstrap), parallaxe corrigée
-de l'orbite et du biais DR4, puis M2 compagnon sombre, et les solutions à compagnon lumineux (séquence de
-Mamajek pour M_G, BP-RP en fonction de M_Ks) confrontées à la position CMD de la source.
+"""Monte Carlo masses: M1 (Mann et al. 2019, M_Ks), orbit (s_tr MCMC, bootstrap), parallax corrected
+for the orbit and the DR4 bias, then M2 for a dark companion, and the luminous-companion solutions (Mamajek
+sequence for M_G, BP-RP as functions of M_Ks) compared with the CMD position of the source.
 
-  python mass.py   (lit mcmc_s_tr.npz, mcmc_s_ccd.npz, boot.npy, ext/mamajek.txt) -> mass.json
+  python mass.py   (reads mcmc_s_tr.npz, mcmc_s_ccd.npz, boot.npy, ext/mamajek.txt) -> mass.json
 """
 import json
 import os
@@ -18,7 +18,7 @@ PLX6, sPLX, BIAS = 12.386168, 0.0607, -0.0619
 BP_RP = 2.8644
 
 # ── relations ──────────────────────────────────────────────────────────────
-MANN = [-0.642, -0.208, -8.43e-4, 7.87e-3, 1.42e-4, -2.13e-4]       # Mann et al. 2019, n = 5, sans [Fe/H]
+MANN = [-0.642, -0.208, -8.43e-4, 7.87e-3, 1.42e-4, -2.13e-4]       # Mann et al. 2019, n = 5, without [Fe/H]
 
 
 def mann_mass(mks):
@@ -27,7 +27,7 @@ def mann_mass(mks):
 
 
 _mk = np.linspace(4.0, 11.0, 2001)
-_mm = mann_mass(_mk)                     # décroissante
+_mm = mann_mass(_mk)                     # decreasing
 
 
 def mks_of_mass(m):
@@ -48,7 +48,7 @@ TAB = np.array(sorted(rows))
 
 
 def phot(mks):
-    """M_G, M_BP, M_RP d'une naine de séquence principale (Mamajek), NaN hors table (M_Ks > 10.5 : sombre)."""
+    """M_G, M_BP, M_RP of a main-sequence dwarf (Mamajek), NaN outside the table (M_Ks > 10.5: dark)."""
     mg = np.interp(mks, TAB[:, 0], TAB[:, 1], right=np.nan)
     bprp = np.interp(mks, TAB[:, 0], TAB[:, 2], right=np.nan)
     grp = np.interp(mks, TAB[:, 0], TAB[:, 3], right=np.nan)
@@ -81,14 +81,14 @@ def ti(a, om, Om, ci):
 
 
 def jac(a, om, Om, ci, h=1e-6):
-    """|∂(A,B,F,G)/∂(a, ω, Ω, cos i)| : passe du prior plat en Thiele-Innes au prior isotrope, a0 uniforme."""
+    """|∂(A,B,F,G)/∂(a, ω, Ω, cos i)|: converts the flat Thiele-Innes prior to the isotropic prior with uniform a0."""
     x = np.array([a, om, Om, ci])
     Jm = np.stack([(ti(*(x + h * np.eye(4)[k][:, None])) - ti(*(x - h * np.eye(4)[k][:, None]))) / (2 * h)
-                   for k in range(4)], axis=1)          # (4 sorties, 4 entrées, n)
+                   for k in range(4)], axis=1)          # (4 outputs, 4 inputs, n)
     return np.abs(np.linalg.det(np.moveaxis(Jm, -1, 0)))
 
 
-# ── échantillons d'orbite ──────────────────────────────────────────────────
+# ── orbit samples ──────────────────────────────────────────────────────────
 def load(name):
     z = np.load(os.path.join(OUT, f'mcmc_{name}.npz'))
     c = z['coeffs']
@@ -106,14 +106,14 @@ bt = np.load(os.path.join(OUT, 'boot.npy'))
 S['bootstrap'] = dict(P=bt[:, 0] / 365.25, e=bt[:, 1], a0=bt[:, 2], inc=bt[:, 3],
                       dplx=rng.normal(-0.25, 0.016, len(bt)), w_iso=np.ones(len(bt)))
 
-# ── tirages communs : parallaxe, M_Ks ───────────────────────────────────────
+# ── common draws: parallax, M_Ks ────────────────────────────────────────────
 def draws(n):
-    plx = PLX6 + rng.normal(0, sPLX, n) - BIAS + rng.normal(0, 0.02, n)   # biais DR4 : incertitude ad hoc 0,02 mas
+    plx = PLX6 + rng.normal(0, sPLX, n) - BIAS + rng.normal(0, 0.02, n)   # DR4 bias: ad hoc uncertainty of 0.02 mas
     return plx, KS + rng.normal(0, sKS, n)
 
 
 def m2_dark(alpha, P, M1):
-    """α³/P² = M2³/(M1+M2)² (compagnon sans lumière), bissection vectorielle."""
+    """α³/P² = M2³/(M1+M2)² (companion with no light), vectorised bisection."""
     f = alpha ** 3 / P ** 2
     lo, hi = np.full_like(f, 1e-5), np.full_like(f, 5.0)
     for _ in range(80):
@@ -127,11 +127,11 @@ M2G = np.linspace(0.01, 0.6, 600)
 
 
 def luminous_roots(alpha, P, mks_tot):
-    """Toutes les solutions (M1, M2) de deux naines MS : flux Ks total = observé et α = a (B - β_G)."""
+    """All (M1, M2) solutions for two MS dwarfs: total Ks flux = observed and α = a (B - β_G)."""
     out = []
     for al, p, mk in zip(alpha, P, mks_tot):
         mk2 = mks_of_mass(M2G)
-        f2 = flux(np.where(mk2 <= 10.5, mk2, np.nan))          # sous M9.5V : sombre
+        f2 = flux(np.where(mk2 <= 10.5, mk2, np.nan))          # below M9.5V: dark
         f1 = 10 ** (-0.4 * mk) - f2
         ok = f1 > 0
         mk1 = np.where(ok, -2.5 * np.log10(np.where(ok, f1, 1)), np.nan)
@@ -182,12 +182,12 @@ print(json.dumps(res['primary_single'], indent=1))
 for name, s in S.items():
     n = len(s['P'])
     plx, mks_app = draws(n)
-    plx = plx + s['dplx']                                               # correction d'orbite du 6p (≈ -0,25 mas)
+    plx = plx + s['dplx']                                               # orbit correction of the 6p (≈ -0.25 mas)
     mks = mks_app + 5 * np.log10(plx / 100)
-    M1 = mann_mass(mks) * (1 + rng.normal(0, 0.022, n))                 # dispersion intrinsèque de Mann 2019 + marge
-    alpha = s['a0'] / plx                                               # UA
+    M1 = mann_mass(mks) * (1 + rng.normal(0, 0.022, n))                 # intrinsic scatter of Mann 2019 + margin
+    alpha = s['a0'] / plx                                               # AU
     M2 = m2_dark(alpha, s['P'], M1)
-    # le compagnon de > 0,075 M☉ émet un peu : M1 recalculée sur le flux Ks restant, une itération suffit
+    # a companion above 0.075 M☉ emits a little: M1 recomputed from the remaining Ks flux, one iteration is enough
     mk2 = mks_of_mass(M2)
     f2 = flux(np.where(mk2 <= 10.5, mk2, np.nan))
     M1b = mann_mass(-2.5 * np.log10(np.maximum(10 ** (-0.4 * mks) - f2, 1e-12))) * (M1 / mann_mass(mks))
@@ -212,7 +212,7 @@ for name, s in S.items():
             P_M2_lt_13MJ=float(np.sum(ww * (M2 / MJ < 13)) / ww.sum()))
     print(name, json.dumps(res[name]['native'], indent=1))
 
-# solutions à compagnon lumineux sur un sous-échantillon MCMC s_tr
+# luminous-companion solutions on an s_tr MCMC subsample
 s = S['mcmc_s_tr']
 idx = rng.choice(len(s['P']), 1500, replace=False)
 plx, mks_app = draws(len(idx))
@@ -220,12 +220,12 @@ plx = plx + s['dplx'][idx]
 mks = mks_app + 5 * np.log10(plx / 100)
 roots = luminous_roots(s['a0'][idx] / plx, s['P'][idx], mks)
 nroots = np.array([len(r) for r in roots])
-hi = [max(r, key=lambda x: x[1]) for r in roots if len(r) > 1]       # branche lumineuse (M2 le plus grand)
+hi = [max(r, key=lambda x: x[1]) for r in roots if len(r) > 1]       # luminous branch (largest M2)
 lo = [min(r, key=lambda x: x[1]) for r in roots if len(r)]
 MG_obs = G_APP + 5 * np.log10((PLX6 - 0.25 - BIAS) / 100)
 res['luminous_branch'] = dict(
-    note='deux naines MS (Mann 2019 + séquence Mamajek) : flux Ks total observé et a0 = a (B - β_G) ; '
-         'la branche à grand M2 n existe que si a0 est assez petit (B - β_G culmine vers 0,17)',
+    note='two MS dwarfs (Mann 2019 + Mamajek sequence): total Ks flux = observed and a0 = a (B - β_G); '
+         'the large-M2 branch exists only if a0 is small enough (B - β_G peaks near 0.17)',
     frac_samples_with_luminous_root=float(np.mean(nroots > 1)),
     M2_luminous=summ([x[1] for x in hi]) if hi else None, M1_luminous=summ([x[0] for x in hi]) if hi else None,
     q_luminous=summ([x[1] / x[0] for x in hi]) if hi else None,
@@ -234,7 +234,7 @@ res['luminous_branch'] = dict(
     observed=dict(M_G=float(MG_obs), BP_RP=BP_RP))
 print(json.dumps(res['luminous_branch'], indent=1))
 
-# solution de la chasse (e = 0,831, a0 = 2,40) et meilleur ajustement de ce dossier, pour mémoire
+# hunt solution (e = 0.831, a0 = 2.40) and best fit from this folder, for reference
 for tag, a0, P in (('hunt_e0.83_a2.40', 2.3988, 1067.85), ('best_e0.754_a2.19', 2.1936, 1071.53)):
     plx = PLX6 - 0.25 - BIAS
     m1 = mann_mass(KS + 5 * np.log10(plx / 100))

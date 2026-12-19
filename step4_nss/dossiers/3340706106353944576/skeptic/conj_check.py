@@ -2,7 +2,7 @@
 duration, with Monte Carlo over independent Gaia errors (no correlations) and A = 0.845 +- 0.03, R1 = 22.3 +- 1.5 Rsun."""
 import sys
 import numpy as np
-sys.path.insert(0, '../dynamique')
+sys.path.insert(0, '../dynamics')
 from common import G
 rng = np.random.default_rng(3); N = 20000
 P = rng.normal(G['P'], G['sP'], N); Tp = rng.normal(G['Tp'], G['sTp'], N); e = rng.normal(G['e'], G['se'], N)

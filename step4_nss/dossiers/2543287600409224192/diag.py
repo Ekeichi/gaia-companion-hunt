@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Diagnostics par transit : résidus moyennés par transit vs modèle (dégénérescence e-a0),
-χ² par transit après l'orbite, et transits qui portent le signal.
+"""Per-transit diagnostics: transit-averaged residuals vs model (e-a0 degeneracy),
+per-transit χ² after the orbit, and the transits that carry the signal.
 
-  cd step3_dr4 && JAX_PLATFORMS=cpu python ../step4_nss/dossiers/2543287600409224192/diag.py
+  cd step3_dr4 && python ../step4_nss/dossiers/2543287600409224192/diag.py
   -> diag_transits.csv, diag.png, diag.json
 """
 import json
@@ -52,7 +52,7 @@ for e in (0.6, best['e'], 0.9, 0.97):
     curves[round(e, 3)] = (np.bincount(lab, m * w) / W, c, D.a0_from_AG(*p), P)
 m_best = curves[round(best['e'], 3)][0]
 res_b = rb - m_best
-chi_tr = W * res_b ** 2                         # χ² du transit moyenné après l'orbite
+chi_tr = W * res_b ** 2                         # χ² of the averaged transit after the orbit
 chi_null = W * rb ** 2
 np.savetxt(os.path.join(OUT, 'diag_transits.csv'),
            np.column_stack([tb + 2017.5, np.degrees(pb_), rb, eb, m_best, chi_null, chi_tr, np.bincount(lab)]),
@@ -71,17 +71,17 @@ json.dump(out, open(os.path.join(OUT, 'diag.json'), 'w'), indent=1)
 print(json.dumps(out, indent=1))
 
 fig, ax = plt.subplots(2, 1, figsize=(10, 7), sharex=True, gridspec_kw=dict(height_ratios=[3, 1]))
-ax[0].errorbar(tb + 2017.5, rb, eb * np.sqrt(s_tr), fmt='o', ms=3, color='k', label='résidus 6p moyennés par transit (err × √s_tr)')
+ax[0].errorbar(tb + 2017.5, rb, eb * np.sqrt(s_tr), fmt='o', ms=3, color='k', label='6p residuals averaged per transit (err × √s_tr)')
 for (k, v), c in zip(curves.items(), ('C0', 'C1', 'C2', 'C3')):
-    ax[0].plot(tb + 2017.5, v[0], 's', ms=4, mfc='none', color=c, label=f'e = {k} : a0 = {v[2]:.2f} mas, Δχ² = {v[1] - curves[round(best["e"], 3)][1]:.0f}')
+    ax[0].plot(tb + 2017.5, v[0], 's', ms=4, mfc='none', color=c, label=f'e = {k}: a0 = {v[2]:.2f} mas, Δχ² = {v[1] - curves[round(best["e"], 3)][1]:.0f}')
 P_yr = best['P_d'] / DAY
 for k in range(-2, 3):
     ax[0].axvline(2017.5 + best['Tp_yr_rel_2017p5'] + k * P_yr, color='gray', ls=':')
 ax[0].set_ylabel('AL (mas)')
 ax[0].legend(fontsize=7)
 ax[1].plot(tb + 2017.5, res_b / eb, 'o', ms=3, color='k')
-ax[1].set_ylabel('résidu / σ')
-ax[1].set_xlabel('année')
+ax[1].set_ylabel('residual / σ')
+ax[1].set_xlabel('year')
 ax[0].set_xlim(2014.8, 2020.2)
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, 'diag.png'), dpi=110)

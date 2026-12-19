@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Validation aveugle sur les orbites publiées de Gaia DR4 (dr4_known.csv, fourni par dr4_fetch.py).
+"""Blind validation on the published Gaia DR4 orbits (dr4_known.csv, from dr4_fetch.py).
 
-La recherche de dr4lib (ajustement 6 paramètres DR4 + projection (I - H)) tourne sur chaque source
-dont les époques sont en cache, sans connaître l'orbite, puis P, e et a0 sont comparés aux valeurs
-publiées.
+The dr4lib search (6-parameter DR4 fit + (I - H) projection) runs on every source whose epochs
+are cached, without knowing the orbit; P, e and a0 are then compared with the published values.
 
 Usage:
   validate.py scan <n> <workers>
@@ -63,7 +62,7 @@ def scan(nmax, nworkers):
             if i % 20 == 0 or i == len(ids):
                 el = time.time() - t0
                 print(f'  {i}/{len(ids)}  {el:.0f}s  '
-                      f'({i/max(el,1e-9):.2f}/s, reste ~'
+                      f'({i/max(el,1e-9):.2f}/s, remaining ~'
                       f'{(len(ids)-i)/max(i/max(el,1e-9),1e-9)/60:.0f} min)',
                       flush=True)
     with open(f'{HERE}/validation.pkl', 'wb') as fh:
@@ -88,7 +87,7 @@ def report():
         L.append(s)
 
     P('=' * 108)
-    P(f'VALIDATION v2 (projection (I-H) appliquee) -- {len(res)} orbites publiees')
+    P(f'VALIDATION v2 ((I-H) projection applied) -- {len(res)} published orbits')
     P('=' * 108)
     rows = []
     for sid, r in res.items():
@@ -104,7 +103,7 @@ def report():
         except Exception:
             continue
     if not rows:
-        P('  aucun resultat')
+        P('  no results')
         return
     P('')
     P(f"  {'source_id':>20}{'P_rec':>10}{'P_pub':>10}{'P/Pp':>8}{'e_rec':>8}"
@@ -118,16 +117,16 @@ def report():
     P('')
     for tol in (0.01, 0.02, 0.05, 0.10, 0.20, 0.50):
         k = int((ab < tol).sum())
-        P(f'  periode a moins de {tol*100:>4.0f} %  : {k:>4}/{len(rows)}'
+        P(f'  period within {tol*100:>4.0f} %  : {k:>4}/{len(rows)}'
           f'  ({100*k/len(rows):5.1f} %)')
     P('')
-    P(f"  ratio median P_rec/P_pub : {np.median(rat):.4f}")
-    P(f"  dispersion log10 du ratio : {np.std(np.log10(rat)):.4f} dex")
-    P(f"  chi2/dof median du fit    : {np.median([r['chi2'] for r in rows]):.3f}")
+    P(f"  median ratio P_rec/P_pub : {np.median(rat):.4f}")
+    P(f"  log10 scatter of ratio   : {np.std(np.log10(rat)):.4f} dex")
+    P(f"  median fit chi2/dof      : {np.median([r['chi2'] for r in rows]):.3f}")
     P('')
-    P('  RESULTAT : ' + ('SUCCES' if (ab < 0.02).mean() > 0.5
-                         else 'ECHEC' if (ab < 0.02).mean() < 0.2
-                         else 'PARTIEL'))
+    P('  RESULT: ' + ('SUCCESS' if (ab < 0.02).mean() > 0.5
+                     else 'FAILURE' if (ab < 0.02).mean() < 0.2
+                     else 'PARTIAL'))
     open(f'{HERE}/validation_report.txt', 'w').write("\n".join(L))
 
 

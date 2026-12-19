@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""À M_Ks fixé (6,59 ± 0,05), quelle couleur BP-RP ont les étoiles proches de DR3 x 2MASS (tap/ref_ks.csv) ?
-Une étoile seule de M_Ks 6,59 aussi rouge que la cible (2,86) est-elle courante ?"""
+"""At fixed M_Ks (6.59 ± 0.05), what BP-RP colour do nearby DR3 x 2MASS stars have (tap/ref_ks.csv)?
+Is a single star of M_Ks 6.59 as red as the target (2.86) common?"""
 import json, os
 import numpy as np, pandas as pd
 OUT = os.path.dirname(os.path.abspath(__file__))

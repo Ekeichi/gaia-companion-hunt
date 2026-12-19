@@ -4,7 +4,7 @@ import json, os, sys
 import numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
-HERE = os.path.dirname(os.path.abspath(__file__)); DYN = os.path.join(HERE, '..', 'dynamique')
+HERE = os.path.dirname(os.path.abspath(__file__)); DYN = os.path.join(HERE, '..', 'dynamics')
 sys.path.insert(0, DYN); os.chdir(DYN)
 from common import ltte_eb, lightcurves
 from ltte_fit import select, noise_scale, model

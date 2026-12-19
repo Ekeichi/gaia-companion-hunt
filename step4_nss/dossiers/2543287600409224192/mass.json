@@ -589,7 +589,7 @@
   }
  },
  "luminous_branch": {
-  "note": "deux naines MS (Mann 2019 + séquence Mamajek) : flux Ks total observé et a0 = a (B - β_G) ; la branche à grand M2 n existe que si a0 est assez petit (B - β_G culmine vers 0,17)",
+  "note": "two MS dwarfs (Mann 2019 + Mamajek sequence): total Ks flux = observed and a0 = a (B - β_G); the large-M2 branch exists only if a0 is small enough (B - β_G peaks near 0.17)",
   "frac_samples_with_luminous_root": 0.9153333333333333,
   "M2_luminous": {
    "med": 0.19727513629290053,

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prédictions pour le suivi (tirages MCMC s_tr, prior natif et e <= 0,95) :
-  - dates des prochains périastres et apoastres,
-  - compagnon sombre : vitesse radiale de la primaire (au signe près : ω, Ω ambigus sans VR), variation 2027-2029,
-  - compagnon lumineux (branche q ≈ 0,7 de mass.json) : K1, K2 et séparation projetée à l'apoastre 2028.
+"""Follow-up predictions (s_tr MCMC draws, native prior and e <= 0.95):
+  - dates of the next periastra and apastra,
+  - dark companion: radial velocity of the primary (up to a sign: ω, Ω ambiguous without RVs), variation 2027-2029,
+  - luminous companion (q ≈ 0.7 branch of mass.json): K1, K2 and projected separation at the 2028 apastron.
 """
 import json
 import os
@@ -13,13 +13,13 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DAY, PLX = 365.25, 12.198
 z = np.load(os.path.join(OUT, 'mcmc_s_tr.npz'))
 best = json.load(open(os.path.join(OUT, 'fit_results.json')))['best']
-t0 = best['Tp_yr_rel_2017p5'] + 2017.5 + best['M0'] / (2 * np.pi) * best['P_d'] / DAY   # 2017.5 + t[0] : M = M0 à t[0]
+t0 = best['Tp_yr_rel_2017p5'] + 2017.5 + best['M0'] / (2 * np.pi) * best['P_d'] / DAY   # 2017.5 + t[0]: M = M0 at t[0]
 rng = np.random.default_rng(5)
 idx = rng.choice(len(z['e']), 3000, replace=False)
 P = np.exp(z['lnP'][idx]) / DAY
 e, M0, C = z['e'][idx], z['M0'][idx], z['coeffs'][idx]
-Tp = t0 - M0 / (2 * np.pi) * P                     # un périastre (années calendaires)
-nxt = Tp + np.ceil((2027.0 - Tp) / P) * P - P      # dernier périastre avant 2027
+Tp = t0 - M0 / (2 * np.pi) * P                     # one periastron (calendar years)
+nxt = Tp + np.ceil((2027.0 - Tp) / P) * P - P      # last periastron before 2027
 nxt2 = nxt + P
 
 
@@ -31,7 +31,7 @@ def ecc_anom(M, e):
 
 
 def rv_dark(tt, P, e, Tp, C):
-    """Vitesse radiale de la primaire (km/s, au signe près) pour un compagnon sombre : a1 = a0/ϖ."""
+    """Radial velocity of the primary (km/s, up to a sign) for a dark companion: a1 = a0/ϖ."""
     B, G, A, F = C.T
     k = (A * A + B * B + F * F + G * G) / 2
     j = A * G - B * F
@@ -47,14 +47,14 @@ def rv_dark(tt, P, e, Tp, C):
 
 tt = np.linspace(2027.0, 2030.5, 701)
 v, K = rv_dark(tt, P, e, Tp, C)
-pre = (tt[:, None] < nxt2 - 0.15)                   # avant le prochain passage
+pre = (tt[:, None] < nxt2 - 0.15)                   # before the next passage
 dv_pre = np.array([np.ptp(v[pre[:, i], i]) for i in range(len(idx))])
 dv_all = np.ptp(v, axis=0)
 q = lambda x: [round(float(y), 3) for y in np.percentile(x, [2.5, 16, 50, 84, 97.5])]
 sel = e <= 0.95
 
 
-# séparation projetée de l'orbite relative pour la branche lumineuse : photocentre x a_rel/a0
+# projected separation of the relative orbit for the luminous branch: photocentre x a_rel/a0
 def photocentre(tt, P, e, Tp, C):
     M = 2 * np.pi * (tt - Tp) / P
     E = ecc_anom(np.mod(M, 2 * np.pi), e)

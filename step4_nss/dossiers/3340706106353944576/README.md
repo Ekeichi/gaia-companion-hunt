@@ -1,82 +1,82 @@
-# HD 245040 : une géante en orbite avec une binaire à éclipses (système triple)
+# HD 245040: a giant in orbit with an eclipsing binary (triple system)
 
 Gaia DR4 3340706106353944576 · HD 245040 · BD+11 859 · TYC 709-757-1 · TIC 436009284 ·
-2MASS J05343228+1141337 · RA 83,6345°, Dec +11,6927° · G = 9,3, géante K4-5 III, ≈ 815-860 pc.
+2MASS J05343228+1141337 · RA 83.6345°, Dec +11.6927° · G = 9.3, K4-5 III giant, ≈ 815-860 pc.
 
-Trouvé le 19/12/2026 par `step4_nss/photocentre.py` comme faux candidat « compagnon compact » : le
-compagnon de la géante était trop lourd pour une étoile ordinaire, et pourtant presque invisible.
-L'analyse a été refaite sous quatre angles indépendants (photométrie, dynamique, physique,
-catalogues), puis auditée séparément (`sceptique/`).
+Found on 19 December 2026 by `step4_nss/photocentre.py` as a false "compact companion" candidate: the
+giant's companion was too massive for an ordinary star, yet almost invisible.
+The analysis was redone from four independent angles (photometry, dynamics, physics,
+catalogues), then audited separately (`skeptic/`).
 
-## Établi
+## Established
 
-- **Orbite externe** (déjà publiée comme SB1 dans Gaia DR3 ; AstroSpectroSB1 en DR4) :
-  P = 857,5 j, e = 0,29, i = 87,7°, K1 = 20,4 km/s, f(M) = 0,66 M☉.
-- **Binaire à éclipses interne**, P = 1,18571409 ± 0,00000011 j. Elle est présente dans tous les
-  secteurs TESS exploitables de 2018 à 2026 (S6, S71, S72, S98, S1751). Les profondeurs diluées par la
-  géante valent 6976 ppm (primaire) et 4052 ppm (secondaire), dans un rapport de 0,58.
-- **Le signal vient bien de cette étoile.** Les images de différence TESS sont centrées sur la cible.
-  Aucun voisin Gaia ne peut produire ces éclipses (il faudrait une profondeur supérieure à 113 %). Les
-  éclipses sont aussi détectées dans les époques Gaia DR4 G, BP et RP à l'éphéméride TESS
-  (p < 2,5×10⁻⁴), donc à moins de ~1″.
-- **La binaire tourne autour de la géante.** Les instants d'éclipse suivent l'effet de temps de lumière
-  prédit par l'orbite Gaia : A = M1/M2 = 0,845 ± 0,027 (bootstrap 95 % : 0,78-0,88). χ² = 168/164,
-  contre 1156/165 pour une éphéméride linéaire ; ΔBIC = 90. Le sceptique a fait un audit indépendant
-  et trouve le même résultat.
-- **Masses dynamiques, sans modèle stellaire** : géante M1 ≈ 1,9-2,0 M☉, paire interne M2 ≈
-  2,25-2,29 M☉. Une étoile unique de 2,25 M☉ serait trop lumineuse, puisque la paire ne fournit que
-  ~2,5 % de la lumière G. Les deux étoiles sont différentes : la plus probable est une étoile F
-  d'environ 1,4 M☉ avec une étoile F tardive ou G d'environ 1,0 M☉. Les âges concordent vers 1,2-1,6 Gyr.
-- Le triple est **dynamiquement stable**. La source est aussi **détectée en rayons X** par eROSITA
+- **Outer orbit** (already published as an SB1 in Gaia DR3; AstroSpectroSB1 in DR4):
+  P = 857.5 d, e = 0.29, i = 87.7°, K1 = 20.4 km/s, f(M) = 0.66 M☉.
+- **Inner eclipsing binary**, P = 1.18571409 ± 0.00000011 d. It is present in every usable TESS
+  sector from 2018 to 2026 (S6, S71, S72, S98, S1751). The depths, diluted by the giant, are
+  6976 ppm (primary) and 4052 ppm (secondary), a ratio of 0.58.
+- **The signal does come from this star.** The TESS difference images are centred on the target.
+  No Gaia neighbour can produce these eclipses (it would need a depth above 113%). The eclipses
+  are also detected in the Gaia DR4 G, BP and RP epochs at the TESS ephemeris
+  (p < 2.5×10⁻⁴), hence within ~1″.
+- **The binary orbits the giant.** The eclipse times follow the light-travel-time effect
+  predicted by the Gaia orbit: A = M1/M2 = 0.845 ± 0.027 (bootstrap 95%: 0.78-0.88). χ² = 168/164,
+  against 1156/165 for a linear ephemeris; ΔBIC = 90. The skeptic audit, done independently, finds
+  the same result.
+- **Dynamical masses, without a stellar model**: giant M1 ≈ 1.9-2.0 M☉, inner pair M2 ≈
+  2.25-2.29 M☉. A single 2.25 M☉ star would be too luminous, since the pair supplies only
+  ~2.5% of the G light. The two stars differ: the most likely pair is an F star of about
+  1.4 M☉ with a late-F or G star of about 1.0 M☉. The ages agree at around 1.2-1.6 Gyr.
+- The triple is **dynamically stable**. The source is also **detected in X-rays** by eROSITA
   (eRASS:3, L_X ≈ 2×10³⁰ erg/s).
 
-## Probable, pas démontré
+## Probable, not demonstrated
 
-- **Occultation de la binaire par la géante** dans TESS S98 (novembre 2025). Cinq éclipses
-  consécutives manquent (BTJD 3992,52 → 3994,89), et aucune éclipse décalée n'est trouvée. Le flux
-  remonte de +1,1 % à la sortie, avec un fond nominal et un centroïde immobile. Tout cela tombe à ~1σ
-  de la conjonction prédite (paramètre d'impact 18,8 R☉ < R★ ≈ 23 R☉, P = 0,85). L'entrée n'est pas
-  observée (lumière diffusée) et la baisse de flux dépend du pipeline. Si l'occultation est confirmée,
-  ce serait un **triple à triple éclipse**. Sa période externe dépasserait celles de la compilation
-  TESS de Powell et al. 2026 (maximum 604 j), qui ne couvre ni Kepler ni le sol.
-- **Nouveauté.** Ni les éclipses ni la nature triple n'apparaissent dans VSX, GCVS, ZTF, ATLAS,
-  ASAS-SN, KELT (classée non variable), Gaia DR3/DR4 vari, Prša et al. 2022, Kostov et al. 2025
-  (TESS 10k), Tokovinin MSC, WDS, SB9, les triples LAMOST, Czavalinga et al. 2023, les articles
-  DR4 de décembre 2026 lus, ni sur le web. Le 19/12 : arXiv (titres et résumés, 6 noms dont
-  l'identifiant Gaia) donne 0 résultat, contre 113 pour le contrôle HD 209458. ADS/SciX en texte
-  intégral (`full:` sur les 5 noms) donne 0 résultat, alors que le contrôle `full:"HD 209458"` en donne
-  beaucoup. SIMBAD (miroir de Harvard, données au 14/10/2026) connaît l'étoile sous TYC 709-757-1,
-  classée binaire spectroscopique, avec une seule référence : Gaia Collaboration, Arenou et al. 2023
-  (l'orbite SB1 de DR3). Il ne mentionne ni les éclipses ni le triple, et ne relie pas le nom
-  HD 245040, qui vient de l'identification Tycho-2/HD de Fabricius et al. 2002 (VizieR IV/25).
-  **Nouveau à notre connaissance.**
+- **Occultation of the binary by the giant** in TESS S98 (November 2025). Five consecutive
+  eclipses are missing (BTJD 3992.52 → 3994.89), and no shifted eclipse is found. The flux
+  rises by +1.1% at egress, with a nominal background and a fixed centroid. All of this falls within ~1σ
+  of the predicted conjunction (impact parameter 18.8 R☉ < R★ ≈ 23 R☉, P = 0.85). Ingress is not
+  observed (scattered light) and the flux drop depends on the pipeline. If the occultation is confirmed,
+  this would be a **triply eclipsing triple**. Its outer period would exceed those in the
+  TESS compilation of Powell et al. 2026 (maximum 604 d), which covers neither Kepler nor ground-based data.
+- **Novelty.** Neither the eclipses nor the triple nature appear in VSX, GCVS, ZTF, ATLAS,
+  ASAS-SN, KELT (classified as non-variable), Gaia DR3/DR4 vari, Prša et al. 2022, Kostov et al. 2025
+  (TESS 10k), Tokovinin MSC, WDS, SB9, the LAMOST triples, Czavalinga et al. 2023, the December 2026
+  DR4 papers we read, nor on the web. On 19 December: arXiv (titles and abstracts, 6 names including
+  the Gaia identifier) returns 0 results, against 113 for the control HD 209458. ADS/SciX full text
+  (`full:` on the 5 names) returns 0 results, whereas the control `full:"HD 209458"` returns
+  many. SIMBAD (Harvard mirror, data as of 14 October 2026) knows the star as TYC 709-757-1,
+  classified as a spectroscopic binary, with a single reference: Gaia Collaboration, Arenou et al. 2023
+  (the DR3 SB1 orbit). It mentions neither the eclipses nor the triple, and does not link the name
+  HD 245040, which comes from the Tycho-2/HD identification of Fabricius et al. 2002 (VizieR IV/25).
+  **New to our knowledge.**
 
-## Prédictions
+## Predictions
 
-- Occultations de la binaire par la géante : **20 mars 2028**, 27 juillet 2030 (inobservable),
-  1er décembre 2032. Fenêtre de ± 5 j tant que l'événement S98 n'est pas confirmé.
-- Transit de la binaire devant la géante : 17 janvier 2029 (rasant).
-- TESS n'observera pas l'occultation de 2028 selon les pointages publiés.
+- Occultations of the binary by the giant: **20 March 2028**, 27 July 2030 (unobservable),
+  1 December 2032. Window of ± 5 d until the S98 event is confirmed.
+- Transit of the binary across the giant: 17 January 2029 (grazing).
+- TESS will not observe the 2028 occultation according to the published pointings.
 
-## Ce qui trancherait
+## What would settle it
 
-1. **Spectroscopie haute résolution**, idéalement dans le bleu, où la paire fait ~8 % de la lumière
-   en B. On attend les raies d'une étoile F à rotation rapide (v sin i ≈ 40-70 km/s, K ≈ 115-135 km/s)
-   et une vitesse systémique de la paire en antiphase avec la géante.
-2. **Photométrie au sol multibande des éclipses** (V ≈ 9,9) : profondeur ~2-3 % en B contre ~0,7 %
-   en I.
-3. **Instants d'éclipse en 2027-2028**, à une autre phase de l'orbite externe (O−C attendu ≈ +8 min).
-4. Suivre en entier l'occultation de mars 2028.
+1. **High-resolution spectroscopy**, ideally in the blue, where the pair contributes ~8% of the
+   B-band light. Expected: the lines of a rapidly rotating F star (v sin i ≈ 40-70 km/s,
+   K ≈ 115-135 km/s) and a systemic velocity of the pair in antiphase with the giant.
+2. **Multiband ground-based photometry of the eclipses** (V ≈ 9.9): depth ~2-3% in B against ~0.7%
+   in I.
+3. **Eclipse times in 2027-2028**, at another phase of the outer orbit (expected O−C ≈ +8 min).
+4. Follow the March 2028 occultation in full.
 
-## Fichiers
+## Files
 
-- `photometrie/` : éclipses dans TESS (courbes de lumière, images de différence, voisins), époques
-  photométriques Gaia, recherche de l'occultation dans S98.
-- `dynamique/` : instants d'éclipse, effet de temps de lumière, masses, dates de conjonction.
-- `physique/` : SED à trois composantes, modèle de la binaire à éclipses, âges, prédictions.
-- `nouveaute/` : catalogues et bases consultés.
-- `sceptique/` : audit indépendant.
-- `rnaas/` : note de recherche (texte, figure, PDF).
+- `photometry/`: eclipses in TESS (light curves, difference images, neighbours), Gaia epoch
+  photometry, search for the occultation in S98.
+- `dynamics/`: eclipse times, light-travel-time effect, masses, conjunction dates.
+- `physics/`: three-component SED, eclipsing-binary model, ages, predictions.
+- `novelty/`: catalogues and databases consulted.
+- `skeptic/`: independent audit.
+- `rnaas/`: research note (text, figure, PDF).
 
-Les données TESS et Gaia brutes ne sont pas versionnées : les scripts les lisent dans
-`data/hd245040/` à la racine du dépôt (ou dans `$C3340`).
+The raw TESS and Gaia data are not version-controlled: the scripts read them from
+`data/hd245040/` at the repository root (or from `$C3340`).

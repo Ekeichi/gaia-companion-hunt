@@ -1,15 +1,15 @@
 ridge M_Ks 5.15 - 9.99  n stars 6800
-M_Ks tot = 6.591; étoile seule (ridge) : M_G 10.11, BP-RP 2.516   observé 10.41, 2.864
-ridge à BP-RP=2.864 : M_Ks 7.52, M_G 11.32
-a0=1.84: a0 max (compagnon MS lumineux)=4.07 à q=0.39
+M_Ks tot = 6.591; single star (ridge): M_G 10.11, BP-RP 2.516   observed 10.41, 2.864
+ridge at BP-RP=2.864: M_Ks 7.52, M_G 11.32
+a0=1.84: a0 max (luminous MS companion)=4.07 at q=0.39
    q=0.11 M1=0.347 M2=0.039 -> MG=10.11 BPRP=2.52 beta=0.00 a=18.2mas | q=0.77 M1=0.276 M2=0.211 -> MG=10.30 BPRP=2.77 beta=0.34 a=19.7mas
-a0=2.19: a0 max (compagnon MS lumineux)=4.07 à q=0.39
+a0=2.19: a0 max (luminous MS companion)=4.07 at q=0.39
    q=0.13 M1=0.347 M2=0.046 -> MG=10.11 BPRP=2.52 beta=0.00 a=18.3mas | q=0.73 M1=0.281 M2=0.204 -> MG=10.29 BPRP=2.75 beta=0.31 a=19.6mas
-a0=2.40: a0 max (compagnon MS lumineux)=4.07 à q=0.39
+a0=2.40: a0 max (luminous MS companion)=4.07 at q=0.39
    q=0.15 M1=0.347 M2=0.051 -> MG=10.11 BPRP=2.52 beta=0.00 a=18.4mas | q=0.71 M1=0.284 M2=0.201 -> MG=10.28 BPRP=2.74 beta=0.29 a=19.6mas
-a0=2.85: a0 max (compagnon MS lumineux)=4.07 à q=0.39
+a0=2.85: a0 max (luminous MS companion)=4.07 at q=0.39
    q=0.18 M1=0.347 M2=0.063 -> MG=10.11 BPRP=2.52 beta=0.00 a=18.6mas | q=0.65 M1=0.291 M2=0.190 -> MG=10.27 BPRP=2.71 beta=0.25 a=19.6mas
-a0=3.50: a0 max (compagnon MS lumineux)=4.07 à q=0.39
+a0=3.50: a0 max (luminous MS companion)=4.07 at q=0.39
    q=0.23 M1=0.347 M2=0.079 -> MG=10.11 BPRP=2.52 beta=0.00 a=18.8mas | q=0.54 M1=0.306 M2=0.165 -> MG=10.27 BPRP=2.69 beta=0.17 a=19.4mas
-a0=4.80: a0 max (compagnon MS lumineux)=4.07 à q=0.39
+a0=4.80: a0 max (luminous MS companion)=4.07 at q=0.39
    

@@ -1,0 +1,78 @@
+{
+ "object": "Gaia DR3/DR4 3340706106353944576 = TYC 709-757-1 = HD 245040 (HDE, K5) = BD+11 859 = TIC 436009284 = 2MASS J05343228+1141337; G(DR3) = 9.29",
+ "query_date": "2026-12-19",
+ "simbad": {
+  "simbad.cds.unistra.fr (TAP + sim-id)": "HTTP 404, CDS under a cybersecurity incident since 7 Dec 2026",
+  "simbad.cfa.harvard.edu (mirror, data as of 2026-10-14) TAP + sim-id": "timeouts at first; answered later on 2026-12-19: TYC 709-757-1, object type SB*, 6 identifiers (no HD or BD name), a single reference: 2023A&A...674A..34G (Gaia DR3 multiplicity); HD 245040 and HD 245041 not found as identifiers",
+  "simbad.idia.ac.za TAP": "connection refused",
+  "simbad.harvard.edu": "redirect then timeout",
+  "Sesame CfA": "Vega OK (cached); TYC 709-757-1 timeout; HD 245040 resolved only via local VizieR (HDE)",
+  "indirect": "Maiz Apellaniz+2023 (J/A+A/677/A137) copied SIMBAD around 2023: SimId = TYC 709-757-1, SimVar = SB1, SimPer = 857.1 d (= Gaia DR3 orbit), no spectral type"
+ },
+ "vizier_cfa_cone10": {
+  "no -source (all catalogues)": "138 catalogues examined; response cut by the server at ~120 s after I-VI, VII, B/mk",
+  "J/ by recent volumes (AJ 150-17x, ApJS 24x-28x, A+A 62x-71x, MNRAS 48x-54x, ApJ 87x-10xx, RAA, PASP 13x, AcA 7x, PASJ 7x)": "43 complete chunks (curl rc 0)",
+  "J/ older volumes": "partial (per-journal queries cut off)"
+ },
+ "notable_hits": {
+  "I/357/tbosb1 Gaia DR3 NSS": "SB1 P = 857.107 d, e = 0.289, K1 = 20.23 km/s",
+  "B/mk (Skiff)": "HD 245040 K5 (Cannon 1931) ; DO 1175 K5 (Dearborn 1947)",
+  "V/153,V/156,V/162,V/164 LAMOST LRS": "2 epochs: 2016-02-20 RV 15.09, 2023-02-22 RV 13.91 km/s; Teff 4500, logg 2.17, [Fe/H] -0.02; no MRS",
+  "J/A+A/659/A95 Survey of Surveys": "corrected LAMOST RV 19.94 +- 1.31 (2016); flagBinary empty",
+  "J/MNRAS/522/29 Green+2023 TESS ellipsoidals": "present in the all-TIC table, Score = 0 (not a candidate)",
+  "J/AJ/155/39 KELT Oelkers+2018": "table5 = NON-variable sources, rms 1 % (30 min, 2 h, 1 d)",
+  "J/A+A/712/A171 eRASS:3 (Ramos-Ceja+2026)": "3eRASS J053432.6+114133 at 4.9 arcsec (error 4.4), DetLike 11.8, 8.9 +- 3.4 counts, F(0.2-2.3 keV) = 2.45e-14 cgs, Gaia DR3 counterpart = the target",
+  "J/A+A/677/A137 Maiz Apellaniz+2023": "Var NOT_AVAILABLE, SimVar SB1",
+  "GAMS (Shahaf+2026, tap.gams-triage.org)": "row present: AMRF 0.691 +- 0.043, q_min 1.15, p_ms 0, p_tr 4e-20, status m1_flag_m (giant primary) -> outside the clean selection 'P_TR<0.1, no flag M'",
+  "J/ApJS/279/50 Kostov+2025 table2 (~900,000 unvetted)": "target absent; neighbour TIC 436014002 (Gaia DR3 3340694355323424768, G 14.9) present at 35.8 arcsec",
+  "IV/25 Fabricius+2002 (Tycho-2 HD identifications)": "TYC 709-757-1 = HD 245040, K5"
+ },
+ "absent_with_2deg_control": [
+  "B/vsx",
+  "B/gcvs (gcvs, nsv)",
+  "B/wds",
+  "B/sb9",
+  "J/ApJS/235/6 MSC Tokovinin Dec 2023",
+  "J/ApJS/249/18 ZTF Chen+2020",
+  "J/AJ/156/241 ATLAS Heinze+2018",
+  "II/366 ASAS-SN",
+  "I/358 Gaia DR3 vari",
+  "J/ApJS/258/16 Prsa+2022",
+  "III/286 APOGEE DR17",
+  "J/ApJS/279/50 Kostov+2025 (tables 2,3,4; also by TIC)",
+  "J/A+A/704/A317 TEQUILA",
+  "J/ApJS/276/57 Gao+2025",
+  "J/ApJS/280/26 Shi+2025",
+  "J/ApJS/284/5 LAMOST-MRS spectroscopic triples",
+  "J/A+A/708/A249 Bailer-Jones+2026",
+  "J/A+A/709/A62 Mueller-Horn+2026",
+  "J/A+A/709/A180 Schmitt+2026 (eROSITA+TESS)",
+  "J/AJ/164/137 Kounkel+2022",
+  "J/ApJS/268/4 Fetherolf+2023",
+  "J/ApJ/919/131 Hon+2021",
+  "J/MNRAS/529/1802",
+  "J/other/RAA/19.64",
+  "J/ApJS/235/5",
+  "J/ApJS/259/50"
+ ],
+ "absent_by_identifier": [
+  "J/A+A/670/A75 Czavalinga+2023 (GaiaDR3)",
+  "J/MNRAS/521/5927 Jayasinghe+2023 (Source; target at f(M)=0.645 > threshold 0.5 but absent)",
+  "J/A+A/696/A82 Navarrete+2025",
+  "J/AJ/170/322 Esmer+2025 ETV",
+  "J/MNRAS/548/G671 Sreenivas+2026",
+  "J/ApJS/279/37 Zhou+2025",
+  "J/A+A/685/A62 IJspeert+2024",
+  "J/MNRAS/527/3995 and J/ApJS/259/66 Kostov TGV quadruples"
+ ],
+ "other_services": {
+  "Gaia TAP DR4": "vari_summary 0, vari_eclipsing_binary 0 (control: 5 vari sources within 0.5 deg, including 1 EB); DR3 vari_summary 0",
+  "Gaia DR4 nss_multiple_orbits, bh_two_body_orbit": "empty for the source (files from the 1st agent)",
+  "SDSS DR19 apogee_drp_allvisit": "0 visits within +-1 deg (426 within +-6 deg) -> no APOGEE spectrum",
+  "SuperWASP DR1 (wasp.cerit-sc.cz)": "no object within 3 deg (control WASP-12 OK) -> field not covered",
+  "ExoFOP-TESS": "no TOI/CTOI, no notes, spectroscopy, imaging or time series",
+  "MSC online (astro.ulb.ac.be)": "unreachable (timeout)",
+  "ADS": "not queried by script (token required); full-text search by hand on SciX on 2026-12-19 for the 5 identifiers: 0 results (control full:\"HD 209458\": many)"
+ },
+ "web_literature": "no mention of the identifiers (TYC, TIC, HD 245040, BD+11 859, 2MASS, Gaia); arXiv 2612.09075, 2612.15890, 2612.06171, 2612.10109, 2605.20080, 2601.21125 read: target not cited"
+}

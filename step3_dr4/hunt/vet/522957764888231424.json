@@ -43,8 +43,8 @@
    }
   ],
   "aliases_of_best_cyc_yr": {
-   "1/an": 1.0,
-   "précession": 5.8
+   "1/yr": 1.0,
+   "precession": 5.8
   }
  },
  "halves": [
@@ -75,6 +75,6 @@
   "a0_over_sigma": 42.2,
   "nss_cut_158_over_sqrtP": 9.1,
   "passes_nss_a0_cut": true,
-  "note": "erreurs à P, e, M0 fixés, gonflées par le chi2 réduit si > 1 : borne basse"
+  "note": "errors at fixed P, e, M0, inflated by the reduced chi2 if > 1: lower bound"
  }
 }

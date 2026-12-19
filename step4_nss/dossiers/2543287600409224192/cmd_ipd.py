@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Position CMD (binarité non résolue de la primaire ?) et ipd_gof_harmonic_amplitude comparés à des étoiles
-semblables de DR4 (tap/cmd_ref.csv : ϖ > 8 mas, ϖ/σ > 50, 2,78 < BP-RP < 2,95 ; requête peut-être tronquée)."""
+"""CMD position (unresolved binarity of the primary?) and ipd_gof_harmonic_amplitude compared with similar
+DR4 stars (tap/cmd_ref.csv: ϖ > 8 mas, ϖ/σ > 50, 2.78 < BP-RP < 2.95; query possibly truncated)."""
 import json, os
 import numpy as np, pandas as pd
 OUT = os.path.dirname(os.path.abspath(__file__))
 c = pd.read_csv(os.path.join(OUT, 'tap/cmd_ref.csv'))
 c = c[c.source_id != 2543287600409224192]
 MG = 14.982865 + 5 * np.log10(12.386168 / 100)
-MGc = 14.982865 + 5 * np.log10((12.144 + 0.062) / 100)     # parallaxe corrigée de l'orbite et du biais
+MGc = 14.982865 + 5 * np.log10((12.144 + 0.062) / 100)     # parallax corrected for the orbit and the bias
 s = c[(np.abs(c.bp_rp - 2.864) < 0.03) & (c.ruwe < 1.2)]
 q = np.percentile(s.mg, [5, 16, 50, 84, 95])
 lk = c[(np.abs(c.g - 14.98) < 0.5)]
