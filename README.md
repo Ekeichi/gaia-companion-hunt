@@ -9,7 +9,8 @@ published by ESA.
 - **HD 245040 (TYC 709-757-1), a hierarchical triple, new to our knowledge.** A K giant orbits a
   1.19-day eclipsing binary every 857 days. The eclipse times follow the light-travel delay
   predicted by the Gaia orbit, which gives dynamical masses (1.98 ± 0.15 and 2.29 ± 0.08 M☉).
-  Dossier and RNAAS note: [`step4_nss/dossiers/3340706106353944576/`](step4_nss/dossiers/3340706106353944576/).
+  Dossier and RNAAS note: [`step4_nss/dossiers/3340706106353944576/`](step4_nss/dossiers/3340706106353944576/);
+  preprint: [doi:10.5281/zenodo.25422487](https://doi.org/10.5281/zenodo.25422487).
 - **Pre-registered search** of 15,067 stars: 1048 candidates above the frozen threshold, 188 without
   a flag, 179 that pass the vetting tests. None has an orbit in Gaia DR4; 17 have one in DR3, 16 of
   them at the same period. That leaves 162 orbits absent from the Gaia catalogues, to be treated as

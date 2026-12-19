@@ -17,30 +17,33 @@ Red giant stars (1372) --- Astrometric binary stars (79) --- Light travel time e
 
 Gaia DR4 publishes millions of astrometric and spectroscopic orbits. Companions that are too
 massive for their faint contribution to the light make dark-companion candidates
-\citep{Arenou2023}. Unresolved inner binaries are a known way to mimic them. Here we report
+\citep{Arenou2023}, and unresolved inner binaries are a known way to mimic them. Here we report
 one such system, found while searching Gaia DR4 for dark companions:
-HD 245040 (TYC 709-757-1, Gaia DR4 3340706106353944576, TIC 436009284, $G=9.3$), a K4--5\,III giant whose
+HD 245040 (TYC 709-757-1, Gaia DR4 3340706106353944576, TIC 436009284, $G=9.3$), a K giant whose
 companion is a 1.19-day eclipsing binary (EB).
 
 \section{The outer orbit}
 
 The Gaia DR4 \citep{GaiaDR4} AstroSpectroSB1 solution gives $P_{\rm out}=857.5\pm0.9$\,d, $e=0.290\pm0.004$,
-$i=87.7\pm0.3^\circ$, $K_1=20.39\pm0.24$\,km\,s$^{-1}$ and $f(M)=0.66\,M_\odot$. This agrees
-with the DR3 SB1 orbit ($P=857.1\pm3.6$\,d). After correcting the published parallax bias \citep{Hernandez2026}, the
-parallax is $\varpi=1.228$\,mas ($d\approx815$\,pc). This gives $L\approx190$--$215\,L_\odot$
-(bolometric correction from \citealt{Andrae2018}), $T_{\rm eff}\approx4500$\,K and
-$R\approx23\,R_\odot$. PARSEC isochrones \citep{Bressan2012} then give $M_1\approx1.8$--$1.95\,M_\odot$.
-The FLAME masses (5.3 and 2.8\,$M_\odot$) imply luminosities 2--6 times higher than the parallax
-allows. Used at face value, they turn the companion into a spurious ${\sim}3.8\,M_\odot$ dark object.
+$i=87.7\pm0.3^\circ$, $K_1=20.39\pm0.24$\,km\,s$^{-1}$ and $f(M)=0.66\,M_\odot$, in agreement
+with the DR3 SB1 orbit ($P=857.1\pm3.6$\,d). LAMOST gives $T_{\rm eff}\approx4500$\,K and
+$\log g\approx2.2$ (the historical HD type, K5, is later than this temperature implies). The
+bias-corrected parallax \citep{Hernandez2026}, $\varpi=1.228$\,mas ($d\approx815$\,pc), and an
+extinction $A_G\approx0.5$ ($A_V\approx0.6$ from a fit of the spectral energy distribution) give
+$L\approx190\,L_\odot$ (bolometric correction from \citealt{Andrae2018}; 120\,$L_\odot$ without
+extinction) and $R\approx23\,R_\odot$. PARSEC isochrones \citep{Bressan2012} then give
+$M_1\approx1.8$--$1.95\,M_\odot$. The FLAME masses derived from the Gaia RVS and XP parameters
+(5.3 and 2.8\,$M_\odot$) imply luminosities 2--6 times higher than the parallax allows; used at
+face value, they turn the companion into a spurious ${\sim}3.8\,M_\odot$ dark object.
 
 \section{The inner eclipsing binary}
 
-The companion's identity is revealed by TESS \citep{Ricker2015}, in SPOC \citep{Caldwell2020}
-and QLP \citep{Huang2020} light curves from Sectors 6, 71, 72 and 98 and early 2026. They show
-primary and secondary eclipses (Figure~\ref{fig:1}a) with
-$P_{\rm in}=1.18571409(11)$\,d and $T_0={\rm BJD_{TDB}}\,2460260.92879(12)$ (referred to the
-barycentre of the triple). The eclipses are 7.0 and 4.1\,ppt deep, diluted by the giant. The
-secondary falls at phase $0.500\pm0.002$, so the inner orbit is consistent with being circular.
+TESS \citep{Ricker2015} SPOC \citep{Caldwell2020} and QLP \citep{Huang2020} light curves from
+Sectors 6, 71, 72, 98 and 1751 (2018--2026) show primary and secondary eclipses
+(Figure~\ref{fig:1}a) with $P_{\rm in}=1.18571409(11)$\,d and
+$T_0={\rm BJD_{TDB}}\,2460260.92879(12)$, referred to the barycentre of the triple. The eclipses
+are 7.0 and 4.1\,ppt deep, diluted by the giant. The secondary falls at phase $0.500\pm0.002$, so
+the inner orbit is consistent with being circular.
 
 Three tests put the eclipses on the target:
 \begin{itemize}
@@ -52,36 +55,39 @@ eclipses (permutation $p<2.5\times10^{-4}$). The eclipsed light is bluer than th
 
 \section{The EB orbits the giant}
 
-We measured 168 individual eclipse times, inflating the errors in each sector to absorb the
-giant's red noise. Their O$-$C diagram follows the light-travel-time delay \citep{Irwin1952}
-predicted by the Gaia orbit (Figure~\ref{fig:1}b). With all outer elements fixed to the Gaia
-values, the only free parameter of the delay is its amplitude, $A=M_1/M_{\rm in}=0.845\pm0.027$.
-This model is preferred over a quadratic ephemeris by $\Delta{\rm BIC}=90$; a linear ephemeris
-gives $\chi^2=1156$ for 165 degrees of freedom. The delays measured in 2018, 2023 and 2025 match
-the predictions to within a minute.
+We measured 168 eclipse times and inflated their errors in each sector so that the
+light-travel-time model \citep{Irwin1952} has $\chi^2/{\rm dof}\approx1$ (168/164), absorbing the
+giant's red noise. With all outer elements fixed to the Gaia values, the only free parameter of
+the delay is its amplitude, $A=M_1/M_{\rm in}=0.845\pm0.027$ (Figure~\ref{fig:1}b). With the same
+errors, a linear ephemeris (with a free secondary-eclipse offset) gives $\chi^2=1156$ for
+165 degrees of freedom, and a quadratic one is worse than the light-time model by
+$\Delta{\rm BIC}=90$. The times come in three groups (2018, 2023 and 2025--26), and much of this
+preference comes from the O$-$C slopes within each group: timing in 2027--2028 will be the real
+test.
 
-Combining $A$ with $f(M)$ and $i$ gives model-independent masses. A joint fit of the eclipse
-times and the 23 Gaia epoch radial velocities yields $M_1=1.98\pm0.15\,M_\odot$,
-$M_{\rm in}=2.29\pm0.08\,M_\odot$ and $a_{\rm out}=2.87\pm0.05$\,au. The giant mass agrees with
-the isochrones. A single $2.3\,M_\odot$ star is excluded: it would be more massive than the giant,
-so it would have evolved first, and it would outshine the observed companion light. Modelling
-the light curve favours an unequal pair of F-type stars (${\approx}1.4+1.0\,M_\odot$,
-$T_{\rm eff}\approx7000$ and 6200\,K) that contributes ${\approx}2$\% of the TESS flux. The
-Gaia photocentre orbit gives an independent light fraction, $\beta=0.025\pm0.007$ in $G$.
-A faint eRASS:3 X-ray counterpart \citep{RamosCeja2026}, with
-$L_X\approx2\times10^{30}$\,erg\,s$^{-1}$, fits an active close binary. The configuration
+Combining $A$ with $f(M)$ and $i$ gives dynamical masses, which rely only on the Gaia orbit. A
+joint fit of the eclipse times and the 23 Gaia epoch radial velocities yields
+$M_1=1.98\pm0.15\,M_\odot$, $M_{\rm in}=2.29\pm0.08\,M_\odot$ and $a_{\rm out}=2.87\pm0.05$\,au.
+The giant mass agrees with the isochrones. A single $2.3\,M_\odot$ star is excluded: it would be
+more massive than the giant, so it would have evolved first, and it would outshine the observed
+companion light. The eclipse depths and shapes favour an unequal pair (${\approx}1.3+1.0\,M_\odot$,
+temperature ratio ${\approx}0.88$, $i_{\rm in}\approx80$--$83^\circ$) that contributes
+${\approx}2$\% of the TESS flux; with 98\% of the light from the giant, the absolute temperatures
+are poorly constrained, and the mutual inclination is unknown. The Gaia photocentre orbit gives an
+independent light fraction, $\beta=0.025\pm0.007$ in $G$. The configuration
 ($P_{\rm out}/P_{\rm in}\approx720$) is dynamically stable.
 
 \section{A possible occultation}
 
-The giant passes in front of the EB at a predicted conjunction of BJD $2460991.5\pm4.1$. The
-impact parameter there is $19\pm3\,R_\odot$, smaller than the giant's radius. Within that window,
-five consecutive eclipses are missing from Sector 98 (BTJD 3992.5--3994.9), and the flux rises
-by ${\approx}1$\% at their return. The start of the event is lost to scattered light, so we do
-not claim it. If confirmed, HD 245040 would be a triply eclipsing system with an unusually long
-outer period. The next occultations are predicted for 2028 March $19\pm5$\,d and
-2032 November $29\pm8$\,d. In 2028 the target lies $85^\circ$ from the Sun and is observable
-from the ground ($V\approx9.9$).
+The giant passes in front of the EB at a predicted conjunction of BJD $2460991.5\pm4.1$, with an
+impact parameter of $19\pm3\,R_\odot$, smaller than its radius. Within that window, five
+consecutive eclipses (primaries and secondaries alternating) are missing from Sector 98
+(BTJD 3992.5--3994.9), and the flux rises by 1--2.5\% at their return, depending on the
+pipeline, against ${\approx}2$\% expected for a full occultation. The start of the event is lost to
+scattered light, so we do not claim it. At the opposite conjunction the impact parameter is
+$27\pm4\,R_\odot$, so the EB passes the giant's limb with at most a grazing transit. The next
+occultations are predicted for 2028 March $19\pm5$\,d and 2032 November $29\pm8$\,d; in 2028 the
+target lies $85^\circ$ from the Sun and is observable from the ground ($V\approx9.9$).
 
 \section{Novelty and follow-up}
 
@@ -89,16 +95,13 @@ As of 2026 December 19, neither the eclipses nor the triple nature appear in VSX
 ZTF, ATLAS, ASAS-SN, the Gaia DR3 variability tables, the TESS EB catalogues
 \citep{Prsa2022,Kostov2025}, the MSC \citep{Tokovinin2018}, WDS or SB9. An ADS full-text search
 on all identifiers returns no paper, and SIMBAD lists the star only as the Gaia DR3 spectroscopic
-binary \citep{Arenou2023}.
-We encourage three follow-ups:
+binary \citep{Arenou2023}. We encourage three follow-ups:
 \begin{itemize}
-\item High-resolution blue spectroscopy, where the pair supplies ${\sim}8$\% of the $B$ light
-($K_{\rm in}\approx115$--$135$\,km\,s$^{-1}$).
+\item High-resolution blue spectroscopy, where the pair supplies 5--8\% of the $B$ light
+($K\approx115$ and 150\,km\,s$^{-1}$ for the two components).
 \item Multiband eclipse photometry: the eclipses should be 2--3\% deep in $B$ but only 0.7\% in $I$.
 \item Eclipse timing in 2027--2028, at a new outer phase.
 \end{itemize}
-HD 245040 also carries a lesson for dark-companion searches. They must check that the primary
-mass is consistent with the parallax, and look at the photometric time series.
 
 \begin{figure}[ht!]
 \plotone{fig.pdf}
@@ -130,7 +133,6 @@ responsibility for the content. Code and data products: \url{https://github.com/
 \bibitem[Irwin(1952)]{Irwin1952} Irwin, J. B. 1952, ApJ, 116, 211
 \bibitem[Kostov et al.(2025)]{Kostov2025} Kostov, V. B., Powell, B. P., Fornear, A. U., et al. 2025, ApJS, 279, 50
 \bibitem[Pr\v{s}a et al.(2022)]{Prsa2022} Pr\v{s}a, A., Kochoska, A., Conroy, K. E., et al. 2022, ApJS, 258, 16
-\bibitem[Ramos-Ceja et al.(2026)]{RamosCeja2026} Ramos-Ceja, M. E., et al. 2026, A\&A, 712, A171
 \bibitem[Ricker et al.(2015)]{Ricker2015} Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
 \bibitem[Tokovinin(2018)]{Tokovinin2018} Tokovinin, A. 2018, ApJS, 235, 6
 \end{thebibliography}

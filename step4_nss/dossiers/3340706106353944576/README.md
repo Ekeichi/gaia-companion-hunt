@@ -1,7 +1,7 @@
 # HD 245040: a giant in orbit with an eclipsing binary (triple system)
 
 Gaia DR4 3340706106353944576 · HD 245040 · BD+11 859 · TYC 709-757-1 · TIC 436009284 ·
-2MASS J05343228+1141337 · RA 83.6345°, Dec +11.6927° · G = 9.3, K4-5 III giant, ≈ 815-860 pc.
+2MASS J05343228+1141337 · RA 83.6345°, Dec +11.6927° · G = 9.3, K giant (Teff ≈ 4500 K, log g ≈ 2.2; HD type K5), ≈ 815-860 pc.
 
 Found on 19 December 2026 by `step4_nss/photocentre.py` as a false "compact companion" candidate: the
 giant's companion was too massive for an ordinary star, yet almost invisible.
@@ -25,8 +25,8 @@ catalogues), then audited separately (`skeptic/`).
   the same result.
 - **Dynamical masses, without a stellar model**: giant M1 ≈ 1.9-2.0 M☉, inner pair M2 ≈
   2.25-2.29 M☉. A single 2.25 M☉ star would be too luminous, since the pair supplies only
-  ~2.5% of the G light. The two stars differ: the most likely pair is an F star of about
-  1.4 M☉ with a late-F or G star of about 1.0 M☉. The ages agree at around 1.2-1.6 Gyr.
+  ~2.5% of the G light. The two stars differ: the eclipses favour a pair of about 1.3 + 1.0 M☉
+  (temperature ratio ≈ 0.88, i_in ≈ 80-83°); absolute temperatures are poorly constrained. The ages agree at around 1.2-1.6 Gyr.
 - The triple is **dynamically stable**. The source is also **detected in X-rays** by eROSITA
   (eRASS:3, L_X ≈ 2×10³⁰ erg/s).
 
@@ -62,7 +62,7 @@ catalogues), then audited separately (`skeptic/`).
 
 1. **High-resolution spectroscopy**, ideally in the blue, where the pair contributes ~8% of the
    B-band light. Expected: the lines of a rapidly rotating F star (v sin i ≈ 40-70 km/s,
-   K ≈ 115-135 km/s) and a systemic velocity of the pair in antiphase with the giant.
+   K ≈ 115 and 150 km/s for the two components) and a systemic velocity of the pair in antiphase with the giant.
 2. **Multiband ground-based photometry of the eclipses** (V ≈ 9.9): depth ~2-3% in B against ~0.7%
    in I.
 3. **Eclipse times in 2027-2028**, at another phase of the outer orbit (expected O−C ≈ +8 min).
