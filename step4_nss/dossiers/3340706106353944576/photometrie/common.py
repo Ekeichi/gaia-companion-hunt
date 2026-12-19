@@ -1,9 +1,9 @@
 """Shared loaders for the independent photometry checks of Gaia DR4 3340706106353944576 (TIC 436009284).
-Data dir is the scratchpad copy; pass another via env C3340."""
+Data: data/hd245040 at the repo root (not versioned), or $C3340."""
 import os, glob, numpy as np
 from astropy.io import fits
 
-D = os.environ.get('C3340', '/private/tmp/claude-501/s/972673666027/scratchpad/c3340')
+D = os.environ.get('C3340', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'data', 'hd245040'))
 RA, DEC = 83.63454888549, 11.6927016690136   # TIC position (Gaia DR2 epoch 2015.5)
 
 

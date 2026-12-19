@@ -3,7 +3,7 @@ duration, with Monte Carlo over independent Gaia errors (no correlations) and A 
 import sys
 import numpy as np
 sys.path.insert(0, '../dynamique')
-from common import G, true_anom, z1_days
+from common import G
 rng = np.random.default_rng(3); N = 20000
 P = rng.normal(G['P'], G['sP'], N); Tp = rng.normal(G['Tp'], G['sTp'], N); e = rng.normal(G['e'], G['se'], N)
 w = rng.normal(G['w'], G['sw'], N); inc = rng.normal(G['i'], G['si'], N); K1 = rng.normal(G['K1'], G['sK1'], N)

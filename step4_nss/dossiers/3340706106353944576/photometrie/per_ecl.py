@@ -4,7 +4,7 @@ usage: per_ecl.py -> per_eclipse.csv, per_ecl.png"""
 import json, sys, numpy as np, pandas as pd
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from common import hlsp, cut_lc
-from ephem import model, trap
+from ephem import model
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
 HERE = __file__.rsplit('/', 1)[0]

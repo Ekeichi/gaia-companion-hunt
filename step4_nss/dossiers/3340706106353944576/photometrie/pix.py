@@ -9,9 +9,8 @@ import json, sys, numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
 from scipy.ndimage import shift as ndshift
-from scipy.optimize import least_squares
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from common import cutout, D, RA, DEC
+from common import cutout, D
 import pandas as pd, glob
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 

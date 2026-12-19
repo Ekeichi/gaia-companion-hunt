@@ -3,9 +3,8 @@ Tests: (1) slopes-only information (free offset per sector), (2) offsets-only (p
 (4) block bootstrap by TESS orbit, (5) sign test A<0."""
 import sys, json
 import numpy as np, pandas as pd
-from scipy.optimize import least_squares
 sys.path.insert(0, '../dynamique')
-from common import G, ltte_eb, rv1, C_KMS
+from common import G, ltte_eb
 
 BASE = {'S6': 'QLP_KSP', 'S71': 'SPOC_PDC', 'S72': 'SPOC_PDC', 'S98': 'OWN', 'S1751': 'SPOC_PDC'}
 d = pd.read_csv('../dynamique/eclipse_times.csv')

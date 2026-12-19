@@ -12,7 +12,7 @@ from astropy.io import fits
 from common import DATA, ltte_eb
 from timing import build_template, PIPES, HW, WIN
 
-NB = '/private/tmp/claude-501/s/972673666027/scratchpad/dyn/nb'
+NB = f'{DATA}/nb'               # TESS light curves of nearby stars (scattered-light check)
 BAD = 1 | 4 | 8 | 32 | 128            # attitude tweak, coarse/Earth point, desaturation, manual exclude (stray-light flags kept)
 p = json.load(open('ltte_results.json'))['baseline']['ltte']['p']
 spoc = [PIPES[s]['SPOC_PDC']() for s in ('S71', 'S72')]

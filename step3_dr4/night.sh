@@ -4,7 +4,6 @@
 set -eu
 cd "$(dirname "$0")"
 PY="../.venv/bin/python -u"
-export JAX_PLATFORMS=cpu
 mkdir -p hunt
 # DATALINK=0 : ne pas attendre l'archive DataLink pour les sources absentes du CDN
 W=${W:-$(($(sysctl -n hw.ncpu 2>/dev/null || nproc) - 1))}   # cœurs de calcul ; W=6 pour un Mac silencieux
@@ -20,6 +19,7 @@ $PY hunt.py inject 2 $W
 wait $FETCH
 $PY hunt.py search hunt $W
 $PY hunt.py candidates
+$PY summary.py $W
 echo "PASSE 1 TERMINÉE $(date)"
 [ "${1:-}" = "pass2" ] || exit 0
 
@@ -28,4 +28,5 @@ $PY hunt.py sample hunt 15000
 $PY hunt.py fetch hunt
 $PY hunt.py search hunt $W
 $PY hunt.py candidates
+$PY summary.py $W
 echo "PASSE 2 TERMINÉE $(date)"

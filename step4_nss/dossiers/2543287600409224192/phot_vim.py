@@ -11,7 +11,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, '/Users/antoine/perso/gaia-companion-hunt/step3_dr4')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'step3_dr4'))
 import dr4lib as D  # noqa: E402
 
 OUT = os.path.dirname(os.path.abspath(__file__))

@@ -6,8 +6,8 @@ Writes alt_scan.json."""
 import json
 import numpy as np
 from scipy.optimize import least_squares
-from common import G, ltte_eb, z1_days
-from ltte_fit import select, noise_scale, fit, model, P0, T00
+from common import G, z1_days
+from ltte_fit import select, noise_scale, fit, P0, T00
 
 d = select(); err = noise_scale(d)
 y = d.tmin.values; x = d.n.values + d.ph.values; sec = (d.kind == 'sec').values.astype(float)

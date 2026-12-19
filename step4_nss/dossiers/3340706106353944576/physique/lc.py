@@ -1,10 +1,11 @@
 """TESS light curve of the 1.186-d EB, prepared for shape modelling: SPOC PDCSAP (S71, S72, S1751) + QLP SAP (S98),
 trend = running mean over exactly 3 P_EB (leaves any P_EB-periodic signal, incl. ellipsoidal, untouched), times corrected
 for the LTTE in the 857-d orbit (A = M1/M2 = 0.88), S98 occultation window masked. Returns phase-binned curve."""
-import glob, numpy as np
+import glob, os
+import numpy as np
 from astropy.io import fits
 
-TESS = '/private/tmp/claude-501/s/972673666027/scratchpad/c3340/tess'
+TESS = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'data', 'hd245040'), 'tess')
 P, T0, A_LTTE = 1.1857112, 3259.9956, 0.88
 P_out, e, w = 857.4602, 0.290324, np.radians(322.6313)
 tp = 2455197.5 + 2739.375 - 307.6639 - 2457000                      # BTJD of periastron (DR4 orbit, J2017.5 reference)

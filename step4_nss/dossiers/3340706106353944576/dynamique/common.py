@@ -1,10 +1,10 @@
 """Shared bits for the dynamics angle: Gaia DR4 outer orbit, light-time of the giant, TESS loaders.
-Times are BTJD = BJD_TDB - 2457000 throughout. Data paths: DATA (scratchpad, not in the repo)."""
+Times are BTJD = BJD_TDB - 2457000 throughout. Data: data/hd245040 at the repo root (not versioned), or $C3340."""
 import glob, os
 import numpy as np
 from astropy.io import fits
 
-DATA = os.environ.get('C3340', '/private/tmp/claude-501/s/972673666027/scratchpad/c3340')
+DATA = os.environ.get('C3340', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'data', 'hd245040'))
 C_KMS, AU_KM, RSUN_KM, DAY = 299792.458, 1.495978707e8, 6.957e5, 86400.0
 
 # Gaia DR4 nss_two_body_orbit, AstroSpectroSB1 (solution 4329405996008423489). t_periastron is days from J2017.5 (JD 2457936.875).

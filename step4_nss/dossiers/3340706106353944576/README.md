@@ -3,10 +3,10 @@
 Gaia DR4 3340706106353944576 · HD 245040 · BD+11 859 · TYC 709-757-1 · TIC 436009284 ·
 2MASS J05343228+1141337 · RA 83,6345°, Dec +11,6927° · G = 9,3, géante K4-5 III, ≈ 815-860 pc.
 
-Trouvé le 19/12/2026 par la piste A v2 (`step4_nss/photocentre.py`) comme faux candidat « compagnon
-compact » : le compagnon de la géante était trop lourd pour une étoile ordinaire, et pourtant presque
-invisible. Une première enquête par agent a montré pourquoi. Une enquête approfondie (4 angles
-indépendants et un sceptique) a ensuite tout refait. Les scripts sont dans les sous-dossiers.
+Trouvé le 19/12/2026 par `step4_nss/photocentre.py` comme faux candidat « compagnon compact » : le
+compagnon de la géante était trop lourd pour une étoile ordinaire, et pourtant presque invisible.
+L'analyse a été refaite sous quatre angles indépendants (photométrie, dynamique, physique,
+catalogues), puis auditée séparément (`sceptique/`).
 
 ## Établi
 
@@ -45,8 +45,11 @@ indépendants et un sceptique) a ensuite tout refait. Les scripts sont dans les 
   DR4 de décembre 2026 lus, ni sur le web. Le 19/12 : arXiv (titres et résumés, 6 noms dont
   l'identifiant Gaia) donne 0 résultat, contre 113 pour le contrôle HD 209458. ADS/SciX en texte
   intégral (`full:` sur les 5 noms) donne 0 résultat, alors que le contrôle `full:"HD 209458"` en donne
-  beaucoup. **Nouveau à notre connaissance. Il reste à vérifier la bibliographie SIMBAD** : le CDS
-  subit un incident de cybersécurité et son miroir de Harvard est saturé.
+  beaucoup. SIMBAD (miroir de Harvard, données au 14/10/2026) connaît l'étoile sous TYC 709-757-1,
+  classée binaire spectroscopique, avec une seule référence : Gaia Collaboration, Arenou et al. 2023
+  (l'orbite SB1 de DR3). Il ne mentionne ni les éclipses ni le triple, et ne relie pas le nom
+  HD 245040, qui vient de l'identification Tycho-2/HD de Fabricius et al. 2002 (VizieR IV/25).
+  **Nouveau à notre connaissance.**
 
 ## Prédictions
 
@@ -67,6 +70,13 @@ indépendants et un sceptique) a ensuite tout refait. Les scripts sont dans les 
 
 ## Fichiers
 
-`verdict.json` et scripts de la première enquête (racine) ; `photometrie/`, `dynamique/`,
-`physique/`, `catalogues/` pour l'enquête approfondie ; `sceptique/` pour l'audit indépendant
-(`ltte_audit.py`, `s98_shift_search.py`, `s98_step_pixels.py`, `conj_check.py`).
+- `photometrie/` : éclipses dans TESS (courbes de lumière, images de différence, voisins), époques
+  photométriques Gaia, recherche de l'occultation dans S98.
+- `dynamique/` : instants d'éclipse, effet de temps de lumière, masses, dates de conjonction.
+- `physique/` : SED à trois composantes, modèle de la binaire à éclipses, âges, prédictions.
+- `nouveaute/` : catalogues et bases consultés.
+- `sceptique/` : audit indépendant.
+- `rnaas/` : note de recherche (texte, figure, PDF).
+
+Les données TESS et Gaia brutes ne sont pas versionnées : les scripts les lisent dans
+`data/hd245040/` à la racine du dépôt (ou dans `$C3340`).

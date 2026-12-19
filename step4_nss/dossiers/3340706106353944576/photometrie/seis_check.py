@@ -1,12 +1,11 @@
 """Robustness of the power excess: same PSD for several reductions (pipeline vs own TESScut photometry; EB model
 subtracted vs eclipses masked) and for the residual EB power alone (template injected into noise-free sampling).
 usage: seis_check.py -> seis_check.png, prints the mean PSD in 8-14, 14-22, 22-30 uHz"""
-import sys, glob, json, numpy as np
+import sys, glob, numpy as np
 from astropy.io import fits
-from astropy.timeseries import LombScargle
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from common import hlsp, cut_lc, D
-from seis import prep, psd, f_eb, model, tpl, P, T0, A, tau
+from seis import psd, f_eb, model, tpl, P, T0, A, tau
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
 HERE = __file__.rsplit('/', 1)[0]

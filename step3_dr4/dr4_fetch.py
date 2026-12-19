@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Fetch the two DR4 samples and their epoch astrometry.
+"""Téléchargement des données Gaia DR4 : requêtes TAP et astrométrie d'époque.
 
-  known  -- published NSS orbits with Thiele-Innes (the known-answer set)
-  null   -- sources with epoch astrometry, no published companion (the real null)
-
-Epoch astrometry comes from the DataLink service (the table is NOT in TAP):
+Les époques viennent d'abord du golden sample Parquet du CDN ESA (toutes les sources G < 16, lecture
+par plages HTTP), sinon du service DataLink (la table n'est pas dans TAP) :
     POST https://gea.esac.esa.int/data-server/data
-    ID=<comma separated source_ids>  RELEASE='Gaia DR4'
-    RETRIEVAL_TYPE=EPOCH_ASTROMETRY  DATA_STRUCTURE=DATAMODEL_STANDARD
-    FORMAT=votable  VALID_DATA=false  USE_ZIP_ALWAYS=true
-Returns a zip of one VOTable XML per source.
+    ID=<source_ids>  RELEASE='Gaia DR4'  RETRIEVAL_TYPE=EPOCH_ASTROMETRY  FORMAT=votable
+qui renvoie un zip d'un VOTable par source.
 
-Usage: dr4_fetch.py known|knownmeta|nullmeta|epochs <tag> [N]
+Usage : dr4_fetch.py [N]   échantillon de validation (orbites NSS publiées, G < 11) -> dr4_known.csv
+                           et ses époques (pour validate.py)
 """
 import io
 import os
@@ -162,23 +159,6 @@ WHERE t.a_thiele_innes IS NOT NULL AND t.b_thiele_innes IS NOT NULL
 ORDER BY gs.phot_g_mean_mag
 """
 
-NULL_SQL = """
-SELECT TOP {n} gs.source_id, gs.ra, gs.dec, gs.phot_g_mean_mag,
-       gs.parallax, gs.ruwe, gs.astrometric_gof_al,
-       gs.astrometric_excess_noise
-FROM gaiadr4.gaia_source AS gs
-JOIN gaiadr4.all_source_flags AS f ON f.source_id = gs.source_id
-WHERE f.has_epoch_astrometry = 'true'
-  AND gs.phot_g_mean_mag BETWEEN {g1} AND {g2}
-  AND gs.astrometric_gof_al > 25
-  AND gs.parallax_over_error > 5
-  AND gs.ruwe < 1.6
-  AND gs.source_id NOT IN (SELECT na.source_id
-                             FROM gaiadr4.nss_two_body_orbit AS na)
-ORDER BY gs.phot_g_mean_mag
-"""
-
-
 def _get(part, timeout, tries):
     """One DataLink request; returns {xml name: bytes} or None."""
     params = {'ID': ','.join(str(s) for s in part),
@@ -249,35 +229,10 @@ def fetch_epochs(ids, chunk=4, timeout=900, tries=3, workers=10):
 
 
 if __name__ == '__main__':
-    mode = sys.argv[1]
-    tag = sys.argv[2] if len(sys.argv) > 2 else 'sample'
-    if mode in ('knownmeta', 'nullmeta'):
-        n = int(sys.argv[3]) if len(sys.argv) > 3 else 500
-        sql = (KNOWN_SQL.format(n=n, gmax=11.0) if mode == 'knownmeta'
-               else NULL_SQL.format(n=n, g1=11, g2=14))
-        t0 = time.time()
-        txt = adql(sql, timeout=900)
-        p = f'{HERE}/dr4_{tag}.csv'
-        open(p, 'w').write(txt)
-        nl = len([l for l in txt.splitlines() if l.strip()]) - 1
-        print(f"  {mode}: {nl} rows in {time.time()-t0:.0f}s -> {p}")
-        if txt.lstrip().startswith('<VOTABLE'):
-            print("  *** TAP ERROR ***")
-            print(txt[:700])
-        else:
-            print("  first data line:", txt.splitlines()[1][:160]
-                  if nl > 0 else "NONE")
-    elif mode == 'epochs':
-        import csv
-        csvp = f'{HERE}/dr4_{tag}.csv'
-        with open(csvp) as fh:
-            ids = [int(r['source_id']) for r in csv.DictReader(fh)]
-        print(f"  fetching epoch astrometry for {len(ids)} sources")
-        t0 = time.time()
-        ch = int(sys.argv[3]) if len(sys.argv) > 3 else 4
-        paths, failed = fetch_epochs(ids, chunk=ch)
-        print(f"  done in {time.time()-t0:.0f}s: {len(paths)} ok, "
-              f"{len(failed)} failed")
-        if failed:
-            print("  first failures:",
-                  list(failed.items())[:3])
+    import csv
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 800
+    out = f'{HERE}/dr4_known.csv'
+    open(out, 'w').write(adql(KNOWN_SQL.format(n=n, gmax=11.0), timeout=900))
+    ids = [int(r['source_id']) for r in csv.DictReader(open(out))]
+    paths, failed = fetch_epochs(ids)
+    print(f'{len(ids)} orbites publiées -> {out} ; époques : {len(paths)} ok, {len(failed)} échecs')

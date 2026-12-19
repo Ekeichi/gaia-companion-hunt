@@ -1,7 +1,7 @@
 """Shared loader: merge the CMD isochrone tables (6 photometric systems, A_V = 0 and 1) into one dict of arrays.
 Bands are absolute mags at A_V=0 (key 'B') and per-star extinction per unit A_V (key 'kB')."""
 import numpy as np, os
-ISO = os.environ.get('ISODIR', '/private/tmp/claude-501/s/972673666027/scratchpad/phys/iso')
+ISO = os.environ.get('ISODIR', os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'data', 'hd245040'), 'iso'))
 SYS = {'ubvrijhk': ['Umag', 'Bmag', 'Vmag', 'Rmag', 'Imag'], 'TESS_2mass': ['TESSmag'], 'gaiaEDR3': ['Gmag', 'G_BPmag', 'G_RPmag'],
        '2mass_spitzer_wise': ['Jmag', 'Hmag', 'Ksmag', 'W1mag', 'W2mag', 'W3mag', 'W4mag'],
        'galex_sloan': ['umag', 'gmag', 'rmag', 'imag', 'zmag'], 'gaia_tycho2_2mass': ['B_Tmag', 'V_Tmag']}

@@ -1,10 +1,11 @@
 """Colour of the eclipsing light: scale the TESS EB model (shape from the free fit) to Gaia DR4 G, BP, RP epoch photometry.
 s_X = (eclipse amplitude in X)/(in TESS) ~ f_X / f_T, the binary's light fraction in band X relative to TESS."""
+import os
 import numpy as np, pyarrow.parquet as pq
 import lc, ebfit
 
 p = [0.7877, 0.2677, 0.2151, 70.83, 0.6607, 0.0501, 0.0023, -0.0003]   # free-fit TESS solution (diluted, relative to mean)
-ep = pq.read_table('/private/tmp/claude-501/s/972673666027/scratchpad/c3340/ep_phot.parquet').to_pandas()
+ep = pq.read_table(os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'data', 'hd245040'), 'ep_phot.parquet')).to_pandas()
 rng = np.random.default_rng(1)
 for band in ('g', 'bp', 'rp'):
     t = ep[f'{band}_obs_time'].values - 1802.5                            # Gaia time (BJD-2455197.5) -> BTJD

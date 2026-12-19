@@ -1,7 +1,7 @@
 """Monte-Carlo geometry of the giant <-> inner-EB conjunctions (occultation of the EB by the giant, transit of the EB
 across the giant), 2018-2032, from the joint RV+timing posterior (ltte_posterior.npy) or from Gaia priors.
 Writes conjunctions.csv and prints S98 diagnostics. Optional: condition on the S98 eclipse disappearance."""
-import json, sys
+import json
 import numpy as np, pandas as pd
 from common import G, true_anom
 

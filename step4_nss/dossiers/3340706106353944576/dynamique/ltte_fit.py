@@ -1,9 +1,9 @@
 """O-C of the 1.1857-d EB vs light-travel-time effect (LTTE) of the Gaia 857-d orbit, plus alternatives.
 Reads eclipse_times.csv (timing.py). Writes ltte_results.json and ltte_posterior.npy (joint RV+timing MCMC)."""
-import json, sys
+import json
 import numpy as np, pandas as pd
 from scipy.optimize import least_squares
-from common import G, DATA, ltte_eb, rv1, C_KMS
+from common import G, DATA, ltte_eb, rv1
 
 BASE = {'S6': 'QLP_KSP', 'S71': 'SPOC_PDC', 'S72': 'SPOC_PDC', 'S98': 'OWN', 'S1751': 'SPOC_PDC'}
 P0, T00 = 1.1857112, 3260.9264

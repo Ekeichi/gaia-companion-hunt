@@ -4,8 +4,8 @@ Gaia DR4 2543287600409224192 · 2MASS J00391111+0017388 · PM I00391+0017 · RA 
 G = 14,98, BP-RP = 2,86, naine M3,5-4, ≈ 82 pc.
 
 Trouvé par la chasse pré-enregistrée (passe 1, `step3_dr4/hunt.py`) : F = 1430 (palier « candidat »),
-aucun drapeau. Vérifié par un enquêteur puis par un sceptique (scripts ici même), qui concluent tous
-deux « candidat douteux ».
+aucun drapeau. Analysé puis audité séparément (`skeptic/`) ; les deux concluent « candidat douteux ».
+Scripts et sorties dans ce dossier.
 
 ## Établi
 

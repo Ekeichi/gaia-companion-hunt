@@ -1,86 +1,138 @@
-"""Validation gate for Step 3 -- must pass before any grid is run.
+#!/usr/bin/env python3
+"""Validation aveugle sur les orbites publiées de Gaia DR4 (dr4_known.csv, fourni par dr4_fetch.py).
 
-Checks
-  1. templates load, magnitudes / epochs / noise look sane
-  2. the injected reflex lies EXACTLY in the 4-dim orbital subspace
-     span{X sin psi, Y sin psi, X cos psi, Y cos psi} (the convention claim)
-  3. a strong injected companion is recovered at the right period
-  4. the amplitude scales exactly linearly with alpha (so the SNR axis is real)
-  5. timing of one detection statistic
+La recherche de dr4lib (ajustement 6 paramètres DR4 + projection (I - H)) tourne sur chaque source
+dont les époques sont en cache, sans connaître l'orbite, puis P, e et a0 sont comparés aux valeurs
+publiées.
+
+Usage:
+  validate.py scan <n> <workers>
+  validate.py report
 """
+import csv
+import glob
+import os
+import pickle
+import sys
 import time
+
 import numpy as np
-import huntlib as H
 
-print("=" * 78)
-print("1. REAL DR4 PRERELEASE TEMPLATES (epochalypse repo, ESA prerelease)")
-print("=" * 78)
-tpl = H.load_templates(verbose=True)
-print(f"\n  {len(tpl)} usable templates, "
-      f"G from {tpl[0]['gmag']:.2f} to {tpl[-1]['gmag']:.2f}")
+from paths import DR4_EPOCHS as CACHE, HERE  # noqa: E402
+os.environ.setdefault('JAX_PLATFORMS', 'cpu')
 
-print("\n" + "=" * 78)
-print("2. CONVENTION CHECK: is the reflex inside the 4-dim orbital subspace?")
-print("=" * 78)
-T = tpl[3]
-rng = np.random.default_rng(7)
-al_sig, reflex, truth = H.inject(T, 5.0, 0.3, 2.0, seed=11, rng=rng)
-t, psi, pfac, sigma = T['t_yr'], T['psi'], T['pfac'], T['sigma']
-w = 1.0 / sigma**2
-# build ONLY the 4 orbital columns at the TRUE (P, e, M0) and fit the reflex
-X, Y = H.orbit_xy(truth['period_yr'], truth['ecc'],
-                  np.radians(truth['M0']), t)
-s, c = np.sin(psi), np.cos(psi)
-Dor = np.column_stack([X * s, Y * s, X * c, Y * c])
-chi2, p = H.wls_chi2(Dor, reflex, w)
-rms = np.sqrt(np.mean((reflex - Dor @ p) ** 2))
-print(f"  |reflex| rms              = {np.std(reflex):.6f} mas")
-print(f"  residual rms after 4-col  = {rms:.3e} mas   (should be ~1e-13)")
-print(f"  ratio residual/signal     = {rms/np.std(reflex):.3e}")
-print(f"  -> convention claim {'CONFIRMED' if rms < 1e-8*np.std(reflex) else '*** FAILED ***'}")
-print(f"  injected alpha = {truth['alpha_mas']:.4f} mas ; "
-      f"recovered |(A,B,F,G)| = {np.hypot(p[0],p[1]):.4f} / {np.hypot(p[2],p[3]):.4f}")
-print(f"  a1 from the fit = {H.a1_from_coeffs(p):.6f} mas "
-      f"(this is alpha; should equal {truth['alpha_mas']:.6f})")
-print(f"  injected SNR = {truth['snr']:.2f}")
 
-print("\n" + "=" * 78)
-print("3. LINEARITY OF THE AMPLITUDE IN alpha")
-print("=" * 78)
-for a in (0.5, 1.0, 2.0, 4.0):
-    al, ref, tr = H.inject(T, 5.0, 0.3, a, seed=11, rng=np.random.default_rng(7))
-    _, pp = H.wls_chi2(Dor, ref, w)
-    amp = H.a1_from_coeffs(pp)
-    print(f"  alpha_in={a:5.2f}  ->  a1_fit={amp:8.5f}   ratio={amp/a:.6f}")
 
-print("\n" + "=" * 78)
-print("4. RECOVERY OF A STRONG COMPANION  (real epochs, real sigma, real noise)")
-print("=" * 78)
-for i, T in enumerate([tpl[0], tpl[5], tpl[-1]]):
-    sig_med = np.median(T['sigma'])
-    N = T['n_epochs']
-    for P, snr, ecc in ((2.0, 20.0, 0.1), (5.0, 20.0, 0.5), (2.0, 10.0, 0.1)):
-        alpha = H.alpha_for_snr(P, snr, sig_med, N)
-        sig, ref, tr = H.inject(T, P, ecc, alpha, seed=100 + i,
-                                rng=np.random.default_rng(1000 + i))
-        y, s_eff = H.add_noise(sig, T, seed=500 + i)
-        d, cell, c0 = H.detect_statistic(T['t_yr'], T['psi'], T['pfac'], y, s_eff)
-        ok = "OK " if abs(cell['period'] - P) / P < 0.15 else "MISS"
-        print(f"  G={T['gmag']:5.2f} N={N:3d} | inject P={P:4.1f} e={ecc:.1f} "
-              f"SNR={snr:4.1f} (alpha={alpha*1000:6.3f} uas) -> {ok} "
-              f"P_rec={cell['period']:6.2f} e_rec={cell['ecc']:.2f} "
-              f"dchi2={d:9.2f} a1_rec={cell['alpha_amp']:.4f}")
+def _work(a):
+    import dr4lib as D
+    sid = a
+    try:
+        F = D.load(sid)
+        if F.dof0 < 100:
+            return sid, None, f'only {F.dof0} epochs'
+        r = F.search()
+        return sid, dict(P=r['P'] * 365.25, e=r['e'], a0=r['a0'],
+                         dchi2=r['dchi2'], chi2=r['chi2'],
+                         chinull=r['chi2_null'], n=r['n']), None
+    except Exception as exc:
+        return sid, None, f'{type(exc).__name__}: {exc}'
 
-print("\n" + "=" * 78)
-print("5. TIMING")
-print("=" * 78)
-T = tpl[3]
-y, s_eff = H.add_noise(H.inject(T, 3.0, 0.3, 1.0, seed=3,
-                                rng=np.random.default_rng(3))[0], T, seed=9)
-t0 = time.time()
-d, cell, c0 = H.detect_statistic(T['t_yr'], T['psi'], T['pfac'], y, s_eff)
-dt = time.time() - t0
-ng = len(H.DEFAULT_PERIODS) * len(H.DEFAULT_ECCS) * len(H.DEFAULT_M0)
-print(f"  grid = {len(H.DEFAULT_PERIODS)}P x {len(H.DEFAULT_ECCS)}e x "
-      f"{len(H.DEFAULT_M0)}M0 = {ng} cells in {dt:.2f} s")
-print(f"  -> a 1500-injection campaign ~= {1500*dt/60:.1f} min")
+
+def scan(nmax, nworkers):
+    from concurrent.futures import ProcessPoolExecutor
+    meta = {}
+    with open(f'{HERE}/dr4_known.csv') as fh:
+        for r in csv.DictReader(fh):
+            meta[int(r['source_id'])] = r
+    ids = []
+    for p in sorted(glob.glob(f'{CACHE}/EPOCH_*.xml')):
+        sid = int(os.path.basename(p)[6:-4])
+        if sid in meta:
+            ids.append(sid)
+    ids = ids[:nmax]
+    print(f'{len(ids)} sources with a cached epoch file AND a published orbit',
+          flush=True)
+    out, errs = {}, {}
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=nworkers) as ex:
+        for i, (sid, res, err) in enumerate(ex.map(_work, ids, chunksize=1), 1):
+            if res:
+                out[sid] = res
+            else:
+                errs[sid] = err
+            if i % 20 == 0 or i == len(ids):
+                el = time.time() - t0
+                print(f'  {i}/{len(ids)}  {el:.0f}s  '
+                      f'({i/max(el,1e-9):.2f}/s, reste ~'
+                      f'{(len(ids)-i)/max(i/max(el,1e-9),1e-9)/60:.0f} min)',
+                      flush=True)
+    with open(f'{HERE}/validation.pkl', 'wb') as fh:
+        pickle.dump(dict(results=out, errors=errs), fh)
+    print(f'done: {len(out)} ok, {len(errs)} failed, {time.time()-t0:.0f}s')
+    for s, e in list(errs.items())[:5]:
+        print('   ERR', s, e)
+
+
+def report():
+    meta = {}
+    with open(f'{HERE}/dr4_known.csv') as fh:
+        for r in csv.DictReader(fh):
+            meta[int(r['source_id'])] = r
+    with open(f'{HERE}/validation.pkl', 'rb') as fh:
+        Dd = pickle.load(fh)
+    res, L = Dd['results'], []
+
+    def P(*a):
+        s = " ".join(str(x) for x in a)
+        print(s)
+        L.append(s)
+
+    P('=' * 108)
+    P(f'VALIDATION v2 (projection (I-H) appliquee) -- {len(res)} orbites publiees')
+    P('=' * 108)
+    rows = []
+    for sid, r in res.items():
+        m = meta.get(sid)
+        if not m:
+            continue
+        try:
+            rows.append(dict(sid=sid, P=r['P'], Pp=float(m['period']),
+                             e=r['e'], ep=float(m['eccentricity']),
+                             a0=r['a0'], a0p=float(m['semi_major_axis']),
+                             dchi2=r['dchi2'], g=float(m['phot_g_mean_mag']),
+                             chi2=r['chi2'] / max(r['n'] - 4, 1)))
+        except Exception:
+            continue
+    if not rows:
+        P('  aucun resultat')
+        return
+    P('')
+    P(f"  {'source_id':>20}{'P_rec':>10}{'P_pub':>10}{'P/Pp':>8}{'e_rec':>8}"
+      f"{'e_pub':>8}{'a0_rec':>9}{'a0_pub':>9}{'chi2/dof':>10}")
+    for r in sorted(rows, key=lambda z: z['g'])[:30]:
+        P(f"  {r['sid']:>20}{r['P']:>10.2f}{r['Pp']:>10.2f}{r['P']/r['Pp']:>8.3f}"
+          f"{r['e']:>8.3f}{r['ep']:>8.3f}{r['a0']:>9.3f}{r['a0p']:>9.3f}"
+          f"{r['chi2']:>10.2f}")
+    rat = np.array([r['P'] / r['Pp'] for r in rows])
+    ab = np.abs(rat - 1)
+    P('')
+    for tol in (0.01, 0.02, 0.05, 0.10, 0.20, 0.50):
+        k = int((ab < tol).sum())
+        P(f'  periode a moins de {tol*100:>4.0f} %  : {k:>4}/{len(rows)}'
+          f'  ({100*k/len(rows):5.1f} %)')
+    P('')
+    P(f"  ratio median P_rec/P_pub : {np.median(rat):.4f}")
+    P(f"  dispersion log10 du ratio : {np.std(np.log10(rat)):.4f} dex")
+    P(f"  chi2/dof median du fit    : {np.median([r['chi2'] for r in rows]):.3f}")
+    P('')
+    P('  RESULTAT : ' + ('SUCCES' if (ab < 0.02).mean() > 0.5
+                         else 'ECHEC' if (ab < 0.02).mean() < 0.2
+                         else 'PARTIEL'))
+    open(f'{HERE}/validation_report.txt', 'w').write("\n".join(L))
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'scan':
+        scan(int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 6)
+    else:
+        report()
