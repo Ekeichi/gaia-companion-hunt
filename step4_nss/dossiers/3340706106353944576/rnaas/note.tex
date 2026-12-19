@@ -1,5 +1,9 @@
 % Research Note of the AAS (limits: 1000 words, 1 figure, 15 references).
 \documentclass[RNAAS]{aastex631}
+% no "Draft version" header (the RNAAS option prints it unconditionally)
+\makeatletter
+\long\def\frontmatter@title@above{\vspace*{-\headsep}\vspace*{\headheight}\par\vspace*{-\baselineskip}\vspace*{0.625in}}
+\makeatother
 
 \begin{document}
 
