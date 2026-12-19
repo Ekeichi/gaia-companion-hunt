@@ -47,11 +47,20 @@ def with_delay(c):
     return c
 
 
+VARI_SQL = ("SELECT v.source_id, v.frequency, v.global_ranking, n.solution_type, n.period, n.significance "
+            "FROM gaiadr4.vari_eclipsing_binary AS v JOIN gaiadr4.nss_two_body_orbit AS n ON n.source_id = v.source_id "
+            "WHERE n.solution_type IN ('Orbital','OrbitalAlternative','AstroSpectroSB1','SB1') AND n.period * v.frequency > 5")
+
+
 def select():
     o = orbits()
     eb = o[o.solution_type.str.startswith('Eclipsing')][['source_id', 'period']].rename(columns={'period': 'P_in'})
     out = o[o.solution_type.isin(OUTER)].sort_values('significance', ascending=False).drop_duplicates('source_id')
-    c = eb.drop_duplicates('source_id').merge(out, on='source_id')
+    eb = eb.drop_duplicates('source_id').assign(route='nss_eb')
+    v = pd.read_csv(OUT / 'vari_orbit.csv')                     # Gaia vari_eclipsing_binary x NSS orbits (see VARI_SQL)
+    v = v.drop_duplicates('source_id').assign(P_in=1 / v.frequency, route='vari_eb')[['source_id', 'P_in', 'route']]
+    eb = pd.concat([eb, v[~v.source_id.isin(eb.source_id)]])
+    c = eb.merge(out, on='source_id')
     c = with_delay(c[c.period / c.P_in > 5].copy())
     pos = o.dropna(subset=['ra']).drop_duplicates('source_id').set_index('source_id')[['ra', 'dec']]
     c[['ra', 'dec']] = pos.reindex(c.source_id).values           # SB1 and EB rows carry no position
@@ -257,7 +266,9 @@ def run(n, workers, kinds=('AstroSpectroSB1', 'SB1')):
     """The n candidates with a spectroscopic outer orbit and the largest predicted delay, in parallel."""
     from concurrent.futures import ThreadPoolExecutor
     c = pd.read_csv(OUT / 'candidates.csv')
-    c = c[c.solution_type.isin(kinds) & c.ltte_min.between(2 if 'Orbital' in kinds else 0.5, 60 if 'Orbital' in kinds else 120)].head(n)
+    spec = c.solution_type.isin(['AstroSpectroSB1', 'SB1'])
+    keep = c.solution_type.isin(kinds) & np.where(spec, c.ltte_min.between(0.5, 120), c.ltte_min.between(2, 60))
+    c = c[keep].assign(spec=spec[keep]).sort_values(['spec', 'ltte_min'], ascending=[False, False]).head(n)
     import json
     res_file = OUT / 'ltte.jsonl'
     done = {json.loads(l)['source_id'] for l in open(res_file) if '"error"' not in l} if res_file.exists() else set()
