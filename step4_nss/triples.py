@@ -262,6 +262,65 @@ def plot(ids, path):
     plt.tight_layout(); plt.savefig(path, dpi=80)
 
 
+CATS = {'VSX': 'B/vsx/vsx', 'MSC': 'J/ApJS/235/6', 'WDS': 'B/wds/wds', 'SB9': 'B/sb9/main', 'Prsa22': 'J/ApJS/258/16',
+        'Kostov25': 'J/ApJS/279/50', 'Czavalinga23': 'J/A+A/670/A75'}
+
+
+def catalog(workers=6):
+    """Grade every fitted source, keep the confirmed triples, cross-match them with known catalogues.
+    -> data/nss/triples/catalog.csv (one row per confirmed triple)."""
+    import json
+    import subprocess
+    from concurrent.futures import ThreadPoolExecutor
+    rows = {}
+    for line in open(OUT / 'ltte.jsonl'):
+        r = json.loads(line)
+        rows[r['source_id']] = r                  # last attempt wins
+    d = pd.DataFrame(rows.values())
+    d = d[d.A.notna()].copy()
+    c = pd.read_csv(OUT / 'candidates.csv').set_index('source_id')
+    d['dq'], d['red'], d['Asig'] = d.chi2_quad - d.chi2_ltte, d.chi2_ltte / d.dof.clip(lower=1), (d.A / d.sA).abs()
+    d = d[(d.Asig > 5) & (d.dq > 25) & (d.red < 5) & (d.n_chunks >= 5)].copy()
+    groups, cover = [], []
+    for sid in d.source_id:
+        tm = pd.read_csv(OUT / 'timing' / f'{sid}.csv').dropna().sort_values('t')
+        r = c.loc[sid]
+        groups.append(1 + int((np.diff(tm.t) > 150).sum()))
+        cover.append(len(set((((tm.t - (GAIA_T0 + r.t_periastron)) / r.period) % 1 * 10).astype(int))) / 10)
+    d['groups'], d['cover'] = groups, cover
+    spec = d.solution_type.isin(['AstroSpectroSB1', 'SB1'])
+    A = d.A.abs()
+    o = c.loc[d.source_id]
+    fM = 1.0361e-7 * (1 - o.eccentricity.values ** 2) ** 1.5 * o.semi_amplitude_primary.values ** 3 * o.period.values
+    d['M_EB_sin3i'] = np.where(spec, fM * (1 + A) ** 2, np.nan)
+    d['M1_sin3i'] = A * d.M_EB_sin3i
+    plausible = np.where(spec, d.M1_sin3i < 6, A.between(0.3, 3))
+    d['grade'] = np.where(~plausible | (d.groups < 3), 'C', np.where((d.groups >= 4) & (d.cover >= 0.4) & (d.red < 3), 'A', 'B'))
+    d[['ra', 'dec']] = o[['ra', 'dec']].values
+
+    def cone(row):
+        out = {'source_id': row.source_id}
+        for k, cat in CATS.items():
+            url = (f'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source={cat.replace("+", "%2B")}&-c={row.ra}+{row.dec}'
+                   f'&-c.rs={10 if k == "WDS" else 5}&-out.max=2&-out.add=_r')
+            txt = ''
+            for _ in range(3):
+                txt = subprocess.run(['curl', '-s', '-m', '60', url], capture_output=True, text=True).stdout
+                if txt:
+                    break
+            lines = [x for x in txt.splitlines() if x and not x.startswith('#')]
+            out[k] = (len(lines) > 3) if txt else None
+            if k == 'VSX' and len(lines) > 3:
+                out['vsx_name'] = lines[3].split('\t')[2].strip()
+        return out
+    with ThreadPoolExecutor(workers) as ex:
+        x = pd.DataFrame(ex.map(cone, d.itertuples()))
+    d = d.merge(x, on='source_id')
+    d['known_triple'] = d.MSC.fillna(False) | d.Czavalinga23.fillna(False) | d.SB9.fillna(False)
+    d.to_csv(OUT / 'catalog.csv', index=False)
+    print(f"{len(d)} confirmed (grades: {d.grade.value_counts().to_dict()}); already known as multiple: {int(d.known_triple.sum())}")
+
+
 def run(n, workers, kinds=('AstroSpectroSB1', 'SB1')):
     """The n candidates with a spectroscopic outer orbit and the largest predicted delay, in parallel."""
     from concurrent.futures import ThreadPoolExecutor
@@ -291,6 +350,8 @@ if __name__ == '__main__':
         select()
     elif cmd == 'tess':
         print(one(int(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else None))
+    elif cmd == 'catalog':
+        catalog()
     elif cmd == 'run':                       # run [N] [W] [kinds,comma-separated]
         run(int(sys.argv[2]) if len(sys.argv) > 2 else 300, int(sys.argv[3]) if len(sys.argv) > 3 else 6,
             tuple(sys.argv[4].split(',')) if len(sys.argv) > 4 else ('AstroSpectroSB1', 'SB1'))
