@@ -70,6 +70,13 @@ catalogues), then audited separately (`skeptic/`).
 3. **Eclipse times in 2027-2028**, at another phase of the outer orbit (expected O−C ≈ +8 min).
 4. Follow the March 2028 occultation in full.
 
+## For the RNAAS version (January 2027)
+
+- Cite the same discovery path in G1010 (Tanikawa et al. 2026, arXiv:2601.21125): an SB1 "dark
+  companion" that turned out to be an eclipsing inner binary in TESS.
+- Name the components: HD 245040 A (giant), B = Ba + Bb (eclipsing pair, ≈1.3 + 1.0 M☉).
+- Mention the Zenodo preprint (doi:10.5281/zenodo.25422486).
+
 ## Files
 
 - `photometry/`: eclipses in TESS (light curves, difference images, neighbours), Gaia epoch
