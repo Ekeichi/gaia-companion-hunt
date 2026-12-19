@@ -21,7 +21,9 @@ catalogues), then audited separately (`skeptic/`).
   (p < 2.5×10⁻⁴), hence within ~1″.
 - **The binary orbits the giant.** The eclipse times follow the light-travel-time effect
   predicted by the Gaia orbit: A = M1/M2 = 0.845 ± 0.027 (bootstrap 95%: 0.78-0.88). χ² = 168/164,
-  against 1156/165 for a linear ephemeris; ΔBIC = 90. The skeptic audit, done independently, finds
+  against 1156/165 for a linear ephemeris; ΔBIC = 90. With errors inflated per sector from the
+  scatter about a linear fit of that sector alone (no model assumed, `dynamics/model_free_errors.py`):
+  A = 0.845 ± 0.028, χ² = 156/164 against 1084/165, ΔBIC = 84. The skeptic audit, done independently, finds
   the same result.
 - **Dynamical masses, without a stellar model**: giant M1 ≈ 1.9-2.0 M☉, inner pair M2 ≈
   2.25-2.29 M☉. A single 2.25 M☉ star would be too luminous, since the pair supplies only
