@@ -30,7 +30,7 @@ OUTER = ['AstroSpectroSB1', 'SB1', 'Orbital', 'OrbitalAlternative']
 warnings.filterwarnings('ignore')
 
 
-ORBIT_COLS = ['source_id', 'solution_type', 'period', 't_periastron', 'eccentricity', 'arg_periastron', 'inclination',
+ORBIT_COLS = ['source_id', 'ra', 'dec', 'solution_type', 'period', 't_periastron', 'eccentricity', 'arg_periastron', 'inclination',
               'semi_major_axis', 'semi_amplitude_primary', 'parallax', 'significance']
 
 
@@ -69,25 +69,52 @@ def z_days(t, r):
     return r.a1sini_au * LTD * (1 - r.eccentricity ** 2) / (1 + r.eccentricity * np.cos(nu)) * np.sin(w + nu)
 
 
+S3 = 'https://stpubdata.s3.amazonaws.com/mast/hlsp'      # public AWS copy of MAST: parallel downloads are fast
+
+
+def _get(url, timeout=300, tries=3):
+    """Bytes of url, None if it does not exist (404) or keeps failing."""
+    import time
+    import urllib.error
+    import urllib.request
+    for k in range(tries):
+        try:
+            return urllib.request.urlopen(url, timeout=timeout).read()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+        except Exception:
+            pass
+        time.sleep(5 * (k + 1))
+    return None
+
+
 def lightcurves(sid, ra, dec):
-    """TESS light curves (SPOC, TESS-SPOC, QLP) within 10 arcsec: list of (label, t, normalised flux)."""
-    from astropy.coordinates import SkyCoord
-    from astroquery.mast import Observations
+    """TESS-SPOC (else QLP) light curve of every sector that observed the star: list of (label, t, flux)."""
+    import json
+    from concurrent.futures import ThreadPoolExecutor
     d = OUT / 'lc' / str(sid)
-    if not d.exists():
-        obs = Observations.query_region(SkyCoord(ra, dec, unit='deg'), radius='10 arcsec')
-        keep = ((obs['obs_collection'] == 'TESS') & (obs['dataproduct_type'] == 'timeseries')) | \
-               ((obs['obs_collection'] == 'HLSP') & np.isin(obs['provenance_name'], ['QLP', 'TESS-SPOC']))
+    if not (d / 'done').exists():
         d.mkdir(parents=True, exist_ok=True)
-        if keep.sum():
-            try:
-                Observations.enable_cloud_dataset()          # public AWS copy: much faster than the MAST portal
-            except Exception:
-                pass
-            prod = Observations.get_product_list(obs[keep])
-            lc = prod[[str(f).endswith(('_lc.fits', '_llc.fits')) for f in prod['productFilename']]]
-            if len(lc):
-                Observations.download_products(lc, download_dir=str(d), flat=True, cache=True)
+        txt = _get(f'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=IV/39/tic82&-c={ra}+{dec}&-c.rs=5'
+                   '&-out=TIC&-out.add=_r&-sort=_r') or b''
+        rows = [l.split('\t') for l in txt.decode().splitlines() if l and not l.startswith(('#', '-', '_', 'arcsec'))]
+        js = _get(f'https://mast.stsci.edu/tesscut/api/v0.1/sector?ra={ra}&dec={dec}&radius=0.1m')
+        if not rows or js is None:
+            raise RuntimeError('TIC or sector lookup failed')
+        tic = f'{int(rows[0][1]):016d}'
+        path = '/'.join(tic[i:i + 4] for i in range(0, 16, 4))
+
+        def fetch(sec):
+            for name, url in ((f'spoc_s{sec:04d}.fits', f'{S3}/tess-spoc/s{sec:04d}/target/{path}/hlsp_tess-spoc_tess_phot_{tic}-s{sec:04d}_tess_v1_lc.fits'),
+                              (f'qlp_s{sec:04d}.fits', f'{S3}/qlp/s{sec:04d}/{path}/hlsp_qlp_tess_ffi_s{sec:04d}-{tic}_tess_v01_llc.fits')):
+                data = _get(url)
+                if data:
+                    (d / name).write_bytes(data)
+                    return
+        with ThreadPoolExecutor(8) as ex:
+            list(ex.map(fetch, sorted({int(r['sector']) for r in json.loads(js)['results']})))
+        (d / 'done').write_text(tic)
     out, seen = [], set()
     for f in sorted(d.glob('*.fits'), key=lambda f: 'qlp' in f.name):    # SPOC first, QLP only for missing sectors
         h = fits.open(f)
@@ -148,13 +175,14 @@ def ltte_fit(tm, r):
     t, y, w = tm.t.values, tm.dt.values, 1 / tm.err.values ** 2
     X0 = np.c_[np.ones_like(t), t - t.mean()]
     X1 = np.c_[X0, z_days(t, r)]
+    Xq = np.c_[X0, ((t - t.mean()) / 1000) ** 2]
     out = {}
-    for name, X in (('lin', X0), ('ltte', X1)):
+    for name, X in (('lin', X0), ('ltte', X1), ('quad', Xq)):
         C = np.linalg.inv(X.T @ (X * w[:, None])); p = C @ X.T @ (w * y)
         out[name] = (float(np.sum(w * (y - X @ p) ** 2)), p, C)
     A, dof = out['ltte'][1][2], len(t) - 3
     sA = np.sqrt(out['ltte'][2][2, 2] * max(1.0, out['ltte'][0] / max(dof, 1)))   # error scaled by the reduced chi2
-    return dict(A=A, sA=sA, chi2_lin=out['lin'][0], chi2_ltte=out['ltte'][0], dof=dof)
+    return dict(A=A, sA=sA, chi2_lin=out['lin'][0], chi2_quad=out['quad'][0], chi2_ltte=out['ltte'][0], dof=dof)
 
 
 def one(sid, P_in=None):
@@ -165,12 +193,6 @@ def one(sid, P_in=None):
         o = orbits(ds.field('source_id') == sid)
         r = with_delay(o[o.solution_type.isin(OUTER)].sort_values('significance').tail(1).copy()).iloc[0]
         r['P_in'] = np.nan
-    if 'ra' not in r or not np.isfinite(r.get('ra', np.nan)):
-        sys.path.insert(0, str(ROOT / 'step3_dr4'))
-        import io
-        import dr4_fetch as F
-        p = pd.read_csv(io.StringIO(F.adql(f'SELECT ra, dec FROM gaiadr4.gaia_source WHERE source_id = {sid}')))
-        r = r.copy(); r['ra'], r['dec'] = p.ra[0], p.dec[0]
     P = P_in or r.P_in
     segs = [(t, detrend(t, y, P)) for _, t, y in lightcurves(sid, r.ra, r.dec)]
     if not segs:
@@ -188,18 +210,9 @@ def one(sid, P_in=None):
 
 def run(n, workers, kinds=('AstroSpectroSB1', 'SB1')):
     """The n candidates with a spectroscopic outer orbit and the largest predicted delay, in parallel."""
-    import io
     from concurrent.futures import ThreadPoolExecutor
-    sys.path.insert(0, str(ROOT / 'step3_dr4'))
-    import dr4_fetch as F
     c = pd.read_csv(OUT / 'candidates.csv')
     c = c[c.solution_type.isin(kinds) & c.ltte_min.between(0.5, 120)].head(n)
-    if 'ra' not in c:
-        pos = pd.read_csv(io.StringIO(F.adql('SELECT source_id, ra, dec, phot_g_mean_mag FROM gaiadr4.gaia_source WHERE source_id IN ('
-                                              + ','.join(map(str, c.source_id)) + ')')))
-        c = c.merge(pos, on='source_id')
-        allc = pd.read_csv(OUT / 'candidates.csv').merge(pos, on='source_id', how='left')
-        allc.to_csv(OUT / 'candidates.csv', index=False)
     done = set(pd.read_csv(OUT / 'ltte.csv').source_id) if (OUT / 'ltte.csv').exists() else set()
 
     def job(sid):
