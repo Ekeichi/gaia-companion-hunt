@@ -1,8 +1,8 @@
 {
  "written_at": "2026-12-19 00:29:45 CET",
  "written_before": "toute recherche sur l'échantillon hunt : hunt.py refuse de chercher dans hunt sans hunt/threshold.json, et refuse de tourner si dr4lib.py ou hunt.py ne correspondent plus aux empreintes ci-dessous",
- "dr4lib_sha256": "938ec96edce59bce396273168408998c5c345ef171a62eb100951c2ddbfc96b1",
- "hunt_py_sha256": "cb6f1d5d6ae575b9396c0b10e822d9799db124369f05dbd4da41a058839055ad",
+ "dr4lib_sha256": "62d058d887d06a3533286a7bd1b67d7a30a55f88129e74b0b35bfb19f15d28a5",
+ "hunt_py_sha256": "2c416f27150fce9a5181c0a39e3f84de743949c5223ff6422f141531f2ad5d2c",
  "statistic": "F = dchi2 / s_tr. dchi2 = chi2(étoile seule, 6p DR4) - chi2(+ orbite képlérienne), maximum sur la grille de dr4lib.Fit.search(), orbite projetée par (I - H). s_tr = chi2 réduit des résidus moyennés par transit après l'orbite (ddl = transits - 13). F ne dépend pas d'un bruit sous-estimé, même corrélé au sein d'un transit.",
  "common_cuts": "has_epoch_astrometry, non_single_star = 0, 11 <= G <= 15, parallax_over_error > 5, tirage par pixels HEALPix de niveau 6 dans un ordre aléatoire fixé (graine 20261219), pixels entiers",
  "null_sample": "ruwe < 1.4 AND astrometric_gof_al < 25 (étoiles ordinaires, disjointes de hunt), jusqu'à 5000 étoiles",
@@ -32,5 +32,18 @@
   "M2 cohérente avec le diagramme couleur-magnitude ; recoupement SIMBAD, tables NSS, vitesses radiales DR4"
  ],
  "vocabulary": "candidat, jamais découverte",
- "known_bias": "le null ajuste mieux le modèle simple que hunt ; F corrige un bruit sous-estimé blanc ou corrélé par transit, pas tous les systématiques. La FPR nominale est un plancher pour hunt, d'où la vérification individuelle obligatoire."
+ "known_bias": "le null ajuste mieux le modèle simple que hunt ; F corrige un bruit sous-estimé blanc ou corrélé par transit, pas tous les systématiques. La FPR nominale est un plancher pour hunt, d'où la vérification individuelle obligatoire.",
+ "amendments": [
+  {
+   "at": "2026-12-19 03:14 CET",
+   "what": "lecture des époques depuis le golden sample Parquet du CDN ESA (G < 16), DataLink en secours : dr4lib.residuals lit EPOCH_<sid>.parquet s'il existe, hunt.py teste l'un ou l'autre fichier (dr4_fetch.cached)",
+   "why": "archive DataLink dégradée la nuit du 19/12 (~0,08 source/s, 20 % d'échecs, message ESA « performing poorly »)",
+   "check": "585 sources téléchargées des deux façons : résidus, angles, poids et projecteur identiques au bit près, dans le même ordre (écart max 0,0)",
+   "before": "aucune recherche sur hunt, aucun seuil gelé ; statistique, grille, paliers et drapeaux inchangés",
+   "old_hashes": {
+    "dr4lib_sha256": "938ec96edce59bce396273168408998c5c345ef171a62eb100951c2ddbfc96b1",
+    "hunt_py_sha256": "cb6f1d5d6ae575b9396c0b10e822d9799db124369f05dbd4da41a058839055ad"
+   }
+  }
+ ]
 }

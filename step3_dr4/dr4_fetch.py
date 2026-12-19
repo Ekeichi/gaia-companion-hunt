@@ -19,13 +19,121 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+import pyarrow as pa
+import pyarrow.compute as pc
+import pyarrow.parquet as pq
 
 from paths import HERE, DR4_EPOCHS as CACHE  # noqa: E402
 DL = 'https://gea.esac.esa.int/data-server/data'
 TAP = 'https://gea.esac.esa.int/tap-server/tap/sync'
+# Golden sample : toutes les époques des sources G < 16, en Parquet sur le CDN.
+GOLDEN = 'https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/EpochAstrometryGoldenSample'
+
+
+def cached(s):
+    """Époques de s déjà en cache : tranche Parquet du CDN ou VOTable DataLink."""
+    return (os.path.isfile(os.path.join(CACHE, f'EPOCH_{s}.parquet'))
+            or os.path.isfile(p := os.path.join(CACHE, f'EPOCH_{s}.xml')) and os.path.getsize(p) > 5000)
+
+
+class _Range(io.RawIOBase):
+    """Fichier distant lu par requêtes HTTP Range : seuls les row groups utiles sont téléchargés."""
+    def __init__(self, url, size):
+        self.url, self.pos, self.size = url, 0, size
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, off, whence=0):
+        self.pos = (off, self.pos + off, self.size + off)[whence]
+        return self.pos
+
+    def readinto(self, b):
+        if self.pos >= self.size:
+            return 0
+        rng = f'bytes={self.pos}-{min(self.pos + len(b), self.size) - 1}'
+        for a in range(4):
+            try:
+                d = urllib.request.urlopen(urllib.request.Request(self.url, headers={'Range': rng}),
+                                           timeout=300).read()
+                break
+            except OSError:
+                if a == 3:
+                    raise
+                time.sleep(10 * (a + 1))
+        b[:len(d)] = d
+        self.pos += len(d)
+        return len(d)
+
+
+def _golden_files():
+    """{région: [(chemin, taille)]}, d'après l'index du CDN (mis en cache)."""
+    p = os.path.join(CACHE, 'golden_files.txt')
+    if not os.path.isfile(p):
+        urllib.request.urlretrieve(f'{GOLDEN}/_data_file_sizes.txt', p + '.tmp')
+        os.replace(p + '.tmp', p)
+    files = {}
+    for line in open(p):
+        path, size = line.split()
+        files.setdefault(path.split('/')[2].removeprefix('region='), []).append((path[2:], int(size)))
+    return files
+
+
+def _region(pix6, files):
+    """Une région est un pixel HEALPix imbriqué : chiffre hexa du pixel de base (0-B),
+    puis un chiffre en base 4 par niveau. On prend la plus profonde qui contient pix6."""
+    s = '%X' % (pix6 >> 12) + ''.join(str((pix6 >> 2 * (5 - k)) & 3) for k in range(6))
+    return next((s[:k] for k in range(len(s), 0, -1) if s[:k] in files), None)
+
+
+def _golden_file(path, size, sids):
+    """Écrit EPOCH_<sid>.parquet pour les sids présents dans ce fichier ; renvoie ceux écrits."""
+    f = pq.ParquetFile(io.BufferedReader(_Range(f'{GOLDEN}/{path}', size), 1 << 16))
+    m, i = f.metadata, f.schema_arrow.get_field_index('source_id')
+    got = set()
+    for g in range(m.num_row_groups):        # trié par source_id : statistiques min/max par row group
+        st = m.row_group(g).column(i).statistics
+        mine = [s for s in sids if st.min <= s <= st.max]
+        if not mine:
+            continue
+        t = f.read_row_group(g)
+        t = t.filter(pc.is_in(t['source_id'], pa.array(mine, pa.int64())))
+        for s in set(t['source_id'].to_pylist()):
+            out = os.path.join(CACHE, f'EPOCH_{s}.parquet')
+            pq.write_table(t.filter(pc.equal(t['source_id'], s)), out + '.tmp')   # ordre de l'archive, comme DataLink
+            os.replace(out + '.tmp', out)
+            got.add(s)
+    return got
+
+
+def fetch_golden(ids, workers=8):
+    """Époques depuis le golden sample du CDN (~100 Mo/s) ; renvoie les sids obtenus."""
+    files = _golden_files()
+    jobs = {}
+    for s in ids:                             # source_id >> 47 = pixel HEALPix de niveau 6
+        for pf in files.get(_region(s >> 47, files), []):
+            jobs.setdefault(pf, []).append(s)
+    got, t0 = set(), time.time()
+    with ThreadPoolExecutor(workers) as ex:
+        futs = {ex.submit(_golden_file, *pf, sids): pf for pf, sids in jobs.items()}
+        for k, fut in enumerate(as_completed(futs), 1):
+            try:
+                got |= fut.result()
+            except Exception as e:            # fichier illisible : ses sources passeront par DataLink
+                print(f'  CDN {futs[fut][0]}: {e!r}', flush=True)
+            if k % 20 == 0 or k == len(futs):
+                print(f'  CDN {k}/{len(futs)} fichiers, {len(got)} sources, {time.time()-t0:.0f}s', flush=True)
+    return got
 
 
 def adql(query, timeout=600, fmt='csv'):
@@ -98,18 +206,17 @@ def _get(part, timeout, tries):
 def fetch_epochs(ids, chunk=4, timeout=900, tries=3, workers=10):
     """Download the epoch astrometry; returns {sid: path}.
 
-    The archive spends ~30 s per source whatever the chunk size, but serves
-    concurrent requests in parallel: small chunks, several in flight."""
+    The CDN golden sample first; DataLink for what it lacks. DataLink spends
+    ~30 s per source whatever the chunk size: small chunks, several in flight."""
     os.makedirs(CACHE, exist_ok=True)
-    paths, failed = {}, {}
-    todo = []
-    for s in ids:
-        p = os.path.join(CACHE, f'EPOCH_{s}.xml')
-        if os.path.isfile(p) and os.path.getsize(p) > 5000:
-            paths[s] = p
-        else:
-            todo.append(s)
-    print(f"  {len(paths)} cached, {len(todo)} to fetch", flush=True)
+    failed = {}
+    todo = [s for s in ids if not cached(s)]
+    print(f"  {len(ids) - len(todo)} cached, {len(todo)} to fetch", flush=True)
+    if todo:
+        got = fetch_golden(todo)
+        todo = [s for s in todo if s not in got]
+        print(f"  CDN : {len(got)} sources ; {len(todo)} via DataLink", flush=True)
+    paths = {s: CACHE for s in ids if cached(s)}
     parts = [todo[k:k + chunk] for k in range(0, len(todo), chunk)]
     n_done, t0 = 0, time.time()
     with ThreadPoolExecutor(workers) as ex:

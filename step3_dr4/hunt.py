@@ -29,7 +29,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 
 import dr4_fetch as F
-from paths import DR4_EPOCHS, HERE
+from paths import HERE
 
 OUT = HERE / 'hunt'
 DAY = 365.25
@@ -257,7 +257,7 @@ if __name__ == '__main__':
             sys.exit('pré-enregistrement : geler le seuil (hunt.py freeze) avant de chercher dans hunt')
         done = {int(r['source_id']) for r in rows(f'{name}_search')}
         ids = [int(r['source_id']) for r in unique(rows(name))]
-        todo = [s for s in ids if s not in done and (DR4_EPOCHS / f'EPOCH_{s}.xml').exists()]
+        todo = [s for s in ids if s not in done and F.cached(s)]
         print(f'{name}: {len(ids)} sources, {len(done)} déjà faites, {len(todo)} à faire')
         run(_search, todo, w, OUT / f'{name}_search.csv', FIELDS)
     elif cmd == 'inject':

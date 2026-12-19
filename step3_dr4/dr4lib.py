@@ -63,6 +63,9 @@ def residuals(sid, prerelease=False, model='6p_constrained_colour'):
     import gaia_dr4_epoch as G
     if prerelease:
         df = G.read_epoch_votable(PRERELEASE)
+    elif os.path.exists(p := f'{EPL_CACHE}/EPOCH_{int(sid)}.parquet'):   # golden sample du CDN
+        import pandas as pd
+        df = pd.read_parquet(p)
     else:
         df = G.read_epoch_votable(f'{EPL_CACHE}/EPOCH_{int(sid)}.xml')
     R = G.compute_al_residuals(df, int(sid), model=model)

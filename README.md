@@ -191,6 +191,11 @@ POST https://gea.esac.esa.int/data-server/data
 
 Réponse : une archive ZIP avec un VOTable XML par source (~65 Ko/source).
 
+Plus rapide : le **golden sample** du CDN (`Golden_sample/EpochAstrometryGoldenSample`,
+Parquet, toutes les sources G < 16, ~100 Mo/s, lectures HTTP partielles) ; `dr4_fetch`
+le lit d'abord et garde DataLink (~30 s/source) pour ce qui manque. Résidus identiques
+au bit près sur 585 sources téléchargées des deux façons.
+
 TAP pour choisir les étoiles, DataLink pour récupérer les époques. Requêtes
 ADQL complètes et justifiées dans `RAPPORT_MATIN.md` et `ADQL_DR4.md`.
 
