@@ -39,8 +39,10 @@ catalogues), then audited separately (`skeptic/`).
   rises by +1.1% at egress, with a nominal background and a fixed centroid. All of this falls within ~1σ
   of the predicted conjunction (impact parameter 18.8 R☉ < R★ ≈ 23 R☉, P = 0.85). Ingress is not
   observed (scattered light) and the flux drop depends on the pipeline. If the occultation is confirmed,
-  this would be a **triply eclipsing triple**. Its outer period would exceed those in the
-  TESS compilation of Powell et al. 2026 (maximum 604 d), which covers neither Kepler nor ground-based data.
+  this would be a **triply eclipsing triple** with a giant tertiary. The closest analogue is TIC 295741342
+  (Powell et al. 2026, arXiv:2605.20080): a 4.75-d binary on a 412.8-d orbit around a giant, whose
+  occultation was observed in TESS Sector 33. Longer outer periods exist among triply eclipsing triples
+  (KIC 6543674, ≈1100 d, Kepler; Masuda et al. 2015), so no record is claimed.
 - **Novelty.** Neither the eclipses nor the triple nature appear in VSX, GCVS, ZTF, ATLAS,
   ASAS-SN, KELT (classified as non-variable), Gaia DR3/DR4 vari, Prša et al. 2022, Kostov et al. 2025
   (TESS 10k), Tokovinin MSC, WDS, SB9, the LAMOST triples, Czavalinga et al. 2023, the December 2026
