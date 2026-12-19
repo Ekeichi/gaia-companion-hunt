@@ -222,10 +222,15 @@ step3_dr4/
   validate_dr4b.py    ★ validation aveugle sur les orbites publiées
   test_suite.py       ★ suite de tests (garde avant campagne)
   dr4_auth.py         client TAP authentifié (file dédiée)
-  dr4_fetch.py        téléchargement DataLink des époques
+  dr4_fetch.py        téléchargement des époques (CDN golden sample, DataLink en secours)
   fetch_null.py       échantillon null réel, paginé par plage de source_id
   RAPPORT_MATIN.md    ★ rapport complet
+  night.sh            passe de nuit (W=<cœurs> pour limiter la charge)
+  vet.py              tests numériques d'un candidat
   *_report.txt        sorties brutes de chaque étape
+step4_nss/
+  shortlist.py        piste A, exploratoire : compagnons sombres massifs dans les orbites
+                      publiées par l'ESA (nss_two_body_orbit + nss_masses, depuis le CDN)
 ```
 
 ---
