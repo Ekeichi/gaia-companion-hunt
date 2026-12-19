@@ -29,3 +29,7 @@ injections_new_data.pkl
 # Système
 .DS_Store
 *.log
+
+# Gros fichiers numériques des dossiers d'enquête (MCMC, postérieures)
+step4_nss/dossiers/**/*.npz
+step4_nss/dossiers/**/*.npy

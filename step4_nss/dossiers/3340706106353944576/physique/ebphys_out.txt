@@ -1,0 +1,84 @@
+1280 physical pairs; best chi2 = 235.8 (free geometric fit: 235.9)
+  logt=9.10 Ma=1.70 Mb=1.19 (M_in=2.89) Ra=2.21 Rb=1.19 Ta=7583 Tb=6499 J=0.633 a=6.72: chi2=235.8 i=68.2 f_T=8.19% A_ell=0.14%
+  logt=9.05 Ma=1.70 Mb=1.28 (M_in=2.98) Ra=2.02 Rb=1.32 Ta=7819 Tb=6734 J=0.649 a=6.78: chi2=235.9 i=69.8 f_T=6.20% A_ell=0.18%
+  logt=9.10 Ma=1.75 Mb=1.14 (M_in=2.89) Ra=2.44 Rb=1.11 Ta=7499 Tb=6348 J=0.609 a=6.71: chi2=236.1 i=65.8 f_T=11.82% A_ell=0.10%
+  logt=9.20 Ma=1.60 Mb=1.04 (M_in=2.64) Ra=2.23 Rb=0.98 Ta=7132 Tb=6061 J=0.613 a=6.52: chi2=236.5 i=69.5 f_T=8.33% A_ell=0.14%
+  logt=9.20 Ma=1.65 Mb=0.99 (M_in=2.64) Ra=2.53 Rb=0.91 Ta=6978 Tb=5891 J=0.598 a=6.52: chi2=236.5 i=65.8 f_T=14.08% A_ell=0.08%
+  logt=9.00 Ma=1.85 Mb=1.30 (M_in=3.15) Ra=2.34 Rb=1.33 Ta=8038 Tb=6793 J=0.621 a=6.91: chi2=236.5 i=65.7 f_T=10.33% A_ell=0.11%
+  logt=9.10 Ma=1.60 Mb=1.20 (M_in=2.80) Ra=1.88 Rb=1.21 Ta=7567 Tb=6527 J=0.644 a=6.65: chi2=236.6 i=72.7 f_T=4.65% A_ell=0.25%
+  logt=9.10 Ma=1.80 Mb=1.08 (M_in=2.88) Ra=2.78 Rb=1.03 Ta=7309 Tb=6177 J=0.603 a=6.71: chi2=237.0 i=62.2 f_T=19.71% A_ell=0.06%
+  logt=9.40 Ma=1.40 Mb=0.91 (M_in=2.31) Ra=2.03 Rb=0.84 Ta=6518 Tb=5611 J=0.624 a=6.23: chi2=237.1 i=72.9 f_T=6.26% A_ell=0.18%
+  logt=9.20 Ma=1.55 Mb=1.09 (M_in=2.64) Ra=2.01 Rb=1.05 Ta=7183 Tb=6202 J=0.643 a=6.51: chi2=237.2 i=72.1 f_T=5.62% A_ell=0.20%
+  logt=9.00 Ma=1.75 Mb=1.31 (M_in=3.06) Ra=2.01 Rb=1.35 Ta=8042 Tb=6845 J=0.634 a=6.85: chi2=237.3 i=69.7 f_T=6.15% A_ell=0.19%
+  logt=9.15 Ma=1.60 Mb=1.12 (M_in=2.72) Ra=2.03 Rb=1.09 Ta=7385 Tb=6301 J=0.623 a=6.58: chi2=237.4 i=71.6 f_T=5.83% A_ell=0.20%
+
+43 pairs with dchi2<9 (3 sigma, 1 param):
+   la  : 9.000 - 9.400
+   Ma  : 1.350 - 1.850
+   Mb  : 0.853 - 1.350
+   Ra  : 1.614 - 2.967
+   Rb  : 0.772 - 1.405
+   Ta  : 6259.582 - 8062.218
+   Tb  : 5355.414 - 6962.122
+   inc : 60.514 - 77.946
+   fT  : 0.026 - 0.282
+   M_in: 2.30 - 3.15
+
+best chi2 per inner-binary total mass (any age, any q):
+   M_in=1.9: chi2=1004.3 (logt 9.4, Ma 1.10, q 0.7500000000000002, f_T 1.55%, i 90.0)
+   M_in=2.0: chi2=661.2 (logt 9.4, Ma 1.15, q 0.7500000000000002, f_T 1.61%, i 90.0)
+   M_in=2.1: chi2=426.1 (logt 9.4, Ma 1.20, q 0.7500000000000002, f_T 1.68%, i 88.4)
+   M_in=2.2: chi2=285.4 (logt 9.4, Ma 1.30, q 0.7000000000000002, f_T 2.77%, i 80.6)
+   M_in=2.3: chi2=237.1 (logt 9.4, Ma 1.40, q 0.6500000000000001, f_T 6.26%, i 72.9)
+   M_in=2.4: chi2=238.7 (logt 9.35, Ma 1.45, q 0.6500000000000001, f_T 7.04%, i 71.6)
+   M_in=2.5: chi2=239.4 (logt 9.3, Ma 1.50, q 0.6500000000000001, f_T 7.68%, i 70.6)
+   M_in=2.6: chi2=236.5 (logt 9.2, Ma 1.60, q 0.6500000000000001, f_T 8.33%, i 69.5)
+   M_in=2.7: chi2=237.4 (logt 9.15, Ma 1.60, q 0.7000000000000002, f_T 5.83%, i 71.6)
+   M_in=2.8: chi2=236.6 (logt 9.1, Ma 1.60, q 0.7500000000000002, f_T 4.65%, i 72.7)
+   M_in=2.9: chi2=235.8 (logt 9.1, Ma 1.70, q 0.7000000000000002, f_T 8.19%, i 68.2)
+   M_in=3.0: chi2=235.9 (logt 9.05, Ma 1.70, q 0.7500000000000002, f_T 6.20%, i 69.8)
+
+best chi2 per age:
+   logt=9.00 (1.00 Gyr): chi2=236.5 Ma=1.85 q=0.7000000000000002 f_T=10.33%
+   logt=9.05 (1.12 Gyr): chi2=235.9 Ma=1.70 q=0.7500000000000002 f_T=6.20%
+   logt=9.10 (1.26 Gyr): chi2=235.8 Ma=1.70 q=0.7000000000000002 f_T=8.19%
+   logt=9.15 (1.41 Gyr): chi2=237.4 Ma=1.60 q=0.7000000000000002 f_T=5.83%
+   logt=9.20 (1.58 Gyr): chi2=236.5 Ma=1.60 q=0.6500000000000001 f_T=8.33%
+   logt=9.25 (1.78 Gyr): chi2=237.7 Ma=1.55 q=0.6500000000000001 f_T=8.18%
+   logt=9.30 (2.00 Gyr): chi2=239.4 Ma=1.50 q=0.6500000000000001 f_T=7.68%
+   logt=9.35 (2.24 Gyr): chi2=238.7 Ma=1.45 q=0.6500000000000001 f_T=7.04%
+   logt=9.40 (2.51 Gyr): chi2=237.1 Ma=1.40 q=0.6500000000000001 f_T=6.26%
+
+giant on the same isochrone grid (Teff 4300-4700 K, log L 2.15-2.45 Lsun):
+   logt=9.000 (1.00 Gyr): M_giant = 2.08-2.25, stages [np.int64(3), np.int64(4), np.int64(7)]
+   logt=9.025 (1.06 Gyr): M_giant = 2.04-2.21, stages [np.int64(3), np.int64(4), np.int64(7)]
+   logt=9.050 (1.12 Gyr): M_giant = 1.99-2.16, stages [np.int64(3), np.int64(4), np.int64(7)]
+   logt=9.075 (1.19 Gyr): M_giant = 1.95-2.12, stages [np.int64(3), np.int64(4), np.int64(7)]
+   logt=9.100 (1.26 Gyr): M_giant = 1.92-2.08, stages [np.int64(3), np.int64(4), np.int64(7)]
+   logt=9.125 (1.33 Gyr): M_giant = 1.88-2.04, stages [np.int64(3), np.int64(4), np.int64(7)]
+   logt=9.150 (1.41 Gyr): M_giant = 1.84-2.00, stages [np.int64(3), np.int64(7)]
+   logt=9.175 (1.50 Gyr): M_giant = 1.80-1.96, stages [np.int64(3), np.int64(7)]
+   logt=9.200 (1.58 Gyr): M_giant = 1.77-1.91, stages [np.int64(3), np.int64(7)]
+   logt=9.225 (1.68 Gyr): M_giant = 1.74-1.81, stages [np.int64(3), np.int64(7)]
+   logt=9.250 (1.78 Gyr): M_giant = 1.71-1.76, stages [np.int64(3), np.int64(7)]
+   logt=9.275 (1.88 Gyr): M_giant = 1.68-1.72, stages [np.int64(3), np.int64(7)]
+   logt=9.300 (2.00 Gyr): M_giant = 1.64-1.69, stages [np.int64(3), np.int64(7)]
+   logt=9.325 (2.11 Gyr): M_giant = 1.61-1.65, stages [np.int64(3), np.int64(7)]
+   logt=9.350 (2.24 Gyr): M_giant = 1.58-1.61, stages [np.int64(3), np.int64(7)]
+   logt=9.375 (2.37 Gyr): M_giant = 1.55-1.58, stages [np.int64(3), np.int64(7)]
+   logt=9.400 (2.51 Gyr): M_giant = 1.53-1.54, stages [np.int64(3), np.int64(7)]
+   logt=9.425 (2.66 Gyr): M_giant = 1.50-1.51, stages [np.int64(3), np.int64(7)]
+   logt=9.450 (2.82 Gyr): M_giant = 1.47-1.48, stages [np.int64(3), np.int64(7)]
+
+joint (LC + same-age giant mass -> f(M) -> M2 +-0.05 + LTTE M1/M2=0.88+-0.08): best 273.6
+  logt=9.20 M1=1.84 M2(fM)=2.22 | Ma=1.40 Mb=1.05 M_in=2.45 Ra=1.61 Rb=0.99 Ta=7019 Tb=6093 i=80.7 f_T=2.29% chi2_LC=249.7 chi2_joint=273.6
+  logt=9.40 M1=1.54 M2(fM)=2.04 | Ma=1.40 Mb=0.91 M_in=2.31 Ra=2.03 Rb=0.84 Ta=6518 Tb=5611 i=72.9 f_T=6.26% chi2_LC=237.1 chi2_joint=273.8
+  logt=9.40 M1=1.54 M2(fM)=2.04 | Ma=1.35 Mb=0.95 M_in=2.30 Ra=1.80 Rb=0.88 Ta=6578 Tb=5753 i=77.1 f_T=3.67% chi2_LC=240.7 chi2_joint=274.0
+  logt=9.30 M1=1.66 M2(fM)=2.12 | Ma=1.35 Mb=1.01 M_in=2.36 Ra=1.62 Rb=0.96 Ta=6799 Tb=5981 i=81.3 f_T=2.24% chi2_LC=247.8 chi2_joint=276.8
+  logt=9.40 M1=1.54 M2(fM)=2.04 | Ma=1.45 Mb=0.87 M_in=2.32 Ra=2.34 Rb=0.79 Ta=6385 Tb=5440 i=68.4 f_T=11.57% chi2_LC=237.6 chi2_joint=276.8
+  logt=9.35 M1=1.60 M2(fM)=2.08 | Ma=1.30 Mb=0.98 M_in=2.28 Ra=1.55 Rb=0.91 Ta=6675 Tb=5856 i=83.2 f_T=2.01% chi2_LC=256.3 chi2_joint=276.9
+  logt=9.35 M1=1.60 M2(fM)=2.08 | Ma=1.35 Mb=0.95 M_in=2.30 Ra=1.70 Rb=0.87 Ta=6703 Tb=5744 i=79.0 f_T=3.08% chi2_LC=253.0 chi2_joint=277.2
+  logt=9.30 M1=1.66 M2(fM)=2.12 | Ma=1.40 Mb=0.98 M_in=2.38 Ra=1.77 Rb=0.91 Ta=6840 Tb=5867 i=77.5 f_T=3.45% chi2_LC=244.5 chi2_joint=277.3
+  logt=9.00 M1=2.17 M2(fM)=2.40 | Ma=1.45 Mb=1.16 M_in=2.61 Ra=1.52 Rb=1.13 Ta=7323 Tb=6408 i=81.4 f_T=1.92% chi2_LC=259.7 chi2_joint=277.7
+  logt=9.25 M1=1.74 M2(fM)=2.16 | Ma=1.35 Mb=1.01 M_in=2.36 Ra=1.56 Rb=0.95 Ta=6862 Tb=5974 i=82.4 f_T=2.05% chi2_LC=258.6 chi2_joint=278.5
+done

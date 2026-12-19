@@ -1,0 +1,29 @@
+a(M_in=2.0/2.3/2.6) = 5.94/6.22/6.48 Rsun
+f_T=0.0145 k=0.60: chi2= 487.7  r_sum=0.388 (R_a+R_b=2.41 Rsun @M=2.3) i= 90.0 J=0.782  A_ell(undil)=1.54%  undiluted depths 32.9%/22.8%
+f_T=0.0145 k=0.75: chi2= 282.3  r_sum=0.410 (R_a+R_b=2.55 Rsun @M=2.3) i= 85.1 J=0.683  A_ell(undil)=0.73%  undiluted depths 42.1%/27.7%
+f_T=0.0145 k=0.90: chi2= 276.9  r_sum=0.414 (R_a+R_b=2.58 Rsun @M=2.3) i= 83.7 J=0.671  A_ell(undil)=0.73%  undiluted depths 41.9%/28.0%
+f_T=0.0145 k=1.00: chi2= 272.8  r_sum=0.414 (R_a+R_b=2.58 Rsun @M=2.3) i= 83.3 J=0.670  A_ell(undil)=0.74%  undiluted depths 41.7%/28.0%
+f_T=0.0145 k=1.15: chi2= 267.4  r_sum=0.413 (R_a+R_b=2.57 Rsun @M=2.3) i= 83.1 J=0.669  A_ell(undil)=0.75%  undiluted depths 41.5%/28.0%
+f_T=0.0145 k=1.40: chi2= 257.5  r_sum=0.407 (R_a+R_b=2.53 Rsun @M=2.3) i= 83.6 J=0.666  A_ell(undil)=0.75%  undiluted depths 41.0%/28.0%
+f_T=0.0145 k=1.80: chi2= 309.8  r_sum=0.372 (R_a+R_b=2.31 Rsun @M=2.3) i= 87.4 J=0.621  A_ell(undil)=1.26%  undiluted depths 34.6%/24.1%
+f_T=0.0190 k=0.60: chi2= 254.2  r_sum=0.402 (R_a+R_b=2.50 Rsun @M=2.3) i= 83.6 J=0.688  A_ell(undil)=0.56%  undiluted depths 31.0%/20.3%
+f_T=0.0190 k=0.75: chi2= 253.5  r_sum=0.416 (R_a+R_b=2.59 Rsun @M=2.3) i= 81.2 J=0.669  A_ell(undil)=0.56%  undiluted depths 31.2%/20.8%
+f_T=0.0190 k=0.90: chi2= 251.0  r_sum=0.421 (R_a+R_b=2.62 Rsun @M=2.3) i= 80.3 J=0.670  A_ell(undil)=0.57%  undiluted depths 31.0%/20.8%
+f_T=0.0190 k=1.00: chi2= 249.5  r_sum=0.421 (R_a+R_b=2.62 Rsun @M=2.3) i= 80.0 J=0.673  A_ell(undil)=0.57%  undiluted depths 31.0%/20.8%
+f_T=0.0190 k=1.15: chi2= 247.6  r_sum=0.421 (R_a+R_b=2.62 Rsun @M=2.3) i= 79.8 J=0.677  A_ell(undil)=0.57%  undiluted depths 30.9%/20.9%
+f_T=0.0190 k=1.40: chi2= 244.7  r_sum=0.418 (R_a+R_b=2.60 Rsun @M=2.3) i= 80.0 J=0.682  A_ell(undil)=0.58%  undiluted depths 30.7%/20.9%
+f_T=0.0190 k=1.80: chi2= 237.5  r_sum=0.405 (R_a+R_b=2.52 Rsun @M=2.3) i= 81.5 J=0.679  A_ell(undil)=0.60%  undiluted depths 30.0%/20.8%
+f_T=0.0260 k=0.60: chi2= 242.9  r_sum=0.421 (R_a+R_b=2.62 Rsun @M=2.3) i= 79.2 J=0.660  A_ell(undil)=0.42%  undiluted depths 22.3%/14.9%
+f_T=0.0260 k=0.75: chi2= 241.9  r_sum=0.431 (R_a+R_b=2.68 Rsun @M=2.3) i= 77.7 J=0.662  A_ell(undil)=0.42%  undiluted depths 22.3%/15.0%
+f_T=0.0260 k=0.90: chi2= 240.9  r_sum=0.437 (R_a+R_b=2.72 Rsun @M=2.3) i= 76.9 J=0.670  A_ell(undil)=0.42%  undiluted depths 22.2%/15.0%
+f_T=0.0260 k=1.00: chi2= 240.3  r_sum=0.438 (R_a+R_b=2.73 Rsun @M=2.3) i= 76.6 J=0.675  A_ell(undil)=0.43%  undiluted depths 22.2%/15.0%
+f_T=0.0260 k=1.15: chi2= 239.5  r_sum=0.439 (R_a+R_b=2.73 Rsun @M=2.3) i= 76.4 J=0.683  A_ell(undil)=0.43%  undiluted depths 22.1%/15.0%
+f_T=0.0260 k=1.40: chi2= 238.5  r_sum=0.437 (R_a+R_b=2.72 Rsun @M=2.3) i= 76.6 J=0.693  A_ell(undil)=0.43%  undiluted depths 22.1%/15.0%
+f_T=0.0260 k=1.80: chi2= 236.5  r_sum=0.427 (R_a+R_b=2.66 Rsun @M=2.3) i= 77.5 J=0.701  A_ell(undil)=0.44%  undiluted depths 21.9%/15.0%
+f_T=0.0400 k=0.60: chi2= 237.4  r_sum=0.450 (R_a+R_b=2.80 Rsun @M=2.3) i= 74.6 J=0.647  A_ell(undil)=0.28%  undiluted depths 14.2%/ 9.6%
+f_T=0.0400 k=0.75: chi2= 236.9  r_sum=0.461 (R_a+R_b=2.87 Rsun @M=2.3) i= 73.3 J=0.657  A_ell(undil)=0.28%  undiluted depths 14.2%/ 9.6%
+f_T=0.0400 k=0.90: chi2= 236.5  r_sum=0.467 (R_a+R_b=2.91 Rsun @M=2.3) i= 72.6 J=0.669  A_ell(undil)=0.28%  undiluted depths 14.2%/ 9.6%
+f_T=0.0400 k=1.00: chi2= 236.3  r_sum=0.469 (R_a+R_b=2.92 Rsun @M=2.3) i= 72.4 J=0.677  A_ell(undil)=0.28%  undiluted depths 14.2%/ 9.6%
+f_T=0.0400 k=1.15: chi2= 236.0  r_sum=0.470 (R_a+R_b=2.93 Rsun @M=2.3) i= 72.2 J=0.687  A_ell(undil)=0.29%  undiluted depths 14.1%/ 9.6%
+f_T=0.0400 k=1.40: chi2= 235.6  r_sum=0.469 (R_a+R_b=2.92 Rsun @M=2.3) i= 72.3 J=0.701  A_ell(undil)=0.29%  undiluted depths 14.1%/ 9.6%
+f_T=0.0400 k=1.80: chi2= 235.1  r_sum=0.461 (R_a+R_b=2.87 Rsun @M=2.3) i= 73.0 J=0.717  A_ell(undil)=0.29%  undiluted depths 14.1%/ 9.6%

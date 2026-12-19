@@ -1,0 +1,33 @@
+window with missing eclipses: 306 trial centres; box depth median -18 ppm, robust sd 654 ppm; deepest: [(np.float64(3994.93), 3962), (np.float64(3994.94), 3951), (np.float64(3994.92), 3928), (np.float64(3994.95), 3927), (np.float64(3994.96), 3859), (np.float64(3994.91), 3816)]
+control after recovery: 306 trial centres; box depth median -532 ppm, robust sd 1242 ppm; deepest: [(np.float64(3999.62), 4854), (np.float64(3999.63), 4838), (np.float64(3999.64), 4732), (np.float64(3999.61), 4699), (np.float64(3999.65), 4572), (np.float64(3999.6), 4449)]
+ 3988.5  flux 0.9953  bkg/star 5.116  n 213
+ 3989.0  flux 0.9846  bkg/star 3.740  n 71
+ 3989.5  flux 0.9933  bkg/star 3.800  n 216
+ 3990.0  flux 0.9724  bkg/star 1.413  n 204
+ 3990.5  flux 0.9666  bkg/star 0.648  n 216
+ 3991.0  flux 0.9651  bkg/star 0.822  n 216
+ 3991.5  flux 0.9407  bkg/star 6.610  n 215
+ 3992.0  flux 0.9671  bkg/star 0.329  n 215
+ 3992.5  flux 0.9677  bkg/star 0.171  n 216
+ 3993.0  flux 0.9696  bkg/star 0.128  n 216
+ 3993.5  flux 0.9712  bkg/star 0.100  n 216
+ 3994.0  flux 0.9720  bkg/star 0.083  n 216
+ 3994.5  flux 0.9711  bkg/star 0.075  n 216
+ 3995.0  flux 0.9788  bkg/star 0.070  n 216
+ 3995.5  flux 0.9812  bkg/star 0.069  n 123
+ 3996.0  flux 0.9953  bkg/star 0.068  n 216
+ 3996.5  flux 0.9967  bkg/star 0.068  n 216
+ 3997.0  flux 0.9968  bkg/star 0.068  n 216
+ 3997.5  flux 0.9973  bkg/star 0.068  n 216
+ 3998.0  flux 0.9965  bkg/star 0.068  n 216
+ 3998.5  flux 0.9980  bkg/star 0.068  n 216
+ 3999.0  flux 0.9998  bkg/star 0.068  n 216
+ 3999.5  flux 1.0003  bkg/star 0.068  n 216
+ 4000.0  flux 1.0010  bkg/star 0.068  n 216
+ 4000.5  flux 1.0013  bkg/star 0.068  n 216
+ 4001.0  flux 1.0026  bkg/star 0.068  n 216
+ 4001.5  flux 1.0033  bkg/star 0.068  n 216
+ 4002.0  flux 1.0026  bkg/star 0.068  n 216
+ 4002.5  flux 1.0029  bkg/star 0.068  n 129
+ 4003.0  flux 1.0039  bkg/star 0.133  n 209
+ 4003.5  flux 1.0028  bkg/star 0.209  n 216

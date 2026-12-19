@@ -1,0 +1,7 @@
+SPOC PDCSAP      S71   : scale = 1.062 +- 0.006
+SPOC PDCSAP      S72   : scale = 1.041 +- 0.007
+SPOC PDCSAP      S1751 : scale = 1.086 +- 0.033
+QLP SAP          S71   : scale = 1.089 +- 0.007
+QLP SAP          S72   : scale = 1.056 +- 0.007
+QLP SAP          S98   : scale = 0.920 +- 0.015
+QLP S6 (30 min)  S6    : scale = 0.880 +- 0.021

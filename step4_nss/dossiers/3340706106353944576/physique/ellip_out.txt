@@ -1,0 +1,15 @@
+cut 0.08: N=20432  A_ell =  111.4 ppm  cos(x) =   +0.2  sin(x) =  -31.6  sin(2x) =  +44.1 ppm
+cut 0.09: N=19235  A_ell =  110.9 ppm  cos(x) =  -10.1  sin(x) =  -31.4  sin(2x) =  +43.4 ppm
+cut 0.10: N=18041  A_ell =  112.5 ppm  cos(x) =  -15.0  sin(x) =  -29.8  sin(2x) =  +46.7 ppm
+cut 0.12: N=15617  A_ell =   84.3 ppm  cos(x) =  -20.8  sin(x) =  -30.8  sin(2x) =  +48.8 ppm
+   without S71   : A_ell = 103.4 ppm
+   without S72   : A_ell = 100.6 ppm
+   without S98   : A_ell = 97.3 ppm
+   without S1751 : A_ell = 132.7 ppm
+jackknife sigma = 24.5 ppm
+
+Morris & Naftilan alpha = 1.36; predicted undiluted ellipsoidal semi-amplitude and implied f_T = A_obs/A_pred:
+   1.17+1.17 (equal, logt 9.15)  : r_a=0.187 r_b=0.187  A_und = 0.88%  -> f_T = 1.23%
+   1.40+1.05 (logt 9.2)          : r_a=0.253 r_b=0.156  A_und = 1.43%  -> f_T = 0.76%
+   1.45+1.16 (logt 9.0)          : r_a=0.235 r_b=0.175  A_und = 1.25%  -> f_T = 0.87%
+   1.25+1.05 (logt 9.15)         : r_a=0.212 r_b=0.162  A_und = 0.96%  -> f_T = 1.13%

@@ -1,0 +1,47 @@
+{
+ "N": 168,
+ "inflation": {
+  "S6": 1.3659350197210756,
+  "S71": 2.062847381768309,
+  "S72": 1.6322904693282532,
+  "S98": 1.6209824566684046,
+  "S1751": 2.7250651364077685
+ },
+ "lin": {
+  "chi2": 1155.7,
+  "dof": 165,
+  "A": null
+ },
+ "ltte": {
+  "chi2": 167.9,
+  "dof": 164,
+  "A": [
+   0.845,
+   0.027
+  ]
+ },
+ "lin_freeoff": {
+  "chi2": 169.2,
+  "dof": 161,
+  "A": null
+ },
+ "ltte_freeoff": {
+  "chi2": 167.5,
+  "dof": 160,
+  "A": [
+   0.657,
+   0.51
+  ]
+ }
+}
+sector  <t>  O-C(min)  err  LTTE_model(min)
+S6       1479.7    5.26  0.26    5.22
+S71      3247.5    0.25  0.29    0.25
+S72      3273.9   -2.41  0.25   -2.40
+S98      4020.5    7.29  0.23    7.21
+S1751    4059.5    5.26  1.48    4.62
+phase scan: global min dT=0 chi2=167.9 A=0.85 | best A>0: dT=0 chi2=167.9 A=0.85 | best A<0: dT=-400 chi2=168.5 A=-1.70
+chi2 at dT=0: 167.9; fraction of phase shifts with chi2 < chi2(0)+9: 0.42
+block bootstrap (12 TESS orbits): A = 0.844, 16-84% = 0.828-0.859, 2.5-97.5% = 0.782-0.879
+physical-A shifts within dchi2<9 of dT=0: [-55.0, -50.0, -45.0, -40.0, -35.0, -30.0, -25.0, -20.0, -15.0, -10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0]
+dchi2 at selected shifts: {-200: (np.float64(93.0), np.float64(2.42)), -100: (np.float64(22.6), np.float64(0.91)), -60: (np.float64(10.2), np.float64(0.79)), -30: (np.float64(2.9), np.float64(0.77)), 30: (np.float64(6.6), np.float64(1.06)), 60: (np.float64(41.7), np.float64(1.58)), 100: (np.float64(583.9), np.float64(3.32)), 200: (np.float64(23.8), np.float64(-1.47)), 400: (np.float64(1.6), np.float64(-1.35))}

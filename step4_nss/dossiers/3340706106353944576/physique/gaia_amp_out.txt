@@ -1,0 +1,4 @@
+G : N=70 (1 clipped) (in eclipse: 18), rms resid 1723 ppm (median formal err 492); scale s = 1.59 +- 0.14 (bootstrap 0.14); best phase offset -0.012 (chi2 at 0: +9.3)
+BP: N=70 (0 clipped) (in eclipse: 17), rms resid 2988 ppm (median formal err 1239); scale s = 1.75 +- 0.24 (bootstrap 0.20); best phase offset -0.015 (chi2 at 0: +6.7)
+RP: N=67 (2 clipped) (in eclipse: 15), rms resid 2000 ppm (median formal err 795); scale s = 1.43 +- 0.18 (bootstrap 0.25); best phase offset -0.004 (chi2 at 0: +1.2)
+expected s_X: equal 1.15+1.15 Msun pair (6400 K): s_G = 1.30, s_BP = 1.78, s_RP = 1.01; eclipsing light with the giant colour: s = 1 in all bands

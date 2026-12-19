@@ -1,0 +1,22 @@
+step 3995.0-3995.2: total(r<=3.2) +1.09%  core +1.22%  ring1-2px +0.88%  ring2-3.2px +0.92%  | centroid shift dy -0.003 dx -0.002 px | bkg 191->183 e/s/px
+   per-pixel fractional change (%) on the 5x5 core:
+ [[-9.05  2.85  2.73  2.06  2.02]
+ [ 2.89  2.27  2.17  1.73  1.66]
+ [ 2.54  1.92  1.52  0.96  0.88]
+ [ 1.96  1.35  0.75  0.42  0.8 ]
+ [ 1.64  1.55  0.76  0.58  0.65]]
+missing-eclipse span vs after recovery: total(r<=3.2) +2.33%  core +4.30%  ring1-2px -0.60%  ring2-3.2px -0.56%  | centroid shift dy -0.061 dx -0.012 px | bkg 233->182 e/s/px
+   per-pixel fractional change (%) on the 5x5 core:
+ [[-34.96  32.55  27.53  23.23  19.16]
+ [ 19.35  21.09  26.32  21.17  13.06]
+ [  9.61   9.32   7.83   3.65   2.11]
+ [  2.49  -1.79  -6.7   -8.41  -1.01]
+ [  3.21  -0.96  -6.25  -5.84  -5.57]]
+control: two quiet spans after recovery: total(r<=3.2) +0.19%  core +0.96%  ring1-2px -0.89%  ring2-3.2px -1.20%  | centroid shift dy -0.017 dx -0.013 px | bkg 182->183 e/s/px
+   per-pixel fractional change (%) on the 5x5 core:
+ [[-27.53   9.37   6.6    4.62   3.18]
+ [  7.47   6.93   6.86   3.66   1.67]
+ [  5.99   5.45   2.46  -0.97  -1.49]
+ [  3.32   1.82  -1.74  -3.83  -2.12]
+ [  1.08   1.3   -1.36  -2.19  -2.75]]
+quality flags set (any) in 3994.7-3995.4: [0]

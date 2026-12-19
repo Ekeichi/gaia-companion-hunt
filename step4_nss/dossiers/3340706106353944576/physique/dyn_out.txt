@@ -1,0 +1,34 @@
+M1   M2   a_out[AU] a_in[Rsun] a_out/a_in  MA crit   peri[Rsun] R_L,giant(peri)  t_ZLK[yr]  U_GR,in[yr]  P_nodal[yr]  ETV_dyn[s]  LTTE_EB[min]
+1.80 2.20    2.803      6.13       98.4     5.95        428            155        701        1422        4404       11.6         10.5
+2.06 2.34    2.895      6.26       99.4     6.02        442            163        675        1362        4239       12.0         11.3
+2.30 2.47    2.974      6.37      100.3     6.09        454            169        655        1314        4115       12.4         11.9
+inner apsidal period from tides+rotation (Ma=1.4, Mb=1.05, k2=0.004): U ~ 53 yr  -> ZLK quenched if U << t_ZLK
+inner apsidal period from tides+rotation (Ma=1.17, Mb=1.17, k2=0.004): U ~ 113 yr  -> ZLK quenched if U << t_ZLK
+
+OCCULTATION of the EB by the giant (w+nu=270):
+   r = 485 Rsun, impact b = 19.2 [16.3-22.0] Rsun, R1 = 22.5+-1.5; P(event) = 0.92;  v_sky = 5.6 Rsun/d (45 km/s)
+   duration (1st-4th contact, if it occurs) = 5.2 [3.6-6.5] d; one-star ingress/egress ~ 0.46 d, whole inner orbit (2 a_in) ~ 2.2 d
+   cycle -1: BJD 2457558.8 +- 2.2  (BTJD 558.8)
+   cycle +0: BJD 2458416.2 +- 2.3  (BTJD 1416.2)
+   cycle +1: BJD 2459273.7 +- 2.8  (BTJD 2273.7)
+   cycle +2: BJD 2460131.2 +- 3.4  (BTJD 3131.2)
+   cycle +3: BJD 2460988.7 +- 4.1  (BTJD 3988.7)
+
+TRANSIT of the EB across the giant (w+nu=90):
+   r = 693 Rsun, impact b = 27.4 [23.3-31.6] Rsun, R1 = 22.5+-1.5; P(event) = 0.21;  v_sky = 3.9 Rsun/d (32 km/s)
+   duration (1st-4th contact, if it occurs) = 4.8 [2.4-7.5] d; one-star ingress/egress ~ 0.66 d, whole inner orbit (2 a_in) ~ 3.2 d
+   cycle -1: BJD 2457003.3 +- 3.4  (BTJD 3.3)
+   cycle +0: BJD 2457860.8 +- 3.4  (BTJD 860.8)
+   cycle +1: BJD 2458718.2 +- 3.5  (BTJD 1718.2)
+   cycle +2: BJD 2459575.7 +- 3.9  (BTJD 2575.7)
+   cycle +3: BJD 2460433.2 +- 4.4  (BTJD 3433.2)
+transit depth (Ra=1.6, Rb=1.0, binary fraction 0.022): ~6877 ppm x limb-darkening factor (0.5-1.2)
+transit depth (Ra=1.16, Rb=1.1, binary fraction 0.015): ~4972 ppm x limb-darkening factor (0.5-1.2)
+
+RV of the inner pair: K_a, K_b (km/s) and v_sync sin i; gamma of the pair vs the giant
+   Ma=1.4 Mb=1.05: K_a = 114, K_b = 153 km/s; v sin i = 69 / 42 km/s
+   Ma=1.17 Mb=1.17: K_a = 133, K_b = 133 km/s; v sin i = 50 / 50 km/s
+   Ma=1.25 Mb=1.05: K_a = 120, K_b = 143 km/s; v sin i = 57 / 42 km/s
+   M1/M2 = 0.8: systemic velocity of the pair swings by +-16.3 km/s (anti-phase with the giant, K1 = 20.3934)
+   M1/M2 = 0.88: systemic velocity of the pair swings by +-17.9 km/s (anti-phase with the giant, K1 = 20.3934)
+   M1/M2 = 0.96: systemic velocity of the pair swings by +-19.6 km/s (anti-phase with the giant, K1 = 20.3934)

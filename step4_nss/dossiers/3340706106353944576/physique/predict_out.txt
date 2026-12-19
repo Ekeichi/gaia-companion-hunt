@@ -1,0 +1,76 @@
+pair: Ma=1.35 (R=1.48, Teff=6932) Mb=1.0 (R=0.92, Teff=5921), a=6.27 Rsun, i=82.0; hidden at mid-eclipse: 34% of a, 86% of b
+giant (best SED at logt=9.15): M=2.00 Teff=4545 R=21.8 logL=2.26 stage=7; A_V=0.67 mu=9.544; SED chi2=44.2
+band  lam_eff  f_pair    f_a    f_b prim.depth sec.depth
+U       365nm  20.79% 18.34%  2.44%    62.15mmag~   21.06mmag~
+B       440nm   8.32%  7.20%  1.12%    24.41mmag~    9.62mmag~
+g_s     475nm   6.54%  5.59%  0.95%    18.94mmag~    8.22mmag~
+G_BP    520nm   4.82%  4.05%  0.76%    13.73mmag~    6.59mmag~
+V       550nm   4.47%  3.73%  0.73%    12.65mmag~    6.32mmag~
+r_s     620nm   3.42%  2.81%  0.61%     9.52mmag~    5.27mmag~
+G       640nm   3.40%  2.80%  0.60%     9.49mmag~    5.17mmag~
+R       650nm   3.14%  2.56%  0.58%     8.68mmag~    4.97mmag~
+i_s     760nm   2.64%  2.13%  0.51%     7.21mmag~    4.42mmag~
+G_RP    780nm   2.53%  2.03%  0.50%     6.89mmag~    4.27mmag~
+TESS    800nm   2.50%  2.01%  0.49%     6.82mmag~    4.23mmag~
+I       800nm   2.41%  1.93%  0.48%     6.55mmag~    4.14mmag~
+z_s     900nm   2.15%  1.71%  0.44%     5.79mmag~    3.80mmag~
+J      1250nm   1.52%  1.18%  0.34%     4.01mmag~    2.94mmag~
+Ks     2150nm   0.97%  0.73%  0.24%     2.47mmag~    2.10mmag~
+
+pair: Ma=1.4 (R=1.61, Teff=7019) Mb=1.05 (R=0.99, Teff=6093), a=6.36 Rsun, i=80.7; hidden at mid-eclipse: 31% of a, 82% of b
+giant (best SED at logt=9.2): M=1.91 Teff=4530 R=21.4 logL=2.24 stage=7; A_V=0.66 mu=9.513; SED chi2=48.2
+band  lam_eff  f_pair    f_a    f_b prim.depth sec.depth
+U       365nm  26.81% 23.16%  3.64%    72.70mmag~   29.87mmag~
+B       440nm  11.08%  9.48%  1.60%    29.75mmag~   13.15mmag~
+g_s     475nm   8.71%  7.36%  1.35%    23.09mmag~   11.07mmag~
+G_BP    520nm   6.36%  5.30%  1.06%    16.64mmag~    8.71mmag~
+V       550nm   5.89%  4.88%  1.01%    15.30mmag~    8.30mmag~
+r_s     620nm   4.47%  3.64%  0.83%    11.43mmag~    6.78mmag~
+G       640nm   4.45%  3.64%  0.81%    11.42mmag~    6.67mmag~
+R       650nm   4.09%  3.31%  0.77%    10.40mmag~    6.35mmag~
+i_s     760nm   3.41%  2.73%  0.68%     8.58mmag~    5.58mmag~
+G_RP    780nm   3.27%  2.61%  0.66%     8.20mmag~    5.38mmag~
+TESS    800nm   3.24%  2.59%  0.65%     8.12mmag~    5.32mmag~
+I       800nm   3.11%  2.47%  0.63%     7.77mmag~    5.20mmag~
+z_s     900nm   2.76%  2.18%  0.58%     6.85mmag~    4.73mmag~
+J      1250nm   1.93%  1.49%  0.44%     4.69mmag~    3.58mmag~
+Ks     2150nm   1.21%  0.91%  0.30%     2.84mmag~    2.47mmag~
+
+pair: Ma=1.4 (R=1.52, Teff=7102) Mb=1.05 (R=0.98, Teff=6083), a=6.36 Rsun, i=81.0; hidden at mid-eclipse: 33% of a, 79% of b
+giant (best SED at logt=9.1): M=1.92 Teff=4464 R=22.6 logL=2.26 stage=4; A_V=0.58 mu=9.596; SED chi2=47.2
+band  lam_eff  f_pair    f_a    f_b prim.depth sec.depth
+U       365nm  27.92% 24.07%  3.85%    79.02mmag~   30.23mmag~
+B       440nm  10.87%  9.27%  1.60%    30.43mmag~   12.56mmag~
+g_s     475nm   8.43%  7.09%  1.34%    23.29mmag~   10.49mmag~
+G_BP    520nm   6.03%  5.00%  1.03%    16.42mmag~    8.12mmag~
+V       550nm   5.55%  4.57%  0.98%    15.00mmag~    7.72mmag~
+r_s     620nm   4.12%  3.33%  0.79%    10.94mmag~    6.21mmag~
+G       640nm   4.12%  3.34%  0.78%    10.97mmag~    6.10mmag~
+R       650nm   3.75%  3.01%  0.74%     9.88mmag~    5.78mmag~
+i_s     760nm   3.08%  2.44%  0.64%     8.02mmag~    5.03mmag~
+G_RP    780nm   2.95%  2.33%  0.62%     7.65mmag~    4.85mmag~
+TESS    800nm   2.92%  2.31%  0.61%     7.58mmag~    4.79mmag~
+I       800nm   2.79%  2.20%  0.59%     7.22mmag~    4.67mmag~
+z_s     900nm   2.46%  1.92%  0.54%     6.30mmag~    4.22mmag~
+J      1250nm   1.68%  1.28%  0.40%     4.21mmag~    3.14mmag~
+Ks     2150nm   1.02%  0.75%  0.27%     2.47mmag~    2.12mmag~
+
+pair: Ma=1.17 (R=1.17, Teff=6445) Mb=1.17 (R=1.17, Teff=6445), a=6.26 Rsun, i=83.6; hidden at mid-eclipse: 65% of a, 65% of b
+giant (best SED at logt=9.15): M=2.00 Teff=4545 R=21.8 logL=2.26 stage=7; A_V=0.66 mu=9.544; SED chi2=42.1
+band  lam_eff  f_pair    f_a    f_b prim.depth sec.depth
+U       365nm  16.22%  8.11%  8.11%    52.63mmag~   52.63mmag~
+B       440nm   6.19%  3.09%  3.09%    20.07mmag~   20.07mmag~
+g_s     475nm   4.96%  2.48%  2.48%    16.08mmag~   16.08mmag~
+G_BP    520nm   3.73%  1.87%  1.87%    12.10mmag~   12.10mmag~
+V       550nm   3.49%  1.75%  1.75%    11.32mmag~   11.32mmag~
+r_s     620nm   2.73%  1.37%  1.37%     8.87mmag~    8.87mmag~
+G       640nm   2.71%  1.35%  1.35%     8.79mmag~    8.79mmag~
+R       650nm   2.53%  1.27%  1.27%     8.21mmag~    8.21mmag~
+i_s     760nm   2.17%  1.08%  1.08%     7.03mmag~    7.03mmag~
+G_RP    780nm   2.08%  1.04%  1.04%     6.76mmag~    6.76mmag~
+TESS    800nm   2.06%  1.03%  1.03%     6.68mmag~    6.68mmag~
+I       800nm   2.00%  1.00%  1.00%     6.48mmag~    6.48mmag~
+z_s     900nm   1.79%  0.90%  0.90%     5.82mmag~    5.82mmag~
+J      1250nm   1.30%  0.65%  0.65%     4.23mmag~    4.23mmag~
+Ks     2150nm   0.86%  0.43%  0.43%     2.78mmag~    2.78mmag~
+
