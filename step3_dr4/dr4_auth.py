@@ -2,7 +2,7 @@
 """Authenticated Gaia archive TAP client (dedicated job queue).
 
 Logs in to https://gea.esac.esa.int/tap-server/login with the credentials in
-~/.hermes/.env (GAIA_USER / GAIA_PASSWORD), keeps the JSESSIONID cookie, and
+the GAIA_USER / GAIA_PASSWORD environment variables, keeps the JSESSIONID cookie, and
 runs ADQL against the sync endpoint.  Anonymous queries share one congested
 queue (the source of the HTTP 408s); a logged-in session gets its own.
 
@@ -22,16 +22,14 @@ import urllib.request
 BASE = 'https://gea.esac.esa.int/tap-server'
 LOGIN = BASE + '/login'
 SYNC = BASE + '/tap/sync'
-ENV = os.path.expanduser('~/.hermes/.env')
 
 
 def creds():
-    e = {}
-    for line in open(ENV):
-        if '=' in line and not line.startswith('#'):
-            k, v = line.strip().split('=', 1)
-            e[k] = v
-    return e['GAIA_USER'], e['GAIA_PASSWORD']
+    try:
+        return os.environ['GAIA_USER'], os.environ['GAIA_PASSWORD']
+    except KeyError:
+        sys.exit('GAIA_USER et GAIA_PASSWORD absents : compte de l\'archive Gaia requis '
+                 '(dr4_fetch.py, lui, fonctionne en anonyme)')
 
 
 def session():

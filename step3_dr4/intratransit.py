@@ -17,9 +17,8 @@ The reported per-CCD sigma is compared against sigma_hat: if sigma_hat >> sigma
 the error bars are wrong; if tau_hat > 0 the effective number of independent
 measurements per transit is far below 10.
 """
-import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import reallib as L
 
@@ -127,5 +126,5 @@ out.append("")
 
 txt = "\n".join(out)
 print(txt)
-open('/Users/antoine/gaia_hunt/mine/intratransit_report.txt', 'w').write(txt)
+open(f'{HERE}/intratransit_report.txt', 'w').write(txt)
 print("\nwritten: intratransit_report.txt")

@@ -16,15 +16,15 @@ For each we report chi2/dof of the 5-parameter fit (excess-noise check), the
 detection statistic, the best period, and how it compares with the frozen
 threshold.  Nothing here is promoted to a candidate.
 """
-import json, sys
+import json
 import numpy as np
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import campaign as C
 
 THR = 25.0
-OUT = '/Users/antoine/gaia_hunt/mine/realdata_report.txt'
+OUT = f'{HERE}/realdata_report.txt'
 lin = []
 
 

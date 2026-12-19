@@ -16,7 +16,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-HERE = '/Users/antoine/gaia_hunt/mine'
+from paths import HERE  # noqa: E402
 PS = np.array([0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0])
 SNRS = np.array([3.0, 5.0, 8.0, 12.0, 20.0])
 ES = np.array([0.0, 0.3, 0.6, 0.9])

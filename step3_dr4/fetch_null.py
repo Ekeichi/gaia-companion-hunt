@@ -13,10 +13,10 @@ and no published NSS companion (checked afterwards, cheaply, with a small IN).
 import sys
 import time
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import dr4_auth as A                                   # noqa: E402
 
-OUT = '/Users/antoine/gaia_hunt/mine/dr4_null.csv'
+OUT = f'{HERE}/dr4_null.csv'
 TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
 W = 10 ** 17
 LO0 = 10 ** 16

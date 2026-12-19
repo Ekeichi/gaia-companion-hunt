@@ -6,13 +6,12 @@ The first attempt used a coarse grid in Tp, which cannot resolve an e=0.73 RV
 curve (sharply peaked).  chi2/dof came out 7.4 at best -- evidence the fit was
 not converged, not evidence about the period.
 """
-import sys
 import numpy as np
 from scipy.optimize import minimize
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import BH3, HERE  # noqa: E402
 
 rows = [[float(x) for x in l.split()]
-        for l in open('/Users/antoine/gaia_bh3/epochrv.dat')
+        for l in open(f'{BH3}/epochrv.dat')
         if l.strip() and not l.startswith('#')]
 A = np.array(rows)
 jd, rv, rverr = A[:, 1], A[:, 2], A[:, 3]
@@ -88,5 +87,5 @@ P("  NOTE the RV span (4.9 yr) is 89 % of the astrometric baseline (5.5 yr),")
 P("  so the RVs are NOT a short arc -- but they still cover only 42 % of the")
 P("  orbit.  Their job in the notebook is to break the node ambiguity and fix")
 P("  the mass function, not to pin the period.")
-open('/Users/antoine/gaia_hunt/mine/rv_check2_report.txt', 'w').write("\n".join(out))
+open(f'{HERE}/rv_check2_report.txt', 'w').write("\n".join(out))
 print("\nwritten: rv_check2_report.txt")

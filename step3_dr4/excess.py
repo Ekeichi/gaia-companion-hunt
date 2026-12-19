@@ -7,8 +7,7 @@ and excess_table.txt.
 """
 import json
 import numpy as np
-import sys
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import reallib as L
 import campaign as C
@@ -77,7 +76,7 @@ lines.append("  statistical one.")
 lines.append("")
 txt = "\n".join(lines)
 print(txt)
-open('/Users/antoine/gaia_hunt/mine/excess_table.txt', 'w').write(txt)
+open(f'{HERE}/excess_table.txt', 'w').write(txt)
 
 v2 = dict(
     version=2,
@@ -127,5 +126,5 @@ v2 = dict(
     frozen_at="NOT FROZEN. Written 2026-12-14, before any candidate was examined.",
     v1_file_untouched=True,
 )
-json.dump(v2, open('/Users/antoine/gaia_hunt/mine/threshold_v2.json', 'w'), indent=1)
+json.dump(v2, open(f'{HERE}/threshold_v2.json', 'w'), indent=1)
 print("\nwritten: threshold_v2.json (v1 threshold.json left unchanged)")

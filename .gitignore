@@ -13,8 +13,10 @@ campaign_data.npz
 
 # Données Gaia DR4 (91 Mo) -- récupérables par dr4_fetch.py
 dr4_epochs/
+data/
 
-# Clones de dépôts tiers (ne pas redistribuer)
+# Clones de dépôts tiers, remplis par setup.sh (ne pas redistribuer)
+vendor/
 epochalypse/
 ExoPlanetLab/
 

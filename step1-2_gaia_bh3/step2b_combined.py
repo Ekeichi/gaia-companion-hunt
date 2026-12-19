@@ -15,10 +15,12 @@ import sys, time
 import numpy as np
 from scipy.optimize import minimize
 
-sys.path.insert(0, '/Users/antoine/gaia_bh3/mine')
 import bh3_fitter as B
 
-REPO = '/Users/antoine/gaia_bh3'
+import os  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'step3_dr4'))
+from paths import BH3 as REPO  # noqa: E402
 NMC = 20000
 rng = np.random.default_rng(12345)
 
@@ -168,7 +170,7 @@ print("\n" + "=" * 74)
 print("ASTROMETRY ONLY")
 print("=" * 74)
 t0 = time.time()
-best = np.load(f'{REPO}/mine/astro_best.npy')
+best = np.load(f'{HERE}/astro_best.npy')
 theta_a, chi2_a = optimise(best[0], best[1], best[2], with_rv=False)
 cov_a, err_a = full_covariance(theta_a, with_rv=False)
 n_a = len(df)
@@ -218,8 +220,8 @@ mcc, okc = mc_errors(theta_c, cov_c)
 print("   MC (combined): " + "  ".join(
     f"{k}={mcc[k][0]:.4g}+-{mcc[k][1]:.3g}" for k in ['P', 'e', 'plx', 'a1', 'm2']))
 
-np.save(f'{REPO}/mine/theta_astro.npy', theta_a)
-np.save(f'{REPO}/mine/cov_astro.npy', cov_a)
-np.save(f'{REPO}/mine/theta_comb.npy', theta_c)
-np.save(f'{REPO}/mine/cov_comb.npy', cov_c)
+np.save(f'{HERE}/theta_astro.npy', theta_a)
+np.save(f'{HERE}/cov_astro.npy', cov_a)
+np.save(f'{HERE}/theta_comb.npy', theta_c)
+np.save(f'{HERE}/cov_comb.npy', cov_c)
 print(f"\ntotal time {time.time()-t0:.1f} s")

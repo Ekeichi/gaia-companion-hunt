@@ -10,6 +10,7 @@ Usage:
     dr4_async.py quote "<sql>"
 """
 import os
+from paths import HERE  # noqa: E402
 import re
 import subprocess
 import sys
@@ -114,12 +115,12 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'null':
         n = int(sys.argv[2]) if len(sys.argv) > 2 else 300
         out = sys.argv[3] if len(sys.argv) > 3 else (
-            f'/Users/antoine/gaia_hunt/mine/dr4_null.csv')
+            f'{HERE}/dr4_null.csv')
         run(NULL_SQL.format(n=n, g1=11, g2=14, gof=25), out)
     elif sys.argv[1] == 'known':
         n = int(sys.argv[2]) if len(sys.argv) > 2 else 500
         out = sys.argv[3] if len(sys.argv) > 3 else (
-            '/Users/antoine/gaia_hunt/mine/dr4_known.csv')
+            f'{HERE}/dr4_known.csv')
         run(KNOWN_SQL.format(n=n), out)
     elif sys.argv[1] == 'run':
         q = open(sys.argv[2]).read() if sys.argv[2] != '-' else sys.stdin.read()

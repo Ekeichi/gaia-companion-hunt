@@ -17,10 +17,10 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 os.environ.setdefault('JAX_PLATFORMS', 'cpu')
 
-OUT = '/Users/antoine/gaia_hunt/mine/injections_new'
+OUT = f'{HERE}/injections_new'
 
 # --- the injection grid (same spirit as campaign.py) -------------------
 NREP = 2
@@ -145,7 +145,7 @@ def phase3():
     print()
     print("  '%' = fraction with dchi2 > 25 (the OLD threshold, for reference")
     print("  only -- the new threshold is not frozen yet) AND period within 10%.")
-    open('/Users/antoine/gaia_hunt/mine/injections_new_report.txt',
+    open(f'{HERE}/injections_new_report.txt',
          'w').write("recovery table as printed above\n")
 
 

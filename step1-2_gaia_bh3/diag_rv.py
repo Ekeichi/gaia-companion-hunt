@@ -1,9 +1,11 @@
 import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_bh3/mine')
 import bh3_fitter as B
 
-REPO = '/Users/antoine/gaia_bh3'
+import os  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'step3_dr4'))
+from paths import BH3 as REPO  # noqa: E402
 df, _ = B.load_astrometry(f'{REPO}/epochast.dat')
 rv = B.load_rv(f'{REPO}/epochrv.dat')
 

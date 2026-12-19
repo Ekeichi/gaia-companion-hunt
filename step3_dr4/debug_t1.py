@@ -3,9 +3,7 @@
 
 Compare the chi2 the search finds against the chi2 AT the injected truth.
 """
-import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
 import huntlib as H
 import reallib as L
 import search2 as S

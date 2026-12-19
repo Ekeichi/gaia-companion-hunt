@@ -20,10 +20,10 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 os.environ.setdefault('JAX_PLATFORMS', 'cpu')
 
-OUT = '/Users/antoine/gaia_hunt/mine/nulls_new'
+OUT = f'{HERE}/nulls_new'
 N_TOTAL = 10000
 S_TAG = 'search2_v1'          # the FROZEN search configuration
 

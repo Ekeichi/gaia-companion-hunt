@@ -7,9 +7,8 @@ single sharp minimum near the published period.  If it does not, it is a bug.
 Also reports chi2/dof (Claude #4: one consistent error source -- the prerelease
 errors, which give chi2/dof ~ 1 on the clean stars).
 """
-import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import reallib as L
 import search2 as S
@@ -102,10 +101,10 @@ try:
         ax.set_title(f'{name} -- fine profile (+/-30%)', fontsize=10)
         ax.legend(fontsize=8)
     plt.tight_layout()
-    plt.savefig('/Users/antoine/gaia_hunt/mine/fig_period_profiles.png', dpi=110)
+    plt.savefig(f'{HERE}/fig_period_profiles.png', dpi=110)
     P("written: fig_period_profiles.png")
 except Exception as e:
     P(f"(plot failed: {e})")
 
-open('/Users/antoine/gaia_hunt/mine/profile3_report.txt', 'w').write("\n".join(out))
+open(f'{HERE}/profile3_report.txt', 'w').write("\n".join(out))
 print("\nwritten: profile3_report.txt")

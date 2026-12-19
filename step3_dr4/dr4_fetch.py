@@ -23,8 +23,7 @@ import zipfile
 
 import numpy as np
 
-HERE = '/Users/antoine/gaia_hunt/mine'
-CACHE = '/Users/antoine/gaia_hunt/dr4_epochs'
+from paths import HERE, DR4_EPOCHS as CACHE  # noqa: E402
 DL = 'https://gea.esac.esa.int/data-server/data'
 TAP = 'https://gea.esac.esa.int/tap-server/tap/sync'
 
@@ -100,9 +99,12 @@ def fetch_epochs(ids, chunk=10, timeout=1800, tries=3):
                  '--data', urllib.parse.urlencode(params)],
                 capture_output=True, timeout=timeout + 60)
             b = r.stdout
-            if b[:2] == b'PK':
-                data = b
-                break
+            try:                      # réponse coupée (archive lente) : on retente au lieu de planter
+                if r.returncode == 0 and zipfile.ZipFile(io.BytesIO(b)).testzip() is None:
+                    data = b
+                    break
+            except zipfile.BadZipFile:
+                pass
             time.sleep(5 * (a + 1))
         if data is None:
             print(f"  FAILED chunk at {k} ({len(part)} ids)", flush=True)

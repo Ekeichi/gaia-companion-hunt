@@ -17,6 +17,43 @@ Le projet se lit en deux temps :
 
 ---
 
+## Installation
+
+```sh
+./setup.sh                                  # Python 3.11 (uv), paquets figés, dépôts tiers figés dans vendor/
+cd step3_dr4 && ../.venv/bin/python test_suite.py   # garde : doit afficher ALL TESTS PASSED
+```
+
+Prérequis : Mac Apple Silicon ou Linux (jaxlib n'a plus de version Mac Intel), [uv](https://docs.astral.sh/uv/), git, curl. `setup.sh` clone à des commits figés
+ExoPlanetLab (GPL-3.0), epochalypse (pre-release ESA des 12 sources) et `esa/gaia-bhthree`
+(données de BH3) dans `vendor/`, non versionné. Tous les chemins machine sont dans
+`step3_dr4/paths.py`. `GAIA_HUNT_DATA=/un/dossier` déplace `vendor/` et `data/` (cache des
+époques DR4), pour partager un seul cache entre plusieurs worktrees.
+
+Les époques DR4 se téléchargent en anonyme (`dr4_fetch.py`, `hunt.py fetch`). Seul
+`dr4_auth.py` (file TAP dédiée) demande un compte de l'archive, lu dans `GAIA_USER` /
+`GAIA_PASSWORD`.
+
+## La chasse (`step3_dr4/hunt.py`)
+
+```sh
+cd step3_dr4 && PY=../.venv/bin/python
+$PY hunt.py sample null 0 400000      # étoiles ordinaires (tranche aléatoire de random_index)
+$PY hunt.py sample hunt 0 3000000     # étoiles que le modèle simple ajuste mal
+$PY hunt.py fetch null && $PY hunt.py fetch hunt
+$PY hunt.py search null               # Δχ² sur le null
+$PY hunt.py inject 3                  # complétude : orbites injectées dans le null
+$PY hunt.py freeze                    # seuil gelé selon preregistration.json
+$PY hunt.py search hunt               # refusé tant que le seuil n'est pas gelé
+$PY hunt.py candidates                # -> hunt/candidates.csv (candidats, jamais découvertes)
+```
+
+Le protocole (échantillons, paliers de taux de faux positifs, drapeaux) est fixé dans
+`step3_dr4/preregistration.json` **avant** toute recherche dans l'échantillon hunt, avec
+l'empreinte SHA-256 de `dr4lib.py` et `hunt.py`.
+
+---
+
 ## Résultat principal
 
 Validation **aveugle** sur les orbites déjà publiées dans
@@ -170,6 +207,9 @@ suppositions étaient fausses) :
 ```
 step1-2_gaia_bh3/     reproduction de BH3 + ajusteur maison
 step3_dr4/
+  paths.py            ★ seul fichier qui dépend de la machine (vendor/, data/)
+  hunt.py             ★ chasse de bout en bout (échantillons, recherche, seuil, candidats)
+  preregistration.json ★ protocole gelé avant la chasse
   huntlib.py          colonnes du modèle astrométrique, WLS, injection
   reallib.py          lecture du pre-release, décomposition intra-transit
   dr4lib.py           ★ pipeline DR4 correct : fit 6p + projection (I−H)
@@ -221,9 +261,9 @@ graines aléatoires, listes de sources.
 générés (`*.pkl`, `*_data.npz`) et les époques DR4 (`dr4_epochs/`, 91 Mo,
 téléchargeables via `dr4_fetch.py`).
 
-**Dépendances** : Python 3.11, numpy, scipy, astropy, matplotlib,
-**`gaiasupdate>=0.1.2,<1.0`** (l'ajustement simple-étoile DR4-like — la
-contrainte de version est importante : la 1.1.x change l'API).
+**Dépendances** : figées dans `requirements.txt` (Python 3.11, numpy, scipy, astropy,
+matplotlib, jax, jaxoplanet, **`gaiasupdate==0.1.2`** — la 1.1.x change l'API), plus les
+trois dépôts tiers clonés par `setup.sh`.
 
 ---
 

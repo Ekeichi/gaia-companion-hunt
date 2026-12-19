@@ -5,9 +5,8 @@ Fixes P at BH3's published value and e at the published value, then runs the
 SAME refine_m0 used by the search with increasing n_coarse, and reports the
 chi2/dof reached and the M0 found.
 """
-import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import reallib as L
 import search2 as S
@@ -49,5 +48,5 @@ P("  If a given n_coarse misses that floor, the scan is too coarse for that e.")
 P("  This is the quantitative version of Claude's point that the coarse grid")
 P("  'underrates the true peak' at high eccentricity.")
 
-open('/Users/antoine/gaia_hunt/mine/m0_density_report.txt', 'w').write("\n".join(out))
+open(f'{HERE}/m0_density_report.txt', 'w').write("\n".join(out))
 print("\nwritten: m0_density_report.txt")

@@ -11,10 +11,8 @@ Published references used:
   HD 114762 b     P =  83.9  d                                 (butler+2006 etc)
   Gaia-4 b        P = 571.3  d, e = 0.338, a0 = 0.312 mas     (Stefansson+2025)
 """
-import sys
 import numpy as np
 from scipy.optimize import minimize
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
 import huntlib as H
 import reallib as L
 

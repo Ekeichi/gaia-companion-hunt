@@ -5,9 +5,8 @@ A. grid report (is the period grid fine enough?)
 B. synthetic: inject a KNOWN orbit into a clean star, recover P, e, a0
 C. real: HD 114762 and Gaia-4
 """
-import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import reallib as L
 import search2 as S
@@ -80,5 +79,5 @@ P("  NB: BH3's period EXCEEDS the 5.5 yr baseline, so a poor astrometric")
 P("  period there is EXPECTED (Claude's point). HD 114762 and Gaia-4 are the")
 P("  real tests: both have P well inside the baseline.")
 
-open('/Users/antoine/gaia_hunt/mine/validate_search_report.txt', 'w').write("\n".join(out))
+open(f'{HERE}/validate_search_report.txt', 'w').write("\n".join(out))
 print("\nwritten: validate_search_report.txt")

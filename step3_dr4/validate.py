@@ -8,9 +8,8 @@ Checks
   4. the amplitude scales exactly linearly with alpha (so the SNR axis is real)
   5. timing of one detection statistic
 """
-import sys, time
+import time
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
 import huntlib as H
 
 print("=" * 78)

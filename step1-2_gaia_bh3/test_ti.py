@@ -1,6 +1,4 @@
 import numpy as np
-import sys
-sys.path.insert(0, '/Users/antoine/gaia_bh3/mine')
 from bh3_fitter import ti_to_elements, elements_to_ti, orbit_xy
 
 # my fitted Thiele-Innes, in MY column order (A=Xsinpsi, F=Xcospsi, B=Ysinpsi, G=Ycospsi)

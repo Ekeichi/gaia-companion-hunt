@@ -37,16 +37,20 @@ What this module provides
                               only the 4 orbital amplitudes fitted
 """
 import os
-import sys
+import socket
 
 import numpy as np
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
-sys.path.insert(0, '/tmp/ExoPlanetLab')
+from paths import DR4_EPOCHS as EPL_CACHE, PRERELEASE  # met aussi ExoPlanetLab sur sys.path
 
-EPL_CACHE = '/Users/antoine/gaia_hunt/dr4_epochs'
-PRERELEASE = ('/Users/antoine/gaia_hunt/epochalypse/analysis/data/'
-              'dr4_prerelease/GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml')
+# astroquery (importé par gaiasupdate) interroge l'archive ESA à l'import, sans délai :
+# quand l'archive rame, chaque processus resterait bloqué. 20 s, puis on continue sans.
+_t = socket.getdefaulttimeout()
+socket.setdefaulttimeout(20)
+try:
+    import gaiasupdate.epoch_astrometry  # noqa: E402,F401
+finally:
+    socket.setdefaulttimeout(_t)
 
 BASELINE_YR = 5.5
 GOLD = (np.sqrt(5.0) - 1.0) / 2.0
@@ -69,7 +73,7 @@ def residuals(sid, prerelease=False, model='6p_constrained_colour'):
     X = np.asarray(R['proj_design'], dtype=float)
     K = np.asarray(R['proj_gain'], dtype=float)
     return dict(t=t, psi=psi, r=r, sig=sig, X=X, K=K,
-                excess=float(R.get('excess_noise_mas') or np.nan),
+                excess=np.nan if R.get('excess_noise_mas') is None else float(R['excess_noise_mas']),
                 rms=float(np.std(r)), n=len(r))
 
 
@@ -84,11 +88,13 @@ def project(E, X, K):
 # ── model ───────────────────────────────────────────────────────────────────
 
 def kepler_xy(P_yr, e, M0, t):
-    """(X, Y) of the Thiele-Innes decomposition at times t (yr)."""
+    """(X, Y) of the Thiele-Innes decomposition at times t (yr).
+
+    P_yr, e, M0 may be (k, 1) arrays: k orbits solved at once, shape (k, N)."""
     n = 2.0 * np.pi / P_yr
     M = np.mod(n * (t - t[0]) + M0, 2.0 * np.pi)
-    E = M.copy()
-    if e > 1e-9:
+    E = M + 0.85 * e * np.sign(np.sin(M))    # Danby's starter: Newton converges in a few steps at any e
+    if np.any(e > 1e-9):
         for _ in range(60):
             d = (E - e * np.sin(E) - M) / (1.0 - e * np.cos(E))
             E = E - d
@@ -105,8 +111,8 @@ def orbit_cols(P_yr, e, M0, t, psi):
         = X sin(psi) A + Y sin(psi) F + X cos(psi) B + Y cos(psi) G
     """
     X, Y = kepler_xy(P_yr, e, M0, t)
-    return np.column_stack([X * np.sin(psi), Y * np.sin(psi),
-                            X * np.cos(psi), Y * np.cos(psi)])
+    return np.stack([X * np.sin(psi), Y * np.sin(psi),
+                     X * np.cos(psi), Y * np.cos(psi)], axis=-1)
 
 
 def period_grid(P_min=0.10, P_max=40.0, n_per_peak=5.0,
@@ -134,6 +140,22 @@ def _wls(E, y, w):
         return np.inf, None
     res = y - E @ p
     return float(np.sum(w * res * res)), p
+
+
+def _golden_many(f, lo, hi, n=14):
+    """_golden run in lockstep on arrays of brackets: same steps, one batch per step."""
+    c1 = hi - GOLD * (hi - lo)
+    c2 = lo + GOLD * (hi - lo)
+    f1, f2 = f(c1), f(c2)
+    for _ in range(n):
+        m = f1 < f2
+        hi, lo = np.where(m, c2, hi), np.where(m, lo, c1)
+        kc, kf = np.where(m, c1, c2), np.where(m, f1, f2)
+        x = np.where(m, hi - GOLD * (hi - lo), lo + GOLD * (hi - lo))
+        fx = f(x)
+        c1, f1 = np.where(m, x, kc), np.where(m, fx, kf)
+        c2, f2 = np.where(m, kc, x), np.where(m, kf, fx)
+    return 0.5 * (lo + hi)
 
 
 def _golden(f, lo, hi, n=14):
@@ -179,20 +201,40 @@ class Fit:
         c, p = _wls(E, self.r, self.w)
         return c, p
 
-    def refine_m0(self, P_yr, e, n_coarse=16, n_gold=14):
-        if e < 1e-9:
-            c, p = self.chi2(P_yr, e, 0.0)
-            return c, 0.0, p
+    def chi2_many(self, P_yr, e, M0):
+        """chi2 of k orbits at once (arrays of shape (k,)): the maths of chi2, batched."""
+        E = project(orbit_cols(P_yr[:, None], e[:, None], M0[:, None],
+                               self.t, self.psi), self.X, self.K)
+        A = E * self.w[:, None]
+        M = np.swapaxes(E, 1, 2) @ A
+        M += np.eye(4) * (1e-12 * np.trace(M, axis1=1, axis2=2) / 4)[:, None, None]
+        try:
+            p = np.linalg.solve(M, (np.swapaxes(A, 1, 2) @ self.r)[..., None])[..., 0]
+        except np.linalg.LinAlgError:     # rare: fall back to the scalar path (inf if singular)
+            return np.array([self.chi2(*a)[0] for a in zip(P_yr, e, M0)])
+        res = self.r - (E @ p[..., None])[..., 0]
+        return np.sum(self.w * res * res, axis=1)
+
+    def scan(self, P, e, n_coarse=16, n_gold=14, batch=128):
+        """Stage 1 on every (P, e) cell: coarse M0 scan then golden section, step for
+        step the old per-cell refine_m0, but `batch` cells per numpy call.
+        Returns (chi2, M0) per cell."""
+        c, M0 = np.empty(len(P)), np.zeros(len(P))
+        circ = e < 1e-9
+        if circ.any():
+            c[circ] = self.chi2_many(P[circ], e[circ], M0[circ])
         m0s = np.linspace(0, 2 * np.pi, n_coarse, endpoint=False)
-        cs = np.array([self.chi2(P_yr, e, m)[0] for m in m0s])
-        k = int(np.argmin(cs))
-        lo, hi = m0s[(k - 1) % n_coarse], m0s[(k + 1) % n_coarse]
-        if hi < lo:
-            hi += 2 * np.pi
-        M0 = _golden(lambda x: self.chi2(P_yr, e, x % (2 * np.pi))[0],
-                     lo, hi, n_gold) % (2 * np.pi)
-        c, p = self.chi2(P_yr, e, M0)
-        return c, M0, p
+        for i in np.array_split(np.flatnonzero(~circ), max(1, (~circ).sum() // batch)):
+            Pi, ei = P[i], e[i]
+            cs = self.chi2_many(np.repeat(Pi, n_coarse), np.repeat(ei, n_coarse),
+                                np.tile(m0s, len(i))).reshape(len(i), n_coarse)
+            k = np.argmin(cs, axis=1)
+            lo, hi = m0s[(k - 1) % n_coarse], m0s[(k + 1) % n_coarse]
+            hi = np.where(hi < lo, hi + 2 * np.pi, hi)
+            M0[i] = _golden_many(lambda x: self.chi2_many(Pi, ei, x % (2 * np.pi)),
+                                 lo, hi, n_gold) % (2 * np.pi)
+            c[i] = self.chi2_many(Pi, ei, M0[i])
+        return c, M0
 
     def refine_em(self, P_yr, e0, M0_0, n_alt=4, n_gold=14):
         e, M0 = e0, M0_0 % (2 * np.pi)
@@ -211,14 +253,11 @@ class Fit:
             P_grid = period_grid()
         if eccs is None:
             eccs = np.array([0.0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9])
-        cells = []
-        for P in P_grid:
-            for e in eccs:
-                c, M0, p = self.refine_m0(P, e)
-                cells.append((c, P, e, M0))
-        cells.sort(key=lambda z: z[0])
+        PP, EE = (a.ravel() for a in np.meshgrid(P_grid, eccs, indexing='ij'))
+        cs, M0s = self.scan(PP, EE)
         best = (np.inf, None)
-        for c0, P, e, M0 in cells[:12]:
+        for j in np.argsort(cs, kind='stable')[:12]:
+            P, e, M0 = PP[j], EE[j], M0s[j]
             c, er, M0r, p = self.refine_em(P, e, M0)
             if c < best[0]:
                 best = (c, dict(P=P, e=er, M0=M0r, p=p))

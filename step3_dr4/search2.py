@@ -19,8 +19,6 @@ Fixes two independent defects:
     (P, e) cell: coarse scan + golden section.
 """
 import numpy as np
-import sys
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
 import huntlib as H
 
 BASELINE_YR = 5.5           # Gaia DR4 / epochalypse baseline

@@ -22,11 +22,9 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import DR4_EPOCHS as CACHE, HERE  # noqa: E402
 os.environ.setdefault('JAX_PLATFORMS', 'cpu')
 
-CACHE = '/Users/antoine/gaia_hunt/dr4_epochs'
-HERE = '/Users/antoine/gaia_hunt/mine'
 REF_JD = 2457936.875            # J2017.5 TCB, the DR4 reference epoch
 
 

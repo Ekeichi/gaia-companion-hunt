@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Missing model term, or real systematics?  Clean single-pass diagnostic."""
-import sys
 import numpy as np
 from astropy.table import Table
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
 import huntlib as H
 
 T = Table.read(str(H.PRERELEASE), format='votable')

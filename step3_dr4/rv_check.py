@@ -4,15 +4,14 @@
 The RV data live only in the ESA repo (epochrv.dat): 17 measurements.  The
 question is whether they change the period constraint.
 """
-import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import BH3, HERE  # noqa: E402
 import huntlib as H
 import reallib as L
 import search2 as S
 
 rows = [[float(x) for x in l.split()]
-        for l in open('/Users/antoine/gaia_bh3/epochrv.dat')
+        for l in open(f'{BH3}/epochrv.dat')
         if l.strip() and not l.startswith('#')]
 A = np.array(rows)
 tid, jd, rv, rverr = A[:, 0], A[:, 1], A[:, 2], A[:, 3]
@@ -89,5 +88,5 @@ P("  ORIENTATION (they break the (Omega, omega) -> (Omega+180, omega+180)")
 P("  node ambiguity that astrometry alone cannot resolve) and the mass")
 P("  function.  That is exactly the role the notebook gives them, and it is")
 P("  why the astrometric period stays broad for BH3 with or without RVs.")
-open('/Users/antoine/gaia_hunt/mine/rv_check_report.txt', 'w').write("\n".join(out))
+open(f'{HERE}/rv_check_report.txt', 'w').write("\n".join(out))
 print("\nwritten: rv_check_report.txt")

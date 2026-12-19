@@ -32,20 +32,13 @@ amplitude, which are what Step 3 measures.  This is verified in
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import numpy as np
 
-EPOCHALYPSE_SRC = Path('/Users/antoine/gaia_hunt/epochalypse/src')
-if str(EPOCHALYPSE_SRC) not in sys.path:
-    sys.path.insert(0, str(EPOCHALYPSE_SRC))
+from paths import PRERELEASE  # met aussi epochalypse sur sys.path
 
 from epochalypse.astrometry import simulate_along_scan  # noqa: E402
 from epochalypse import constants as K  # noqa: E402
 
-PRERELEASE = Path('/Users/antoine/gaia_hunt/epochalypse/analysis/data/'
-                  'dr4_prerelease/GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml')
 T_BASELINE_YR = K.DR4_BASELINE_YEARS          # 5.5
 GAIA_EPOCH_JD = K.GAIA_EPOCH_TCB_JD
 # TIMESYS timeorigin declared in the prerelease VOTable (JD, TCB); the

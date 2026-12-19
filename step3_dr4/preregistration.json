@@ -1,0 +1,36 @@
+{
+ "written_at": "2026-12-19 00:29:45 CET",
+ "written_before": "toute recherche sur l'échantillon hunt : hunt.py refuse de chercher dans hunt sans hunt/threshold.json, et refuse de tourner si dr4lib.py ou hunt.py ne correspondent plus aux empreintes ci-dessous",
+ "dr4lib_sha256": "938ec96edce59bce396273168408998c5c345ef171a62eb100951c2ddbfc96b1",
+ "hunt_py_sha256": "05bfd5b0da1bb8a4478f48aa109c7b17ced09c696fa51e907d1a467a1dfcd024",
+ "statistic": "F = dchi2 / s_tr. dchi2 = chi2(étoile seule, 6p DR4) - chi2(+ orbite képlérienne), maximum sur la grille de dr4lib.Fit.search(), orbite projetée par (I - H). s_tr = chi2 réduit des résidus moyennés par transit après l'orbite (ddl = transits - 13). F ne dépend pas d'un bruit sous-estimé, même corrélé au sein d'un transit.",
+ "common_cuts": "has_epoch_astrometry, non_single_star = 0, 11 <= G <= 15, parallax_over_error > 5, tirage par pixels HEALPix de niveau 6 dans un ordre aléatoire fixé (graine 20261219), pixels entiers",
+ "null_sample": "ruwe < 1.4 AND astrometric_gof_al < 25 (étoiles ordinaires, disjointes de hunt), jusqu'à 5000 étoiles",
+ "hunt_sample": "ruwe > 1.4 OR astrometric_gof_al > 25 (étoiles que le modèle simple ajuste mal), 2500 étoiles puis jusqu'à 15000",
+ "min_null": 2000,
+ "tiers": {
+  "candidat": 0.001,
+  "fort": 1e-05
+ },
+ "tier_rule": "seuil = quantile 1 - FPR de F sur le null ; si FPR x N_null < 3, extrapolation exponentielle de la queue (5 % supérieurs), marquée comme telle ; le palier fort est relevé à max(candidat, max du null) si l'extrapolation tombe en dessous",
+ "flags_not_cuts": [
+  "signal en angle de balayage (gain de cos/sin k psi, k = 2..4, > 0,5 x dchi2)",
+  "P > 0,8 x durée des données de l'étoile",
+  "P < 40 j",
+  "e > 0,9",
+  "alias loi de balayage : fréquence à moins de 0,1 cycle/an d'un multiple de 1/an ou d'une bande latérale de la précession (62,97 j)",
+  "chi2/ddl après > 3"
+ ],
+ "vetting_checklist": [
+  "F au-dessus du seuil",
+  "aucun drapeau, ou drapeau levé par un test direct",
+  "e < 0,9 et 40 j < P < 0,8 x durée des données",
+  "pic unique : la meilleure solution bat de plus de 25 en chi2 la meilleure à plus de 1/T en fréquence, alias nu +- 1/an et nu +- nu_prec vérifiés",
+  "même P et mêmes Thiele-Innes, aux erreurs près, sur les deux moitiés des données",
+  "coupures de validation NSS DR3 (Halbwachs et al. 2023) : a0/sigma_a0 > 158/sqrt(P[j]), plx/sigma_plx > 20000/P[j], sigma_e < 0,079 ln P[j] - 0,244",
+  "pas de voisin à moins de ~2 arcsec, ipd_gof_harmonic_amplitude et ipd_frac_multi_peak faibles, pas variable",
+  "M2 cohérente avec le diagramme couleur-magnitude ; recoupement SIMBAD, tables NSS, vitesses radiales DR4"
+ ],
+ "vocabulary": "candidat, jamais découverte",
+ "known_bias": "le null ajuste mieux le modèle simple que hunt ; F corrige un bruit sous-estimé blanc ou corrélé par transit, pas tous les systématiques. La FPR nominale est un plancher pour hunt, d'où la vérification individuelle obligatoire."
+}

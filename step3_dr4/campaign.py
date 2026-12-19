@@ -17,14 +17,13 @@ from __future__ import annotations
 import os
 os.environ.setdefault('JAX_PLATFORMS', 'cpu')
 
-import sys, json, time, argparse
+import json, time, argparse
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 
-HERE = '/Users/antoine/gaia_hunt/mine'
 DATA = f'{HERE}/campaign'
 
 # --- campaign design -------------------------------------------------------

@@ -4,6 +4,7 @@ Only used to give the injection template realistic parallax / proper motion /
 mass. Falls back with a clear message if the archive is unreachable.
 """
 import json
+from paths import HERE  # noqa: E402
 import sys
 
 SRC = [2237987199365376, 2309425390592896, 10973744521070720, 20694084440761600,
@@ -11,7 +12,7 @@ SRC = [2237987199365376, 2309425390592896, 10973744521070720, 20694084440761600,
        1663617687609809280, 3926186255616949504, 3937211745905473024,
        4181040337841125632, 4318465066420528000]
 
-OUT = '/Users/antoine/gaia_hunt/mine/prerelease_stars.json'
+OUT = f'{HERE}/prerelease_stars.json'
 
 try:
     from astroquery.gaia import Gaia

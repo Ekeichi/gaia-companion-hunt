@@ -3,13 +3,16 @@
 import sys, time
 import numpy as np
 from scipy.optimize import minimize
-sys.path.insert(0, '/Users/antoine/gaia_bh3/mine')
 import bh3_fitter as B
 
 np.set_printoptions(precision=6, suppress=False)
 
 # ------------------------------------------------------------------ data
-df, n_tot = B.load_astrometry('/Users/antoine/gaia_bh3/epochast.dat')
+import os  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'step3_dr4'))
+from paths import BH3 as REPO  # noqa: E402
+df, n_tot = B.load_astrometry(f'{REPO}/epochast.dat')
 print(f"epochast.dat : {n_tot} rows -> {len(df)} after dropping outlier_flag==1")
 print(f"time span    : {df.t_yr.min():.3f} .. {df.t_yr.max():.3f} yr  "
       f"({df.t_day.max()-df.t_day.min():.1f} d)")
@@ -99,6 +102,6 @@ f = B.mass_function(a1, par[2], P_b)
 m2 = B.m2_from_mass_function(f, B.M1_SUN)
 print(f"  -> mass function = {f:.2f} Msun ; M2 = {m2:.2f} Msun")
 
-np.save('/Users/antoine/gaia_bh3/mine/astro_best.npy',
+np.save(f'{HERE}/astro_best.npy',
         np.array([P_b, e_b, M0_b, chi2_b]))
 print(f"\nTOTAL time {time.time()-t0:.1f} s")

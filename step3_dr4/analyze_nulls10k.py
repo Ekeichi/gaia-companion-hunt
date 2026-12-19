@@ -10,7 +10,7 @@ import json
 import numpy as np
 from scipy.stats import beta, norm
 
-HERE = '/Users/antoine/gaia_hunt/mine'
+from paths import HERE  # noqa: E402
 z = np.load(f'{HERE}/nulls10k_results.npz', allow_pickle=True)
 meta = [json.loads(m) for m in z['meta']]
 d = z['dchi2']

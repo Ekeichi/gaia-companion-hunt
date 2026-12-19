@@ -8,7 +8,7 @@ change in the statistic is visible.
 import numpy as np
 from scipy.stats import beta
 
-HERE = '/Users/antoine/gaia_hunt/mine'
+from paths import HERE  # noqa: E402
 z = np.load(f'{HERE}/nulls_new_results.npz', allow_pickle=True)
 d = z['dchi2']
 n = len(d)

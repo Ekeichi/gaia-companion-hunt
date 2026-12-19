@@ -11,10 +11,12 @@ by re-optimising everything else at each trial value.
 import sys, time
 import numpy as np
 from scipy.optimize import minimize
-sys.path.insert(0, '/Users/antoine/gaia_bh3/mine')
 import bh3_fitter as B
 
-REPO = '/Users/antoine/gaia_bh3'
+import os  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'step3_dr4'))
+from paths import BH3 as REPO  # noqa: E402
 rng = np.random.default_rng(20240523)
 df, n_tot = B.load_astrometry(f'{REPO}/epochast.dat')
 rv = B.load_rv(f'{REPO}/epochrv.dat')
@@ -210,5 +212,5 @@ for tag, r in RESULT.items():
 import json
 json.dump({k: {kk: (float(vv) if isinstance(vv, (int, float, np.floating)) else vv)
                for kk, vv in v.items()} for k, v in RESULT.items()},
-          open(f'{REPO}/mine/result_mine.json', 'w'), indent=1)
+          open(f'{HERE}/result_mine.json', 'w'), indent=1)
 print("\nsaved -> mine/result_mine.json")

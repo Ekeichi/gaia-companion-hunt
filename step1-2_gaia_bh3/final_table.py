@@ -9,10 +9,12 @@ Errors:
 """
 import sys, json, math
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_bh3/mine')
 import bh3_fitter as B
 
-REPO = '/Users/antoine/gaia_bh3'
+import os  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'step3_dr4'))
+from paths import BH3 as REPO  # noqa: E402
 df, _ = B.load_astrometry(f'{REPO}/epochast.dat')
 
 RES = {'astro': dict(P=4235.860739, e=0.728239, sP=108.7, se=0.00511, M0=5.926343),
@@ -118,5 +120,5 @@ for tag in ('astro', 'comb'):
     print("   chi2 = %.2f   |  dM2/d(a1)=%.3f  dM2/dP=%.5f  dM2/dplx=%.2f"
           % (r['chi2'], r['dm2']['a1'], r['dm2']['P'], r['dm2']['plx']))
 
-json.dump(rows, open(f'{REPO}/mine/table.json', 'w'), indent=1, default=float)
+json.dump(rows, open(f'{HERE}/table.json', 'w'), indent=1, default=float)
 print("\nsaved -> mine/table.json")

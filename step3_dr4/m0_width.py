@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """How fine must the M0 scan be?  Measure the width of the chi2 well in M0
 as a function of eccentricity, on real data (BH3, the hardest case)."""
-import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import reallib as L
 
@@ -62,5 +61,5 @@ P("  Reading: at e = 0.73 the well is extremely narrow, which is exactly why")
 P("  a 16- or 24-point scan both biases chi2 upward AND can hand the")
 P("  refinement a bracket that contains no good minimum at all.")
 
-open('/Users/antoine/gaia_hunt/mine/m0_width_report.txt', 'w').write("\n".join(out))
+open(f'{HERE}/m0_width_report.txt', 'w').write("\n".join(out))
 print("\nwritten: m0_width_report.txt")

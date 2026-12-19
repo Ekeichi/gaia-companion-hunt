@@ -13,15 +13,14 @@ from __future__ import annotations
 import os
 os.environ.setdefault('JAX_PLATFORMS', 'cpu')
 
-import sys, json, time, argparse
+import json, time, argparse
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import campaign as C
 
-HERE = '/Users/antoine/gaia_hunt/mine'
 OUT = f'{HERE}/nulls10k'
 N_PER_TEMPLATE = 834          # 12 * 834 = 10,008
 N_TEMPLATES = 12

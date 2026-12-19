@@ -20,7 +20,7 @@ Exit code is non-zero if any test fails, so it can gate a campaign.
 """
 import sys
 import numpy as np
-sys.path.insert(0, '/Users/antoine/gaia_hunt/mine')
+from paths import HERE  # noqa: E402
 import huntlib as H
 import reallib as L
 import search2 as S
@@ -174,6 +174,13 @@ check(nok == len(clean_ids),
       "T3b prerelease errors give chi2/dof ~ 1 on all clean stars",
       f"{nok}/{len(clean_ids)} in [0.7, 1.5]")
 
+# T4 -- the code the hunt actually runs (dr4lib: 6p DR4 fit + (I - H) projection), no network
+import dr4lib as D  # noqa: E402
+r4 = D.load(3937211745905473024, prerelease=True).search()     # HD 114762
+check(abs(r4['P'] * 365.25 / 83.90 - 1) < 0.01,
+      "T4 dr4lib blind search recovers HD 114762 (P within 1 %)",
+      f"P {r4['P'] * 365.25:.2f}/83.90 d  a0 {r4['a0']:.3f} mas")
+
 print()
 print("=" * 88)
 if FAILS:
@@ -182,6 +189,6 @@ if FAILS:
 else:
     print("RESULT: ALL TESTS PASSED -- cleared to run a campaign")
 print("=" * 88)
-open('/Users/antoine/gaia_hunt/mine/test_suite_report.txt', 'w').write(
+open(f'{HERE}/test_suite_report.txt', 'w').write(
     "\n".join(LINES))
 sys.exit(1 if FAILS else 0)

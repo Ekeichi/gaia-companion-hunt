@@ -2,9 +2,8 @@
 import numpy as np
 from astropy.table import Table
 
-p = ('/Users/antoine/gaia_hunt/epochalypse/analysis/data/dr4_prerelease/'
-     'GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml')
-t = Table.read(p, format='votable')
+from paths import PRERELEASE
+t = Table.read(str(PRERELEASE), format='votable')
 print("colonnes  :", list(t.colnames))
 print("nb lignes :", len(t))
 print()
