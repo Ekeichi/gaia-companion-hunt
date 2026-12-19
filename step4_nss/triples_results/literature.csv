@@ -1,0 +1,3 @@
+source_id,name,reference,arxiv,what_it_says,status_for_paper
+5307540956005282560,HD 300327,"Rowan, Kraus & Thompson 2026, PASP 138, 024203 (Hidden in Plain Sight II), table of GRAVITY candidates",2512.02116,"Gaia DR3 SB1, P = 212.7 d, M2,min = 3.6 Msun, flagged 'Hertzsprung Gap; TESS eclipsing binary'; no triple interpretation",cite: our LTTE (A = -0.855 +- 0.040) identifies the massive unseen companion as the 1.15 d eclipsing pair
+5584496733747162368,,"Zasche & Wolf 2026",2609.26036,"circular EB, no third body reported",excluded from our list (A = -1.93 implausible)
