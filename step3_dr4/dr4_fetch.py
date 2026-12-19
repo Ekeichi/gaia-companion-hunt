@@ -20,8 +20,8 @@ import sys
 import time
 import urllib.parse
 import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
-import numpy as np
 
 from paths import HERE, DR4_EPOCHS as CACHE  # noqa: E402
 DL = 'https://gea.esac.esa.int/data-server/data'
@@ -71,8 +71,35 @@ ORDER BY gs.phot_g_mean_mag
 """
 
 
-def fetch_epochs(ids, chunk=10, timeout=1800, tries=3):
-    """Download the epoch astrometry; returns {sid: path}."""
+def _get(part, timeout, tries):
+    """One DataLink request; returns {xml name: bytes} or None."""
+    params = {'ID': ','.join(str(s) for s in part),
+              'RELEASE': 'Gaia DR4',
+              'RETRIEVAL_TYPE': 'EPOCH_ASTROMETRY',
+              'DATA_STRUCTURE': 'DATAMODEL_STANDARD',
+              'FORMAT': 'votable', 'VALID_DATA': 'false',
+              'USE_ZIP_ALWAYS': 'true'}
+    for a in range(tries):
+        r = subprocess.run(
+            ['curl', '-sS', '-L', '-m', str(timeout), '-X', 'POST', DL,
+             '-H', 'Content-Type: application/x-www-form-urlencoded',
+             '--data', urllib.parse.urlencode(params)],
+            capture_output=True, timeout=timeout + 60)
+        try:                      # réponse coupée (archive lente) : on retente au lieu de planter
+            with zipfile.ZipFile(io.BytesIO(r.stdout)) as zf:
+                if r.returncode == 0 and zf.testzip() is None:
+                    return {n: zf.read(n) for n in zf.namelist() if n.endswith('.xml')}
+        except zipfile.BadZipFile:
+            pass
+        time.sleep(5 * (a + 1))
+    return None
+
+
+def fetch_epochs(ids, chunk=4, timeout=900, tries=3, workers=10):
+    """Download the epoch astrometry; returns {sid: path}.
+
+    The archive spends ~30 s per source whatever the chunk size, but serves
+    concurrent requests in parallel: small chunks, several in flight."""
     os.makedirs(CACHE, exist_ok=True)
     paths, failed = {}, {}
     todo = []
@@ -83,47 +110,30 @@ def fetch_epochs(ids, chunk=10, timeout=1800, tries=3):
         else:
             todo.append(s)
     print(f"  {len(paths)} cached, {len(todo)} to fetch", flush=True)
-    for k in range(0, len(todo), chunk):
-        part = todo[k:k + chunk]
-        params = {'ID': ','.join(str(s) for s in part),
-                  'RELEASE': 'Gaia DR4',
-                  'RETRIEVAL_TYPE': 'EPOCH_ASTROMETRY',
-                  'DATA_STRUCTURE': 'DATAMODEL_STANDARD',
-                  'FORMAT': 'votable', 'VALID_DATA': 'false',
-                  'USE_ZIP_ALWAYS': 'true'}
-        data = None
-        for a in range(tries):
-            r = subprocess.run(
-                ['curl', '-sS', '-L', '-m', str(timeout), '-X', 'POST', DL,
-                 '-H', 'Content-Type: application/x-www-form-urlencoded',
-                 '--data', urllib.parse.urlencode(params)],
-                capture_output=True, timeout=timeout + 60)
-            b = r.stdout
-            try:                      # réponse coupée (archive lente) : on retente au lieu de planter
-                if r.returncode == 0 and zipfile.ZipFile(io.BytesIO(b)).testzip() is None:
-                    data = b
-                    break
-            except zipfile.BadZipFile:
-                pass
-            time.sleep(5 * (a + 1))
-        if data is None:
-            print(f"  FAILED chunk at {k} ({len(part)} ids)", flush=True)
-            for s in part:
-                failed[s] = 'request failed'
-            continue
-        with zipfile.ZipFile(io.BytesIO(data)) as zf:
-            members = {n: zf.read(n) for n in zf.namelist()
-                       if n.endswith('.xml')}
-        for s in part:
-            name = next((n for n in members if f'_{s}.xml' in n), None)
-            if name is None:
-                failed[s] = 'no epoch astrometry in reply'
+    parts = [todo[k:k + chunk] for k in range(0, len(todo), chunk)]
+    n_done, t0 = 0, time.time()
+    with ThreadPoolExecutor(workers) as ex:
+        futs = {ex.submit(_get, p, timeout, tries): p for p in parts}
+        for fut in as_completed(futs):
+            part, members = futs[fut], fut.result()
+            n_done += len(part)
+            if members is None:
+                print(f"  FAILED chunk {part[0]}.. ({len(part)} ids)", flush=True)
+                failed.update({s: 'request failed' for s in part})
                 continue
-            with open(os.path.join(CACHE, f'EPOCH_{s}.xml'), 'wb') as fh:
-                fh.write(members[name])
-            paths[s] = os.path.join(CACHE, f'EPOCH_{s}.xml')
-        print(f"  {min(k+len(part), len(todo))}/{len(todo)}  "
-              f"(last chunk {len(members)} files)", flush=True)
+            for s in part:
+                name = next((n for n in members if f'_{s}.xml' in n), None)
+                if name is None:
+                    failed[s] = 'no epoch astrometry in reply'
+                    continue
+                with open(os.path.join(CACHE, f'EPOCH_{s}.xml'), 'wb') as fh:
+                    fh.write(members[name])
+                paths[s] = os.path.join(CACHE, f'EPOCH_{s}.xml')
+            if n_done % 200 < chunk:
+                el = time.time() - t0
+                print(f"  {n_done}/{len(todo)}  {n_done/el:.2f}/s  "
+                      f"reste ~{(len(todo)-n_done)/(n_done/el)/3600:.1f} h  "
+                      f"({len(failed)} échecs)", flush=True)
     return paths, failed
 
 
@@ -153,7 +163,7 @@ if __name__ == '__main__':
             ids = [int(r['source_id']) for r in csv.DictReader(fh)]
         print(f"  fetching epoch astrometry for {len(ids)} sources")
         t0 = time.time()
-        ch = int(sys.argv[3]) if len(sys.argv) > 3 else 100
+        ch = int(sys.argv[3]) if len(sys.argv) > 3 else 4
         paths, failed = fetch_epochs(ids, chunk=ch)
         print(f"  done in {time.time()-t0:.0f}s: {len(paths)} ok, "
               f"{len(failed)} failed")

@@ -2,7 +2,7 @@
  "written_at": "2026-12-19 00:29:45 CET",
  "written_before": "toute recherche sur l'échantillon hunt : hunt.py refuse de chercher dans hunt sans hunt/threshold.json, et refuse de tourner si dr4lib.py ou hunt.py ne correspondent plus aux empreintes ci-dessous",
  "dr4lib_sha256": "938ec96edce59bce396273168408998c5c345ef171a62eb100951c2ddbfc96b1",
- "hunt_py_sha256": "05bfd5b0da1bb8a4478f48aa109c7b17ced09c696fa51e907d1a467a1dfcd024",
+ "hunt_py_sha256": "cb6f1d5d6ae575b9396c0b10e822d9799db124369f05dbd4da41a058839055ad",
  "statistic": "F = dchi2 / s_tr. dchi2 = chi2(étoile seule, 6p DR4) - chi2(+ orbite képlérienne), maximum sur la grille de dr4lib.Fit.search(), orbite projetée par (I - H). s_tr = chi2 réduit des résidus moyennés par transit après l'orbite (ddl = transits - 13). F ne dépend pas d'un bruit sous-estimé, même corrélé au sein d'un transit.",
  "common_cuts": "has_epoch_astrometry, non_single_star = 0, 11 <= G <= 15, parallax_over_error > 5, tirage par pixels HEALPix de niveau 6 dans un ordre aléatoire fixé (graine 20261219), pixels entiers",
  "null_sample": "ruwe < 1.4 AND astrometric_gof_al < 25 (étoiles ordinaires, disjointes de hunt), jusqu'à 5000 étoiles",

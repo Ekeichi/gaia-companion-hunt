@@ -248,7 +248,7 @@ if __name__ == '__main__':
         print(f'{len(have) - n0} nouvelles sources -> hunt/{name}.csv ({len(have)} au total)')
     elif cmd == 'fetch':
         ids = [int(r['source_id']) for r in rows(args[0])]
-        ok, failed = F.fetch_epochs(ids, chunk=100)
+        ok, failed = F.fetch_epochs(ids)
         print(f'{len(ok)} en cache, {len(failed)} échecs')
     elif cmd == 'search':
         check_prereg()
