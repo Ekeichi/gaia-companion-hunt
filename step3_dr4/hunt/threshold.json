@@ -1,0 +1,24 @@
+{
+ "statistic": "F = dchi2 / s_tr",
+ "n_null": 6203,
+ "frozen_at": "2026-12-19 12:09:33 UTC",
+ "dr4lib_sha256": "62d058d887d06a3533286a7bd1b67d7a30a55f88129e74b0b35bfb19f15d28a5",
+ "hunt_py_sha256": "2c416f27150fce9a5181c0a39e3f84de743949c5223ff6422f141531f2ad5d2c",
+ "null_percentiles": {
+  "50": 19.658369959439987,
+  "90": 35.76122421816715,
+  "99": 213.8221936312459,
+  "99.9": 716.6725815214502
+ },
+ "null_max": 1701.2932270763981,
+ "candidat": {
+  "fpr_per_star": 0.001,
+  "F": 716.6725815214462,
+  "method": "empirique"
+ },
+ "fort": {
+  "fpr_per_star": 1e-05,
+  "F": 1701.2932270763981,
+  "method": "extrapolé (queue exponentielle, 5 % supérieurs) ; relevé à max(candidat, max du null)"
+ }
+}

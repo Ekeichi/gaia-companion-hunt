@@ -1,0 +1,81 @@
+Status messages could not be retrieved
+{
+ "source_id": 552446151339739008,
+ "P_d": 306.614,
+ "e": 0.8805,
+ "M0": 3.0287,
+ "span_d": 1866.3,
+ "n": 878,
+ "dchi2": 1556.2,
+ "dchi2_psi": 114.3,
+ "profile": {
+  "dchi2_best_vs_next_peak": 773.9661903783851,
+  "unique_peak": true,
+  "local_minima": [
+   {
+    "P_d": 307.28,
+    "dchi2_vs_best": 2.1,
+    "nu_minus_best_cyc_yr": -0.003
+   },
+   {
+    "P_d": 142.1,
+    "dchi2_vs_best": 774.0,
+    "nu_minus_best_cyc_yr": 1.379
+   },
+   {
+    "P_d": 40.72,
+    "dchi2_vs_best": 935.3,
+    "nu_minus_best_cyc_yr": 7.779
+   },
+   {
+    "P_d": 40.39,
+    "dchi2_vs_best": 939.5,
+    "nu_minus_best_cyc_yr": 7.852
+   },
+   {
+    "P_d": 55.59,
+    "dchi2_vs_best": 1030.7,
+    "nu_minus_best_cyc_yr": 5.379
+   },
+   {
+    "P_d": 45.72,
+    "dchi2_vs_best": 1099.8,
+    "nu_minus_best_cyc_yr": 6.797
+   }
+  ],
+  "aliases_of_best_cyc_yr": {
+   "1/an": 1.0,
+   "précession": 5.8
+  }
+ },
+ "halves": [
+  {
+   "a0": 0.7698,
+   "coeffs": [
+    0.1387,
+    0.2656,
+    -0.0694,
+    -0.7134
+   ],
+   "dchi2": 861.0
+  },
+  {
+   "a0": 0.7186,
+   "coeffs": [
+    0.1612,
+    0.2809,
+    -0.0412,
+    -0.6533
+   ],
+   "dchi2": 699.7
+  }
+ ],
+ "errors": {
+  "a0": 0.7414,
+  "sigma_a0": 0.0217,
+  "a0_over_sigma": 34.1,
+  "nss_cut_158_over_sqrtP": 9.0,
+  "passes_nss_a0_cut": true,
+  "note": "erreurs à P, e, M0 fixés, gonflées par le chi2 réduit si > 1 : borne basse"
+ }
+}

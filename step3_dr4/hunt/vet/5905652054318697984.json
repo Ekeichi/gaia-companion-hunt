@@ -1,0 +1,81 @@
+The archive web interface is performing poorly and recovery investigations are ongoing. Please consider using programmatic access: https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access
+{
+ "source_id": 5905652054318697984,
+ "P_d": 786.142,
+ "e": 0.4277,
+ "M0": 4.5287,
+ "span_d": 1793.8,
+ "n": 572,
+ "dchi2": 1910.4,
+ "dchi2_psi": 349.5,
+ "profile": {
+  "dchi2_best_vs_next_peak": 488.47460433011133,
+  "unique_peak": true,
+  "local_minima": [
+   {
+    "P_d": 791.67,
+    "dchi2_vs_best": 1.2,
+    "nu_minus_best_cyc_yr": -0.003
+   },
+   {
+    "P_d": 49.8,
+    "dchi2_vs_best": 488.5,
+    "nu_minus_best_cyc_yr": 6.869
+   },
+   {
+    "P_d": 68.94,
+    "dchi2_vs_best": 534.6,
+    "nu_minus_best_cyc_yr": 4.833
+   },
+   {
+    "P_d": 150.62,
+    "dchi2_vs_best": 789.8,
+    "nu_minus_best_cyc_yr": 1.96
+   },
+   {
+    "P_d": 39.59,
+    "dchi2_vs_best": 831.3,
+    "nu_minus_best_cyc_yr": 8.76
+   },
+   {
+    "P_d": 57.5,
+    "dchi2_vs_best": 917.9,
+    "nu_minus_best_cyc_yr": 5.888
+   }
+  ],
+  "aliases_of_best_cyc_yr": {
+   "1/an": 1.0,
+   "précession": 5.8
+  }
+ },
+ "halves": [
+  {
+   "a0": 0.8071,
+   "coeffs": [
+    0.5745,
+    -0.5665,
+    -0.3036,
+    -0.3293
+   ],
+   "dchi2": 1186.4
+  },
+  {
+   "a0": 0.7464,
+   "coeffs": [
+    0.5772,
+    -0.4529,
+    -0.2844,
+    -0.1594
+   ],
+   "dchi2": 754.5
+  }
+ ],
+ "errors": {
+  "a0": 0.7745,
+  "sigma_a0": 0.024,
+  "a0_over_sigma": 32.3,
+  "nss_cut_158_over_sqrtP": 5.6,
+  "passes_nss_a0_cut": true,
+  "note": "erreurs à P, e, M0 fixés, gonflées par le chi2 réduit si > 1 : borne basse"
+ }
+}

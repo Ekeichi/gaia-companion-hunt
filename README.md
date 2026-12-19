@@ -9,11 +9,24 @@ Le projet se lit en deux temps :
 | étape | objet | état |
 |---|---|---|
 | **1–2** | reproduire la solution publiée de **Gaia BH3** (repo ESA) puis écrire un ajusteur képlérien indépendant | terminé |
-| **3** | mesurer ce que détecte réellement un périodeogramme sur les époques DR4, **geler un seuil avant toute donnée réelle**, puis chercher des candidats | recherche corrigée et validée, seuil non gelé |
+| **3** | mesurer ce que détecte réellement un périodeogramme sur les époques DR4, **geler un seuil avant toute donnée réelle**, puis chercher des candidats | seuil gelé le 19/12/2026 (`preregistration.json`), passes 1 et 2 terminées |
+| **4** | piste NSS (`step4_nss/`) : compagnons trop lourds pour leur lumière dans les orbites DR4 publiées | un système triple nouveau à notre connaissance, note RNAAS en préparation |
 
 > **Statut épistémique.** Rien ici n'est une découverte. Les sorties sont des
 > **candidats**. Tout cut et tout rejet est journalisé. Le seuil de détection
 > est gelé **avant** de toucher aux données réelles, jamais après.
+
+## Résultats au 19 décembre 2026
+
+- **Chasse pré-enregistrée** (`step3_dr4/hunt/`) : 15 067 étoiles cherchées, 1048 candidats au-dessus
+  du seuil gelé, 188 sans drapeau. 179 d'entre eux passent les trois tests de `vet.py` (pic unique,
+  coupure NSS a0/σ, moitiés cohérentes) : `vet_all_summary.csv`. Aucun n'a d'orbite dans
+  `gaiadr4.nss_two_body_orbit`. 17 en ont une dans DR3, dont 16 à la même période
+  (`solid_dr3_match.csv`). Il reste donc environ 162 orbites absentes des catalogues Gaia : ce sont
+  des **candidats**, à recouper avec SIMBAD et SB9.
+- **HD 245040** (`step4_nss/dossiers/3340706106353944576/`) : une géante K sur une orbite de
+  857 j autour d'une binaire à éclipses de 1,19 j. Le timing des éclipses suit le temps de lumière
+  de l'orbite Gaia, ce qui donne des masses dynamiques. Brouillon de note RNAAS : `rnaas/note.pdf`.
 
 ---
 

@@ -1,0 +1,4 @@
+when,what
+Sat Dec 19 05:06:32 2026,6711410252870414336 RuntimeError: Could not reproduce gaiasupdate's residuals from the single-star design matrix (best max |diff| = 8.208e-04 mas with weighting 'weights/total_variance'); the orbit model cannot be projected consistently with them for source_id=6711410252870414336.
+Sat Dec 19 10:37:17 2026,6711410252870414336 RuntimeError: Could not reproduce gaiasupdate's residuals from the single-star design matrix (best max |diff| = 8.208e-04 mas with weighting 'weights/total_variance'); the orbit model cannot be projected consistently with them for source_id=6711410252870414336.
+Sat Dec 19 10:37:24 2026,6711410252870414336 RuntimeError: Could not reproduce gaiasupdate's residuals from the single-star design matrix (best max |diff| = 2.078e-04 mas with weighting 'weights/total_variance'); the orbit model cannot be projected consistently with them for source_id=6711410252870414336.

@@ -42,8 +42,11 @@ indépendants et un sceptique) a ensuite tout refait. Les scripts sont dans les 
 - **Nouveauté.** Ni les éclipses ni la nature triple n'apparaissent dans VSX, GCVS, ZTF, ATLAS,
   ASAS-SN, KELT (classée non variable), Gaia DR3/DR4 vari, Prša et al. 2022, Kostov et al. 2025
   (TESS 10k), Tokovinin MSC, WDS, SB9, les triples LAMOST, Czavalinga et al. 2023, les articles
-  DR4 de décembre 2026 lus, ni sur le web. **Il reste à vérifier SIMBAD (bibliographie) et ADS**,
-  tous deux indisponibles le 19/12.
+  DR4 de décembre 2026 lus, ni sur le web. Le 19/12 : arXiv (titres et résumés, 6 noms dont
+  l'identifiant Gaia) donne 0 résultat, contre 113 pour le contrôle HD 209458. ADS/SciX en texte
+  intégral (`full:` sur les 5 noms) donne 0 résultat, alors que le contrôle `full:"HD 209458"` en donne
+  beaucoup. **Nouveau à notre connaissance. Il reste à vérifier la bibliographie SIMBAD** : le CDS
+  subit un incident de cybersécurité et son miroir de Harvard est saturé.
 
 ## Prédictions
 
