@@ -1,0 +1,27 @@
+{
+ "observe_DR3": {
+  "bp_rp": 2.858,
+  "MG": 10.386,
+  "dMG_vs_ridge": -0.989
+ },
+ "sombre": {
+  "bp_rp": 2.516,
+  "MG": 10.11,
+  "dMG_vs_ridge": -0.196
+ },
+ "lumineux_q0.73": {
+  "bp_rp": 2.75,
+  "MG": 10.29,
+  "dMG_vs_ridge": -0.72
+ },
+ "ridge_MG_at_2.864": 11.388,
+ "scatter_dMG_at_2.864_pct16_50_84": [
+  -0.388,
+  -0.002,
+  0.395
+ ],
+ "frac_brighter_than_target": 0.012861736334405145,
+ "G_minus_Ks_target": 3.823,
+ "G_minus_Ks_ridge_at_2.864": 3.799,
+ "twin_binary_offset_mag": 0.753
+}

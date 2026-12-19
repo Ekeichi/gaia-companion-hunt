@@ -1,0 +1,296 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-19T13:44:02 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-19T13:44:02	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F97%2A&-c=009.79672+%2B00.29420&-c.rs=10&-out.max=20&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=18	
+#  18 catalogues with potential matches were examined.
+#
+#INFO	-c=009.796720+00.294200,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_19740156
+#Name: J/ApJ/974/156
+#Title: The Stripe 82-XL catalog (S82-XL) (Peca+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/apj/974/156	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/974/156	    IVOID of underlying data collection
+#INFO	creator=Peca A.	    First author or institution
+#INFO	cites=bibcode:2024ApJ...974..156P	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/974/156	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19740156	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-07	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_974_156_table2:
+#Name: J/ApJ/974/156/table2
+#Title: S82-XL catalog
+#Column	_r	(F6.3)	Distance from center (009.7967200+00.2942000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Seq	(I5)	[0/22736] Unique Stripe 82 XL survey identifier (1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F11.7)	Right Acension (J2000) (2)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	[-1.5/1.5] Declination (J2000) (2)	[ucd=pos.eq.dec;meta.main]
+#Column	ErrPos	(F6.3)	[0.01/49] Positional uncertainty (2)	[ucd=stat.error;pos]
+#Column	4XMM	(A16)	4XMM DR12 catalog identifier (JHHMMSS.s+DDMMSS)	[ucd=meta.id.cross]
+#Column	RA4XMMdeg	(F10.6)	? 4XMM Right Acension (J2000)	[ucd=pos.eq.ra]
+#Column	DE4XMMdeg	(F10.6)	? 4XMM Declination (J2000)	[ucd=pos.eq.dec]
+#Column	F1-4XMM	(E8.1)	[1.5e-19/1.4e-11]? 4XMM 0.2-0.5keV flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.soft]
+#Column	F2-4XMM	(E8.1)	[8.8e-24/2.5e-11]? 4XMM 0.5-1keV flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.soft]
+#Column	F3-4XMM	(E8.1)	[1.8e-20/2.5e-11]? 4XMM 1-2keV flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.soft]
+#Column	F4-4XMM	(E8.1)	[1.4e-19/2.3e-11]? 4XMM 2-4.5keV flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.medium]
+#Column	F5-4XMM	(E8.1)	[2.5e-27/1.6e-11]? 4XMM 4.5-12keV flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.medium]
+#Column	F8-4XMM	(E8.1)	[3e-16/10e-11]? 4XMM 0.2-12 keV flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray]
+#Column	CTS8-4XMM	(F9.2)	[5.7/532634]? 4XMM 0.2-12 keV counts	[ucd=phot.count;em.X-ray]
+#Column	RATE8-4XMM	(E8.1)	[0.00038/77]? 4XMM 0.2-12 keV count rate	[ucd=arith.rate;phot.count;em.X-ray]
+#Column	RATE512-4XMM	(E8.1)	[1.5e-06/56.2]? 4XMM 0.5-12 keV count rate	[ucd=arith.rate;phot.count;em.X-ray]
+#Column	RATE52-4XMM	(E8.1)	[5.7e-07/50.4]? 4XMM 0.5-2 keV count rate	[ucd=arith.rate;phot.count;em.X-ray.soft]
+#Column	RATE212-4XMM	(E8.1)	[7.3e-07/5.8]? 4XMM 2-12 keV count rate	[ucd=arith.rate;phot.count;em.X-ray.medium]
+#Column	HR-4XMM	(F6.2)	[-1/1]? 4XMM hardness ratio using 0.5-2 and 2-12 keV	[ucd=phot.flux;arith.ratio;em.X-ray]
+#Column	RA4XMMSdeg	(F10.6)	? 4XMMs Right Acension (J2000)	[ucd=pos.eq.ra]
+#Column	DE4XMMSdeg	(F10.6)	? 4XMMs Declination degrees (J2000)	[ucd=pos.eq.dec]
+#Column	2CXO	(A17)	CSC 2.1 catalog identifier (JHHMMSS.s+DDMMSSX)	[ucd=meta.id.cross]
+#Column	RACS2deg	(F11.7)	? CSC 2.1 Right Acension (J2000)	[ucd=pos.eq.ra]
+#Column	DECS2deg	(F11.7)	? CSC 2.1 Declination (J2000)	[ucd=pos.eq.dec]
+#Column	Fb-CSC2p1	(E8.1)	[6e-17/3.9e-11]? CSC 2.1 average 0.5-7 keV ACIS aperture flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray]
+#Column	Fh-CSC2p1	(E8.1)	[1.5e-17/4.5e-12]? CSC 2.1 average 2-7 keV ACIS aperture flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.medium]
+#Column	Fm-CSC2p1	(E8.1)	[5.9e-18/1.8e-12]? CSC 2.1 average 1-2 keV ACIS aperture flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.soft]
+#Column	Fs-CSC2p1	(E8.1)	[3.8e-18/4.1e-11]? CSC 2.1 average 0.5-1 keV ACIS aperture flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.soft]
+#Column	Fu-CSC2p1	(E8.1)	[9.3e-18/7e-05]? CSC 2.1 average 0.2-0.5 keV ACIS aperture flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray.soft]
+#Column	Fw-CSC2p1	(E8.1)	[5.2e-16/4e-13]? CSC 2.1 average 0.1-10 keV HRC aperture flux; erg/s/cm^2^	[ucd=phot.flux;em.X-ray]
+#Column	CTb-CSC2p1	(F7.2)	[2.86/8600]? ACIS counts in 0.5-7 keV	[ucd=phot.count;em.X-ray]
+#Column	RATEb-CSC2p1	(E8.1)	[2.6e-05/1.1]? ACIS count rate in 0.5-7 keV	[ucd=arith.rate;phot.count;em.X-ray]
+#Column	E_RATEb-CSC2p1	(E8.1)	[8.6e-06/0.9]? Upper 1{sigma} uncertainty in RATEb-CSC2p1	[ucd=stat.error;stat.max;phot.count]
+#Column	RATEh-CSC2p1	(E8.1)	[6.9e-06/0.2]? ACSI count rate in 2-7keV	[ucd=arith.rate;phot.count;em.X-ray.medium]
+#Column	E_RATEh-CSC2p1	(E8.1)	[6.2e-06/0.21]? Upper 1{sigma} uncertainty in RATEh-CSC2p1	[ucd=stat.error;stat.max;phot.count]
+#Column	RATEsm-CSC2p1	(E8.1)	[6.7e-06/1]? ACSI count rate in 0.5-2keV	[ucd=arith.rate;phot.count;em.X-ray.soft]
+#Column	E_RATEsm-CSC2p1	(E8.1)	[4.9e-06/1.4]? Upper 1{sigma} uncertainty in RATEsm-CSC2p1	[ucd=stat.error;stat.max;phot.count]
+#Column	HR-CSC2p1	(F6.2)	[-1/1]? Hardness ratio from CSC2.1 using 0.5-2 and 2-7 keV	[ucd=phot.flux;arith.ratio;em.X-ray]
+#Column	XMM-CSC	(F6.2)	[0.01/15]? Cross-match radius between XMM and Chandra sources	[ucd=pos.angDistance]
+#Column	S82X	(I7)	[1/196076]? Cross-match identifier withStrip 82X survey	[ucd=meta.id.cross]
+#Column	FFull	(E8.1)	[7.2e-17/4.7e-11]? The 0.5-10 keV flux; erg/s/cm^2^ (2)	[ucd=phot.flux;em.X-ray]
+#Column	FSoft	(E8.1)	[4.2e-19/4.1e-11]? The 0.5-2 keV flux; erg/s/cm^2^ (2)	[ucd=phot.flux;em.X-ray.soft]
+#Column	FHard	(E8.1)	[1.9e-18/2.5e-11]? The 2-10 keV flux; erg/s/cm^2^ (2)	[ucd=phot.flux;em.X-ray.medium]
+#Column	LFull	(D12.5)	[3.6e+37/7.4e+45]? Derived 0.5-10keV rest-frame luminosity; erg/s (3)	[ucd=phys.luminosity;em.X-ray]
+#Column	LSoft	(D12.5)	[1e+38/5e+45]? Derived 0.5-2 keV rest-frame luminosity; erg/s (3)	[ucd=phys.luminosity;em.X-ray.soft]
+#Column	LHard	(D12.5)	[1.2e+38/1.7e+47]? Derived 2-10 keV rest-frame luminosity; erg/s (3)	[ucd=phys.luminosity;em.X-ray.medium]
+#Column	RAPLUGdeg	(F10.6)	? SDSS plug-plate catalog DR17 Right Ascension (J2000)	[ucd=pos.eq.ra;em.opt]
+#Column	DEPLUGdeg	(F10.6)	? SDSS plug-plate catalog DR17 Declination (J2000)	[ucd=pos.eq.dec;em.opt]
+#Column	zSpec	(F7.4)	[-0.002/6]? SDSS DR17 or S82X spectroscopic redshift	[ucd=src.redshift]
+#Column	Class	(a7)	SDSS DR17 or S82X spectral classification (4)	[ucd=meta.code.class]
+#Column	r_zSpec	(a13)	Origin for zSpec (5)	[ucd=meta.ref;src.redshift]
+#Column	NH	(F6.2)	[20/25]? Log H column density derived using hardness ratios	[ucd=phys.columnDensity]
+#Column	Sloan	(a5)	Display the online SDSS-DR17 data for the nearest object if zSpec is filled	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_19700181
+#Name: J/ApJ/970/181
+#Title: Categorizing WDs with Gaia XP spectra and UMAP (Kao+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/apj/970/181	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/970/181	    IVOID of underlying data collection
+#INFO	creator=Kao M.L.	    First author or institution
+#INFO	cites=bibcode:2024ApJ...970..181K	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/970/181	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19700181	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-11-06	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_970_181_catalog:
+#Name: J/ApJ/970/181/catalog
+#Title: UMAP WD catalog
+#Column	_r	(F6.3)	Distance from center (009.7967200000+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A22)	WDJ name (WDJHHMMSS.ss+DDMMSS.ss)	[ucd=meta.id;meta.main]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id]
+#Column	RAJ2000	(F14.10)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	UMAP1	(D13.6)	UMAP 1 coordinate	[ucd=pos.frame]
+#Column	UMAP2	(D13.6)	UMAP 2 coordinate	[ucd=pos.frame]
+
+#RESOURCE=yCat_19700113
+#Name: J/ApJ/970/113
+#Title: AO-assisted BVRI+Ha imaging of NGC330 with SAMI (Navarete+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/apj/970/113	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/970/113	    IVOID of underlying data collection
+#INFO	creator=Navarete F.	    First author or institution
+#INFO	cites=bibcode:2024ApJ...970..113N	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/970/113	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19700113	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-11-06	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_970_113_table3:
+#Name: J/ApJ/970/113/table3
+#Title: Calibrated BVRI+Halpha SAMI Photometry for NGC330
+#Column	_r	(F6.3)	Distance from center (009.79672000+00.29420000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Seq	(I5)	Number the object in the SAMI catalog	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F12.8)	Right Ascension J2000 (degrees)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F12.8)	Declination J2000 (degrees)	[ucd=pos.eq.dec;meta.main]
+#Column	Nfilt	(I1)	Number of filters	[ucd=meta.number]
+#Column	Bmag	(F6.3)	? Apparent magnitude in Kron-Cousins B filter	[ucd=phot.mag;em.opt.B]
+#Column	e_Bmag	(F6.3)	? Error on apparent magnitude in B filter	[ucd=stat.error;phot.mag]
+#Column	Vmag	(F6.3)	? Apparent magnitude in Kron-Cousins V filter	[ucd=phot.mag;em.opt.V]
+#Column	e_Vmag	(F6.3)	? Error on apparent magnitude in V filter	[ucd=stat.error;phot.mag]
+#Column	Rmag	(F6.3)	? Apparent magnitude in Kron-Cousins R filter	[ucd=phot.mag;em.opt.R]
+#Column	e_Rmag	(F6.3)	? Error on apparent magnitude in R filter	[ucd=stat.error;phot.mag]
+#Column	Imag	(F6.3)	? Apparent magnitude in Kron-Cousins I filter	[ucd=phot.mag;em.opt.I]
+#Column	e_Imag	(F6.3)	? Error on apparent magnitude in I filter	[ucd=stat.error;phot.mag]
+#Column	Hamag	(F6.3)	? Apparent magnitude in H-alpha filter	[ucd=phot.flux;em.line.Halpha]
+#Column	e_Hamag	(F6.3)	? Error on apparent magnitude in H-alpha filter	[ucd=stat.error;phot.mag]
+#Column	E(B-V)	(F6.3)	? Total color excess	[ucd=phot.color.excess]
+#Column	Teff	(I5)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	logg	(F4.1)	? Stellar surface gravity	[ucd=phys.gravity]
+#Column	[Fe/H]	(F4.1)	? Stellar metallicity	[ucd=phys.abund.Z]
+#Column	alpha	(F4.1)	? Stellar alpha exponent	[ucd=phot.color;em.opt.V;em.line.Halpha]
+#Column	sigma-mu	(F7.4)	? Internal mean photometric offset error	[ucd=stat.error]
+#Column	Type	(A3)	Photometric classification of the source (1)	[ucd=src.class]
+
+#RESOURCE=yCat_19740235
+#Name: J/ApJ/974/235
+#Title: Stripe 82X DR3 catalog: new sp. redshifts (LaMassa+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/apj/974/235	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/974/235	    IVOID of underlying data collection
+#INFO	creator=LaMassa S.	    First author or institution
+#INFO	cites=bibcode:2024ApJ...974..235L	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/974/235	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19740235	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-07-18	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_974_235_table7:
+#Name: J/ApJ/974/235/table7
+#Title: Stripe 82X DR3 catalog
+#Column	_r	(F5.2)	Distance from center (009.7967+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	MSID	(I6)	[0/196076] Chandra Source Catalog identifier (1)	[ucd=meta.id]
+#Column	[LUC2013]	(I4)	[0/5220] Stripe 82X identifier number (2)	[ucd=meta.id]
+#Column	ObsID	(I10)	[344/747440101] Detection Observation ID number (3)	[ucd=meta.id;meta.main]
+#Column	r_ObsID	(a11)	Provenance of X-ray source (4)	[ucd=meta.ref]
+#Column	RAJ2000	(F8.4)	Right ascension of X-ray source (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	[-1.5/1.5] Declination of X-ray source (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	errPos	(F5.2)	[0.13/46] Astrometric error on X-ray source coordinates	[ucd=stat.error;pos]
+#Column	FSoft	(E8.1)	[6.9e-17/5.8e-12]? Observed flux in soft (0.5-2keV) X-ray band; erg/s/cm^2^ (5)	[ucd=phot.flux;em.X-ray.soft]
+#Column	e_FSoft	(E8.1)	[1.8e-16/4.6e-14]? Uncertainty in FSoft, values are for XMM sources only	[ucd=stat.error;phot.flux;em.X-ray.soft]
+#Column	CtSoft	(F7.2)	[0.08/7526]? Net counts in soft X-ray band	[ucd=phot.count;src.net;em.X-ray.soft]
+#Column	logLSoft	(F5.2)	[38.3/45.61]? Log of k-corrected luminosity in soft X-ray band; erg/s (8)	[ucd=phys.luminosity;em.X-ray.soft]
+#Column	FHard	(E8.1)	[8.3e-24/5.9e-12]? Observed flux in hard X-ray band; erg/s/cm^2^ (9)	[ucd=phot.flux;em.X-ray.medium]
+#Column	e_FHard	(E8.1)	[6e-16/2.5e-12]? Uncertainty in FHard, values are for XMM sources only	[ucd=stat.error;phot.flux;em.X-ray.medium]
+#Column	CtHard	(F7.2)	[0/4806]? Net counts in hard X-ray band	[ucd=phot.count;src.net;em.X-ray.medium]
+#Column	logLHard	(F5.2)	[40.35/47.41]? Log of k-corrected luminosity in hard X-ray band; erg/s (8)	[ucd=phys.luminosity;em.X-ray.medium]
+#Column	FFull	(E8.1)	[1.6e-15/1.3e-11]? Observed flux in full X-ray band; erg/s/cm^2^ (10)	[ucd=phot.flux;em.X-ray]
+#Column	e_FFull	(E8.1)	[9.3e-16/8.3e-13]? Uncertainty in FFull, values are for XMM sources only	[ucd=stat.error;phot.flux;em.X-ray]
+#Column	CtFull	(F7.2)	[4.4/9376]? Net counts in full X-ray band	[ucd=phot.count;src.net;em.X-ray]
+#Column	logLFull	(F5.2)	[39.67/46]? Log of k-corrected luminosity in full X-ray band; erg/s (8)	[ucd=phys.luminosity;em.X-ray]
+#Column	RACdeg	(F8.4)	? Right ascension of counterpart (J2000) in Ananna+ 2017, J/ApJ/850/66 (11)	[ucd=pos.eq.ra]
+#Column	DECdeg	(F8.5)	[-1.5/1.5]? Declination of counterpart (J2000) in Ananna+ 2017, J/ApJ/850/66 (11)	[ucd=pos.eq.dec]
+#Column	QF	(F4.1)	[0/4]? Quality flag for multiwavelength counterpart (12)	[ucd=meta.code.qual]
+#Column	FUVmag	(F6.3)	[16.26/22]? Apparent GALEX FUV AB magnitude (13)	[ucd=phot.mag;em.UV.100-200nm]
+#Column	e_FUVmag	(F6.3)	[0.007/1.6]? Uncertainty in FUVmag (13)	[ucd=stat.error;phot.mag;em.UV.100-200nm]
+#Column	NUVmag	(F6.3)	[13.2/22]? Apparent GALEX NUV AB magnitude (13)	[ucd=phot.mag;em.UV.200-300nm]
+#Column	e_NUVmag	(F6.3)	[0.001/0.4]? Uncertainty in NUVmag (13)	[ucd=stat.error;phot.mag;em.UV.200-300nm]
+#Column	umag	(F6.3)	[11.6/31.22]? Apparent SDSS u-band AB magnitude (14)	[ucd=phot.mag;em.opt.U]
+#Column	e_umag	(F7.3)	[0/345]? Uncertainty in umag (14)	[ucd=stat.error;phot.mag;em.opt.U]
+#Column	gmag	(F6.3)	[11.32/28.8]? Apparent SDSS g-band AB magnitude (14)	[ucd=phot.mag;em.opt.B]
+#Column	e_gmag	(F6.3)	[0/7]? Uncertainty in gmag (14)	[ucd=stat.error;phot.mag;em.opt.B]
+#Column	rmag	(F6.3)	[11.4/28]? Apparent SDSS r-band AB magnitude (14)	[ucd=phot.mag;em.opt.R]
+#Column	e_rmag	(F6.3)	[0/5]? Uncertainty in rmag (14)	[ucd=stat.error;phot.mag;em.opt.R]
+#Column	imag	(F6.3)	[10.7/27.22]? Apparent SDSS i-band AB magnitude (14)	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F6.3)	[0/99]? Uncertainty in imag (14)	[ucd=stat.error;phot.mag;em.opt.I]
+#Column	zmag	(F6.3)	[10.38/30.5]? Apparent SDSS z-band AB magnitude (14)	[ucd=phot.mag;em.opt.I]
+#Column	e_zmag	(F7.3)	[0/716]? Uncertainty in zmag (14)	[ucd=stat.error;phot.mag;em.opt.I]
+#Column	JmagVHS	(F6.3)	[10.49/24.7]? Apparent VHS J-band AB magnitude (15)	[ucd=phot.mag;em.IR.J]
+#Column	e_JmagVHS	(F6.3)	[0/9.52]? Uncertainty in JmagVHS (15)	[ucd=stat.error;phot.mag;em.IR.J]
+#Column	HmagVHS	(F6.3)	[11/25.1]? Apparent VHS H-band AB magnitude (15)	[ucd=phot.mag;em.IR.H]
+#Column	e_HmagVHS	(F6.3)	[0/17.3]? Uncertainty in HmagVHS (15)	[ucd=stat.error;phot.mag;em.IR.H]
+#Column	KmagVHS	(F6.3)	[11/22.6]? Apparent VHS K-band AB magnitude (15)	[ucd=phot.mag;em.IR.K]
+#Column	e_KmagVHS	(F6.3)	[0/4]? Uncertainty in KmagVHS (15)	[ucd=stat.error;phot.mag;em.IR.K]
+#Column	JmagUK	(F6.3)	[9.37/23.5]? Apparent UKIDSS J-band AB magnitude (16)	[ucd=phot.mag;em.IR.J]
+#Column	e_JmagUK	(F6.3)	[0/8.1]? Uncertainty in JmagUK (16)	[ucd=stat.error;phot.mag;em.IR.J]
+#Column	HmagUK	(F6.3)	[10.24/22.7]? Apparent UKIDSS H-band AB magnitude (16)	[ucd=phot.mag;em.IR.H]
+#Column	e_HmagUK	(F6.3)	[0/6.1]? Uncertainty in HmagUK (16)	[ucd=stat.error;phot.mag;em.IR.H]
+#Column	KmagUK	(F6.3)	[10/22.5]? Apparent UKIDSS K-band AB magnitude (16)	[ucd=phot.mag;em.IR.K]
+#Column	e_KmagUK	(F6.3)	[0/4]? Uncertainty in KmagUK (16)	[ucd=stat.error;phot.mag;em.IR.K]
+#Column	3.6magSp	(F6.3)	[10.48/24.27]? Apparent SpIES survey channel 1 3.6 micron AB magnitude (17)	[ucd=phot.mag;em.IR.3-4um]
+#Column	e_3.6magSp	(F6.3)	[0/2.3]? Uncertainty in 3.6magSp (17)	[ucd=stat.error;phot.mag;em.IR.3-4um]
+#Column	4.5magSp	(F6.3)	[10.93/23]? Apparent SpIES survey channel 2 4.5 micron AB magnitude (17)	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_4.5magSp	(F6.3)	[0/0.6]? Uncertainty in 4.5magSp (17)	[ucd=stat.error;phot.mag;em.IR.4-8um]
+#Column	W1mag	(F6.3)	[9.3/21.2]? Apparent AllWISE 3.4 micron AB magnitude (19)	[ucd=phot.mag;em.IR.3-4um]
+#Column	e_W1mag	(F6.3)	[0.006/0.5]? Uncertainty in W1mag (19)	[ucd=stat.error;phot.mag;em.IR.3-4um]
+#Column	W2mag	(F6.3)	[9.96/20.8]? Apparent AllWISE 4.6 micron AB magnitude (19)	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_W2mag	(F6.3)	[0.008/0.6]? Uncertainty in W2mag (19)	[ucd=stat.error;phot.mag;em.IR.4-8um]
+#Column	W3mag	(F6.3)	[11.8/19.6]? Apparent AllWISE 12 micron AB magnitude (19)	[ucd=phot.mag;em.IR.8-15um]
+#Column	e_W3mag	(F6.3)	[0.01/2.1]? Uncertainty in W3mag (19)	[ucd=stat.error;phot.mag;em.IR.8-15um]
+#Column	W4mag	(F6.3)	[11.5/16.2]? Apparent AllWISE 22 micron AB magnitude (19)	[ucd=phot.mag;em.IR.15-30um]
+#Column	e_W4mag	(F6.3)	[0.03/0.6]? Uncertainty in W4mag (19)	[ucd=stat.error;phot.mag;em.IR.15-30um]
+#Column	WISE-Ext	(A3)	Flag to indicate if WISE source is extended (21)	[ucd=meta.code]
+#Column	RARdeg	(F8.4)	? Right ascension of FIRST radio counterpart (J2000) (22)	[ucd=pos.eq.ra]
+#Column	DERdeg	(F8.5)	? Declination of FIRST radio counterpart (J2000) (22)	[ucd=pos.eq.dec]
+#Column	FIRSTsep	(F5.2)	[0.2/7]? Distance between X-ray source and FIRST counterparts (23)	[ucd=em.X-ray;em.radio.750-1500MHz]
+#Column	F1.4GHz	(F8.3)	[0.46/2920]? Integrated flux density at 1.4GHz from FIRST survey (22)	[ucd=phot.flux.density;em.radio.750-1500MHz]
+#Column	e_F1.4GHz	(F6.3)	[0.05/1]? Uncertainty in F1.4GHz (22)	[ucd=stat.error;phot.flux.density;em.radio.750-1500MHz]
+#Column	RAFIRdeg	(F7.4)	[14/30]? Right ascension of far-infrared Herschel counterpart (J2000) (24)	[ucd=pos.eq.ra;em.IR.FIR]
+#Column	DEFIRdeg	(F8.5)	[-1.2/1]? Declination of far-infrared Herschel counterpart (J2000) (24)	[ucd=pos.eq.dec;em.IR.FIR]
+#Column	FIRsep	(F5.2)	[0.27/5]? Distance between X-ray source and Herschel counterparts (23)	[ucd=pos.angDistance;em.X-ray;em.IR.FIR]
+#Column	F250um	(F7.2)	[30/1115]? Flux density at 250 microns from HerS survey (24)	[ucd=phot.flux.density;em.mm.750-1500GHz]
+#Column	e_F250um	(F5.2)	[9.6/12]? The 1{sigma} F250um error (24)	[ucd=stat.error;phot.flux.density;em.mm.750-1500GHz]
+#Column	F350um	(F6.2)	[0/462]? Flux density at 350 microns from HerS survey (24)	[ucd=phot.flux.density;em.mm.750-1500GHz]
+#Column	e_F350um	(F5.2)	[9.6/12]? The 1{sigma} F350um error (24)	[ucd=stat.error;phot.flux.density;em.mm.750-1500GHz]
+#Column	F500um	(F6.2)	[0/208]? Flux density at 500 microns from HerS survey (24)	[ucd=phot.flux.density;em.mm.400-750GHz]
+#Column	e_F500um	(F5.2)	[10/13]? The 1{sigma} F500um error (24)	[ucd=stat.error;phot.flux.density;em.mm.400-750GHz]
+#Column	zspec	(F8.5)	[-0.0008/6]? Spectroscopic redshift	[ucd=src.redshift]
+#Column	spClass	(a7)	Spectroscopic classification (25)	[ucd=src.class]
+#Column	n_zspec	(a29)	Source of spectroscopic classification and redshift (26)	[ucd=meta.note;src.redshift]
+#Column	zphot	(F7.4)	[0.03/7]? Best-fit photometric redshift, see Ananna 2017, J/ApJ/850/66	[ucd=src.redshift;phot]
+#Column	PDZbest	(F7.3)	[1.75/104]? Confidence on photometric redshift	[ucd=stat.fit.param;src.redshift;phot]
+#Column	zphot2	(F5.2)	[0.03/7]? Secondary photometric redshift (27)	[ucd=src.redshift.phot]
+#Column	PDZsec	(F6.3)	[0/84]? Confidence on secondary photometric redshift	[ucd=stat.fit.param;src.redshift;phot]
+#Column	SEDmorph	(I1)	[0/7] SED morphology (28)	[ucd=src.morph.param]
+#Column	Morph	(A10)	Source morphology (29)	[ucd=src.morph]
+#Column	MBH	(E8.1)	? Reference black hole mass	[ucd=phys.mass]
+#Column	e_MBH	(E8.1)	[55000/7040000000]? Uncertainty in MBH	[ucd=stat.error;phys.mass]
+#Column	n_MBH	(A4)	Emission line single epoch formula used to derive MBH (30)	[ucd=meta.note;phys.mass]
+#Column	LEdd	(D8.1)	[/1.3e+48]? Eddington luminosity calculated from reference MBH; erg/s	[ucd=phys.luminosity;meta.modelled]
+#Column	e_LEdd	(D8.1)	[/9.2e+47]? Uncertainty in LEdd	[ucd=stat.error;phys.luminosity;meta.modelled]
+#Column	MBHHb	(E8.1)	[1.3e+07/3.4e+09]? Black hole mass derived from H{beta} formula from Shen+ 2024ApJS..272...26S (31)	[ucd=phys.mass;em.line.Hbeta]
+#Column	e_MBHHb	(E8.1)	[55000/831000000]? Uncertainty in MBHHb	[ucd=stat.error;phys.mass;em.line.Hbeta]
+#Column	MBHMgII	(E8.1)	? Black hole mass derived from MgII formula from Shen+ 2024ApJS..272...26S (31)	[ucd=phys.mass;em.line]
+#Column	e_MBHMgII	(E8.1)	? Uncertainty in MBHMgII	[ucd=stat.error;phys.mass;em.line]
+#Column	MBHHa	(E8.1)	[2.3e+07/1.3e+09]? Black hole mass derived from H{alpha} formula from Greene+ 2010ApJ...709..937G (31)	[ucd=phys.mass;em.line.Halpha]
+#Column	e_MBHHa	(E8.1)	[204000/169000000]? Uncertainty in MBHHa	[ucd=stat.error;phys.mass;em.line.Halpha]
+#Column	MBHCIV	(E8.1)	? Black hole mass derived from CIV formula from Shen+ 2024ApJS..272...26S (31)	[ucd=phys.mass;em.line]
+#Column	e_MBHCIV	(E8.1)	? Uncertainty in MBHCIV	[ucd=stat.error;phys.mass;em.line]
+#Column	logLX	(F5.2)	[38.4/47.5]? Log of X-ray luminosity; erg/s (32)	[ucd=phys.luminosity;em.X-ray]
+#Column	XAGN	(A5)	Does LX exceed 10^42^erg/s?	[ucd=meta.code.class]
+
+#RESOURCE=yCat_19750162
+#Name: J/ApJ/975/162
+#Title: Spectra of brown dwarf candidates in ONC from JWST (Luhman+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/apj/975/162	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/975/162	    IVOID of underlying data collection
+#INFO	creator=Luhman K.L.	    First author or institution
+#INFO	cites=bibcode:2024ApJ...975..162L	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/975/162	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19750162	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-08-01	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_975_162_table1:
+#Name: J/ApJ/975/162/table1
+#Title: Sources in the Orion Nebula Cluster (ONC) observed with JWST/NIRSpec
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I3)	[67/143] Identifier	[ucd=meta.id;meta.main]
+#Column	OName	(a14)	Other name(s)	[ucd=meta.id]
+#Column	RAJ2000	(F10.6)	[83.78/83.85] Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	[-5.4/-5.3] Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SpT	(A5)	Spectral type	[ucd=src.spType]
+#Column	AK	(F5.2)	[0.03/1.6]? Extinction estimate	[ucd=phys.absorption]
+#Column	IRex?	(A3)	Infrared excess? (1)	[ucd=meta.code;phot.color.excess;em.IR.NIR]
+#Column	sp	(A2)	Interactive spectrum plot	[ucd=meta.ref.url]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]

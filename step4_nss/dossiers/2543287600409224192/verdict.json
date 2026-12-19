@@ -1,0 +1,26 @@
+{
+ "source_id": "2543287600409224192",
+ "verdict": "candidat douteux",
+ "already_known": false,
+ "orbite": {
+  "P_d": "1071 (+8/-7), 95 % 1056-1087",
+  "e": "meilleur 0,75 ; 68 % 0,58-0,97 ; > 0,5 à 95 % ; borne haute non contrainte",
+  "a0_mas": "meilleur 2,19 ; 95 % 1,84-4,8 (corrélé à e)",
+  "inc_deg": "115-124",
+  "dchi2": 7022,
+  "F": 1435,
+  "chi2_dof": 2.64,
+  "parallaxe_corrigee_mas": 12.198
+ },
+ "M1_si_seule": "0,347 ± 0,010 M☉ (Mann 2019, M_Ks = 6,59)",
+ "M2_sombre_MJup": {
+  "MCMC natif": "66 (50-94), P(<80) = 0,69",
+  "isotrope a0 uniforme": "54 (43-71), P(<80) = 0,91",
+  "e <= 0,95": "57 (47-70), P(<80) = 0,96",
+  "bootstrap": "49 (41-109), P(<80) = 0,80"
+ },
+ "branche_lumineuse": "M1 ≈ 0,29, M2 ≈ 0,20 M☉ (q ≈ 0,69) : reproduit a0 ET la position CMD (M_G 10,41 / BP-RP 2,83 prédits, 10,41 / 2,86 observés) ; la branche sombre prédit 10,12 / 2,53",
+ "dr3_acceleration": "prédite PA -19,7° (-22,7/-17,0), module 3,72 ± 0,12 ; observée PA -18,5°, module 3,39",
+ "prochain_periastre": "2029,49 ± 0,10 ; apoastre 2028,02 ± 0,09",
+ "fichiers": "fit.py, diag.py, phot_vim.py, cmd_ipd.py, cmd_ks.py, mass.py, dr3_pred.py, followup.py et leurs .json"
+}

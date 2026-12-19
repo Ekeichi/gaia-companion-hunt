@@ -1,0 +1,283 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-19T13:44:04 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-19T13:44:04	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F98%2A&-c=009.79672+%2B00.29420&-c.rs=10&-out.max=20&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=20	
+#  20 catalogues with potential matches were examined.
+#
+#INFO	-c=009.796720+00.294200,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_19820033
+#Name: J/ApJ/982/33
+#Title: Scylla+METAL combined photometry master catalog (Lindberg+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/982/33	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/982/33	    IVOID of underlying data collection
+#INFO	creator=Lindberg C.W.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...982...33L	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/982/33	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-yp-11	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-14	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2000.000:	ICRS
+#Table	J_ApJ_982_33_photcat:
+#Name: J/ApJ/982/33/photcat
+#Title: Scylla + METAL combined photometry master catalog
+#Column	_r	(F6.3)	Distance from center (009.79672000000+00.29420000000)[ICRS], at Epoch=J2000.0	[ucd=pos.angDistance]
+#Column	Galaxy	(A3)	Host galaxy (LMC or SMC) (Galaxy)	[ucd=meta.id.parent]
+#Column	Name	(A30)	IAU-style source designation, SCYLLA JHHMMSS.ssss+DDMMSS.sss (Name)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F15.11)	Right Ascension (ICRS) at Ep=2000 (RAdeg)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination (ICRS) at Ep=2000 (DEdeg)	[ucd=pos.eq.dec;meta.main]
+#Column	F225Wmag	(F7.3)	? Vega magnitude for F225W filter (F225Wmag)	[ucd=phot.mag;em.UV.200-300nm]
+#Column	F275Wmag	(F7.3)	? Vega magnitude for F275W filter (F275Wmag)	[ucd=phot.mag;em.UV.200-300nm]
+#Column	F336Wmag	(F7.3)	? Vega magnitude for F336W filter (F336Wmag)	[ucd=phot.mag;em.opt.U]
+#Column	F475Wmag	(F7.3)	? Vega magnitude for F475W filter (F475Wmag)	[ucd=phot.mag;em.opt.B]
+#Column	F814Wmag	(F7.3)	? Vega magnitude for F814W filter (F814Wmag)	[ucd=phot.mag;em.opt.I]
+#Column	F110Wmag	(F7.3)	? Vega magnitude for F110W filter (F110Wmag)	[ucd=phot.mag;em.IR.J]
+#Column	F160Wmag	(F7.3)	? Vega magnitude for F160W filter (F160Wmag)	[ucd=phot.mag;em.IR.H]
+#Column	Av	(F15.12)	V-band dust extinction (Av)	[ucd=phys.absorption]
+#Column	Rv	(F15.12)	Total-to-selective extinction ratio (R_V = A_V / E(B-V)) (Rv)	[ucd=phys.absorption.gal;arith.ratio]
+#Column	fA	(F15.12)	Fractional contribution of SMC-like dust component A (fA) (2)	[ucd=meta.number]
+#Column	logTeff	(F15.12)	Log10 of effective temperature (logTe)	[ucd=phys.temperature.effective]
+#Column	logL	(F15.12)	Log10 of bolometric luminosity (logL)	[ucd=phys.luminosity]
+#Column	logg	(F15.12)	Log10 of surface gravity (logg)	[ucd=phys.gravity]
+#Column	logAge	(F15.12)	Log10 of stellar age (logAge)	[ucd=time.age]
+#Column	Mini	(F15.12)	Initial (zero-age main sequence) stellar mass (Mini)	[ucd=phys.mass]
+#Column	Mact	(F15.12)	Current (actual) stellar mass (Mact)	[ucd=phys.mass]
+#Column	Z	(F15.12)	Stellar metallicity as mass fraction (Z_{sun}_~0.014; BEAST grid range 0.0001-0.03) (Z)	[ucd=phys.abund.Z]
+#Column	mbol	(F15.12)	Bolometric magnitude (mbol)	[ucd=phot.mag.bol]
+#Column	Rad	(F16.12)	Stellar radius (Rad)	[ucd=phys.size.radius]
+#Column	Dist	(F15.12)	Distance to source (Dist)	[ucd=pos.distance]
+
+#RESOURCE=yCat_19820051
+#Name: J/ApJ/982/51
+#Title: UNCOVER survey: redshift cat. from JWST sp. in A2744 (Price+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/982/51	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/982/51	    IVOID of underlying data collection
+#INFO	creator=Price S.H.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...982...51P	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/982/51	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-yp-1k	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-14	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_982_51_table2:
+#Name: J/ApJ/982/51/table2
+#Title: Redshift catalog from UNCOVER NIRSpec/PRISM spectra
+#Column	_r	(F6.3)	Distance from center (009.79672000+00.29420000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	MSA	(I5)	[2008/60157] Object identification number for MSA design (<[PBL2025] MSA NNNNN> in Simbad) (id_msa) (1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F12.8)	[3.51/3.65] Right Ascension (J2000) (ra) (1)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F12.8)	[-30.5/-30.3] Declination (J2000) (dec) (1)	[ucd=pos.eq.dec;meta.main]
+#Column	zspec	(F6.3)	[0/13.17]? Spectroscopic redshift (z_spec) (2)	[ucd=src.redshift]
+#Column	zspec16	(F6.3)	[0.09/12.91]? 16th percentile, zspec, p(z) dist (z_spec16) (2)	[ucd=stat.min;src.redshift]
+#Column	zspec50	(F6.3)	[0.13/13.16]? 50th percentile, zspec, p(z) dist (z_spec50) (2)	[ucd=stat.mean;src.redshift]
+#Column	zspec84	(F6.3)	[0.13/13.22]? 84th percentile, zspec, p(z) dist (z_spec84) (2)	[ucd=stat.max;src.redshift]
+#Column	q_zspec	(I1)	[0/3] Redshift quality flag (3=secure) (flag_zspec_qual) (2)	[ucd=meta.code.qual;src.redshift]
+#Column	spFl	(I1)	[0/1] Spectrum flag (flag_successful_spectrum) (3)	[ucd=meta.code]
+#Column	bkgFl	(I1)	[0/1] Local background subtraction flag (flag_potential_local_background_issue) (4)	[ucd=meta.code]
+#Column	elFl	(I1)	[0/1]? Feature flag, 2+ emission lines (flag_emission_lines) (5)	[ucd=meta.code]
+#Column	bkelFl	(I1)	[0/1]? Feature flag, break+emission line (flag_line_and_break) (5)	[ucd=meta.code]
+#Column	bkabsFl	(I1)	[0/1]? Feature flag, break+absorption (flag_break_strong_abs_features_only) (5)	[ucd=meta.code]
+#Column	bkFl	(I1)	[0/1]? Feature flag, break only (flag_break_only) (5)	[ucd=meta.code]
+#Column	bumpFl	(I1)	[0/1]? Feature flag, stellar bump only (flag_stellar_bump_only) (5)	[ucd=meta.code]
+#Column	zbestMeth	(a16)	Fit method for best-fit redshift (method_best_zfit)	[ucd=meta.note]
+#Column	zerrMeth	(a16)	Fit method for redshift uncertainties/percentiles (method_zuncert)	[ucd=meta.note]
+#Column	Texp	(F4.1)	[0/16.7] Total exposure time (texp_tot)	[ucd=time.duration;obs.exposure]
+#Column	masks	(A9)	List of masks on which each object was included	[ucd=meta.id;obs]
+#Column	DR3	(I5)	[10065/67255]? Closest match UNCOVER DR3 ID (id_DR3) (6)	[ucd=meta.id.cross]
+#Column	sepDR3	(F6.3)	[0/0.24]? Separation of UNCOVER DR3 and MSA (sep_DR3) (6)	[ucd=pos.angDistance]
+#Column	DR2	(I3)	Display data from Weaver+ 2024, J/ApJS/270/7 and Wang+ 2024, J/ApJS/270/12 within 0.24"	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_19840058
+#Name: J/ApJ/984/58
+#Title: Stellar parameters from XP and RVS spectra (Huson+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/984/58	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/984/58	    IVOID of underlying data collection
+#INFO	creator=Huson D.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...984...58H	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/984/58	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-yr-1t	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_984_58_table1:
+#Name: J/ApJ/984/58/table1
+#Title: Stellar Parameters Derived from XP Spectra
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 unique identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	logTeff	(F6.3)	log effective temperature	[ucd=phys.temperature.effective]
+#Column	e_logTeff	(F6.3)	Uncertainty in logTeff	[ucd=stat.error;phys.temperature.effective]
+#Column	log(g)	(F5.2)	log surface gravity	[ucd=phys.gravity]
+#Column	e_log(g)	(F5.2)	Uncertainty in log(g)	[ucd=stat.error]
+#Column	[Fe/H]	(F5.2)	Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F5.2)	Uncertainty in [Fe/H]	[ucd=stat.error;phys.abund.Fe]
+_r	GaiaDR3	RAJ2000	DEJ2000	logTeff	e_logTeff	log(g)	e_log(g)	[Fe/H]	e_[Fe/H]
+arcsec	 	deg	deg	[K]	[K]	[cm/s2]	[cm/s2]	[Sun]	[Sun]
+------	-------------------	----------	----------	------	------	-----	-----	-----	-----
+ 0.140	2543287600409224192	009.796681	+00.294200	 3.516	 0.001	 4.81	 0.01	-0.02	 0.00
+
+#Table	J_ApJ_984_58_table2:
+#Name: J/ApJ/984/58/table2
+#Title: Stellar Parameters Derived from RVS Spectra
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 unique identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right Ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	logTeff	(F6.3)	log effective temperature	[ucd=phys.temperature.effective]
+#Column	e_logTeff	(F6.3)	Uncertainty in logTeff	[ucd=stat.error;phys.temperature.effective]
+#Column	log(g)	(F5.2)	log surface gravity	[ucd=phys.gravity]
+#Column	e_log(g)	(F5.2)	Uncertainty in log(g)	[ucd=stat.error]
+#Column	[Fe/H]	(F5.2)	Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F5.2)	Uncertainty in [Fe/H]	[ucd=stat.error;phys.abund.Fe]
+
+#RESOURCE=yCat_19860080
+#Name: J/ApJ/986/80
+#Title: NGC 2808 astro-photometric catalog (Griggio+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/986/80	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/986/80	    IVOID of underlying data collection
+#INFO	creator=Griggio M.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...986...80G	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/986/80	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-yt-2g	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	J_ApJ_986_80_ngc2808:
+#Name: J/ApJ/986/80/ngc2808
+#Title: Astrometric catalog
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	RA_ICRS	(F15.11)	Right ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	pmRA	(F8.3)	Proper motion along right ascension (1)	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F8.3)	Error on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F8.3)	Proper motion along declination (1)	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F8.3)	Error on pmDE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	cx	(F7.3)	chi2 of the pmRA fit	[ucd=stat.fit.chi2]
+#Column	cy	(F7.3)	chi2 of the pmDE fit	[ucd=stat.fit.chi2]
+#Column	ls	(I2)	Number of epochs where the source was measured	[ucd=meta.number]
+#Column	u	(I2)	Number of epochs used in the fit	[ucd=meta.number]
+#Column	dt	(F6.3)	Temporal baseline of the data used in the fit	[ucd=time.interval]
+#Column	good	(I1)	Flag equal to one if the source passed our cuts, zero otherwise	[ucd=meta.code]
+#Column	popID	(I1)	[0/3] Population tagging (1 = bMS, 2 = mMS, 3 = rMS)	[ucd=src.sample]
+#Column	goodHRC	(I1)	[0/1] Flag equal to one if the source passed our cuts, zero otherwise (only applies to stars measured in HRC data)	[ucd=meta.code]
+#Column	nStar	(I6)	Star number	[ucd=meta.id;meta.main]
+#Column	_RA.icrs	(F15.11)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F15.11)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_19830002
+#Name: J/ApJ/983/2
+#Title: Blue blobs and Jellyfish galaxies catalog (Dey+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/983/2	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/983/2	    IVOID of underlying data collection
+#INFO	creator=Dey S.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...983....2D	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/983/2	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.19830002	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-08-11	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_983_2_table1:
+#Name: J/ApJ/983/2/table1
+#Title: All Rank 1 and Rank 2 Blue Blobs Found in the Virgo Cluster
+#Column	_r	(F4.1)	Distance from center (00 39 11.2+00 17 39)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A11)	Name of the blue blob, BCHHMM+DDMM	[ucd=meta.id;meta.main]
+#Column	Note	(A3)	Note (1)	[ucd=meta.note]
+#Column	BCName	(a6)	Short BC name for easier reference within the paper	[ucd=meta.id]
+#Column	OName	(A11)	Name within a major catalog	[ucd=meta.id]
+#Column	Rank	(I1)	[1/2] Rank of the blue blob	[ucd=meta.code.qual]
+#Column	RAJ2000	(A10)	Right Ascension (J2000) of blue blob	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Declination (J2000) of blue blob	[ucd=pos.eq.dec;meta.main]
+#Column	imag	(F5.2)	Apparent magnitude in i band	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F5.2)	Uncertainty of apparent magnitude in i band	[ucd=stat.error;phot.mag]
+#Column	gmag	(F5.2)	Apparent magnitude in g band	[ucd=phot.mag;em.opt.B]
+#Column	e_gmag	(F5.2)	Uncertainty of apparent magnitude in g band	[ucd=stat.error;phot.mag]
+#Column	NUVmag	(F5.2)	? Apparent magnitude in NUV band	[ucd=phot.mag;em.UV]
+#Column	e_NUVmag	(F5.2)	? Uncertainty of apparent magnitude in NUV band	[ucd=stat.error;phot.mag]
+#Column	logMstar	(F5.2)	Blue blob stellar mass	[ucd=phys.mass]
+#Column	e_logMstar	(F5.2)	Uncertainty of blue blob stellar mass	[ucd=stat.error]
+#Column	logSFRNUV	(F5.2)	? Blue blob NUV star formation rate	[ucd=phys.SFR]
+#Column	e_logSFRNUV	(F5.2)	? Uncertainty of blue blob NUV star formation rate	[ucd=stat.error]
+#Column	l_logMHI	(A1)	[<] Lower limit flag on blue blob HI mass	[ucd=meta.code.error]
+#Column	logMHI	(F5.2)	Blue blob HI mass	[ucd=phys.mass]
+#Column	HRV-HI	(I4)	? Blue blob HI velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	HRV-Ha	(I4)	? blob Halpha velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	n_HRV-Ha	(A5)	[No_Ha] No_Ha for No H{alpha}	[ucd=meta.note]
+#Column	[O/H]	(F5.2)	? Blue blob metallicity	[ucd=phys.abund]
+#Column	e_[O/H]	(F5.2)	? Uncertainty in blue blob metallicity	[ucd=stat.error;phys.abund]
+#Column	BibCode	(A19)	Papers referenced bibcode	[ucd=meta.bib.bibcode]
+#Table	J_ApJ_983_2_table2:
+#Name: J/ApJ/983/2/table2
+#Title: All Jellyfish Candidates Found in the Main Virgo Cluster through the Citizen Science Search
+#Column	_r	(F4.1)	Distance from center (00 39 11+00 17 39)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A11)	Jellyfish candidate name, BCHHMM+DDMM	[ucd=meta.id;meta.main]
+#Column	AGC	(I6)	? UGC/AGC identifier	[ucd=meta.id]
+#Column	OName	(a11)	Name in a major catalog	[ucd=meta.id]
+#Column	RAJ2000	(A8)	Right Ascension (J2000) of Jellyfish candidate	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Declination (J2000) of Jellyfish candidate	[ucd=pos.eq.dec;meta.main]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_19820013
+#Name: J/ApJ/982/13
+#Title: Abundances of 17000 M dwarfs in SDSS-V (Behmard+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/982/13	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/982/13	    IVOID of underlying data collection
+#INFO	creator=Behmard A.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...982...13B	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/982/13	    Dataset landing page
+#INFO	publication_date=2026-08-05	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	J2000_2016.000:	eq_FK5 J2000
+#Table	J_ApJ_982_13_table2:
+#Name: J/ApJ/982/13/table2
+#Title: M Dwarf Test Set Properties
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier (1)	[ucd=meta.id;meta.main]
+#Column	SDSS	(I9)	SDSS identifier (1)	[ucd=meta.id]
+#Column	Teff	(I4)	Effective temperature (1)	[ucd=phys.temperature.effective]
+#Column	[Fe/H]	(F5.2)	Log Fe/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[Mg/H]	(F5.2)	Log Mg/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[Al/H]	(F5.2)	Log Al/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[Si/H]	(F5.2)	Log Si/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[C/H]	(F5.2)	Log C/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[O/H]	(F5.2)	Log O/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[Ca/H]	(F5.2)	Log Ca/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[Ti/H]	(F5.2)	Log Ti/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[Cr/H]	(F5.2)	Log Cr/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[N/H]	(F5.2)	Log N/H abundance ratio (1)	[ucd=phys.abund]
+#Column	[Ni/H]	(F5.2)	Log Ni/H abundance ratio (1)	[ucd=phys.abund]
+#Column	Chi2	(I5)	Flux model spectral fit {chi}^2^ value	[ucd=phot.flux.density;meta.modelled]
+#Column	TempAgree	(A5)	[True/False ] Photometric & Cannon-inferred Teff agree to within 2{sigma}	[ucd=meta.code]
+#Column	e_Teff	(F4.1)	Uncertainty in Teff (2)	[ucd=stat.error;phys.temperature.effective]
+#Column	e_[Fe/H]	(F5.2)	Uncertainty in [Fe/H] (2)	[ucd=stat.error;phys.abund.Fe]
+#Column	e_[Mg/H]	(F5.2)	Uncertainty in [Mg/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[Al/H]	(F5.2)	Uncertainty in [Al/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[Si/H]	(F5.2)	Uncertainty in [Si/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[C/H]	(F5.2)	Uncertainty in [C/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[O/H]	(F5.2)	Uncertainty in [O/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[Ca/H]	(F5.2)	Uncertainty in [Ca/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[Ti/H]	(F5.2)	Uncertainty in [Ti/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[Cr/H]	(F5.2)	Uncertainty in [Cr/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[N/H]	(F5.2)	Uncertainty in [N/H] (2)	[ucd=stat.error;phys.abund]
+#Column	e_[Ni/H]	(F5.2)	Uncertainty in [Ni/H] (2)	[ucd=stat.error;phys.abund]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]

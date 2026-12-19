@@ -1,0 +1,884 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-19T13:44:06 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-19T13:44:06	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAcA%2F7%2A&-c=009.79672+%2B00.29420&-c.rs=10&-out.max=20&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=89	
+#  89 catalogues with potential matches were examined.
+#
+#INFO	-c=009.796720+00.294200,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_120720113
+#Name: J/AcA/72/113
+#Title: Orbit and mass for 22 visual binaries (Ling+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/aca/72/113	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/72/113	    IVOID of underlying data collection
+#INFO	creator=Ling J.F.	    First author or institution
+#INFO	cites=bibcode:2022AcA....72..113L	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/72/113	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120720113	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-06-18	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_72_113_table1:
+#Name: J/AcA/72/113/table1
+#Title: Orbital elements
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	WDS	(A10)	WDS name (HHMMm+DDMM)	[ucd=meta.id;meta.main]
+#Column	Name	(a12)	Discoverer's designation	[ucd=meta.id]
+#Column	Per	(F8.3)	Period	[ucd=time.period]
+#Column	T	(F7.2)	Time of minimum	[ucd=time.epoch]
+#Column	e	(F6.3)	Ellipticity	[ucd=src.ellipticity]
+#Column	a	(F6.3)	Semi-major axis	[ucd=phys.angSize.smajAxis;src.orbital]
+#Column	i	(F5.1)	inclination	[ucd=src.orbital.inclination]
+#Column	OMEGA	(F5.1)	Longitude of ascending node	[ucd=src.orbital.node]
+#Column	omega	(F5.1)	Argument of periastron	[ucd=src.orbital.periastron]
+#Column	Prec	(F7.4)	Precession correction used to refer position angles to the 2000.0 equinox	[ucd=pos.precess]
+#Column	e_Per	(F7.3)	? Error on Per	[ucd=stat.error]
+#Column	e_T	(F5.2)	? Errro on T	[ucd=stat.error]
+#Column	e_e	(F6.3)	? Error on e	[ucd=stat.error]
+#Column	e_a	(F6.3)	? Errro on a	[ucd=stat.error]
+#Column	e_i	(F4.1)	? Errro on i	[ucd=stat.error]
+#Column	e_OMEGA	(F4.1)	? Error on OMEGA	[ucd=stat.error]
+#Column	e_omega	(F4.1)	? Errro on omega	[ucd=stat.error]
+#Column	Lobs	(F8.3)	Date of last observation made by the PISCO group used in the solution	[ucd=time.epoch]
+#Column	wds	(A3)	Display the WDS data	[ucd=meta.ref.url]
+#Column	SimbadName	(A10)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_120720077
+#Name: J/AcA/72/77
+#Title: Variable star population in NGC 6791 (Sanjayan+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/aca/72/77	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/72/77	    IVOID of underlying data collection
+#INFO	creator=Sanjayan S.	    First author or institution
+#INFO	cites=bibcode:2022AcA....72...77S	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/72/77	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120720077	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_72_77_table1:
+#Name: J/AcA/72/77/table1
+#Title: List of binary stars that are cluster members
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A1)	[eaco] Type (G1)	[ucd=meta.code]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a6)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Porb	(F12.9)	Orbital period	[ucd=time.period]
+#Column	e_Porb	(F12.9)	? Orbital period error	[ucd=stat.error]
+#Column	T0	(F13.5)	? Time of minimum brightness (BJD)	[ucd=time.epoch]
+#Column	e_T0	(F8.5)	? Time of minimum brightness error	[ucd=stat.error]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	CMD	(a11)	Position in the CMD (G3)	[ucd=meta.code]
+#Column	HRD	(a10)	Position in the Teff, logg diagram (G3)	[ucd=meta.code]
+#Column	Teff	(I5)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I4)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F7.2)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F5.2)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positions from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_77_table2:
+#Name: J/AcA/72/77/table2
+#Title: List of cluster members showing pulsations
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A1)	[1234] Type (G1)	[ucd=meta.code]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a8)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	CMD	(A3)	Position in the CMD (G3)	[ucd=meta.code]
+#Column	HRD	(A3)	Position in the Teff, logg diagram (G3)	[ucd=meta.code]
+#Column	Teff	(I5)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F7.3)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positions from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_77_table3:
+#Name: J/AcA/72/77/table3
+#Title: List of cluster members showing rotational variability
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	? KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(A3)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Porb	(F5.2)	Orbital period	[ucd=time.period]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	CMD	(A3)	Position in the CMD (G3)	[ucd=meta.code]
+#Column	HRD	(a6)	Position in the Teff, logg diagram (G3)	[ucd=meta.code]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F7.2)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F5.2)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positions from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_77_table4:
+#Name: J/AcA/72/77/table4
+#Title: List of cluster members with unclassified variability
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	KIC	(I7)	KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(A2)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Per	(F5.2)	Period	[ucd=time.period]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	CMD	(A3)	Position in the CMD (G3)	[ucd=meta.code]
+#Column	_RA	(F9.5)	Positions from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_77_table5:
+#Name: J/AcA/72/77/table5
+#Title: List of binary stars that are not cluster members
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A1)	[eaco] Type (G1)	[ucd=meta.code]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*i] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	? KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a7)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Porb	(F13.9)	Orbital period	[ucd=time.period]
+#Column	e_Porb	(F12.9)	? Orbital period error	[ucd=stat.error]
+#Column	T0	(F13.5)	? Time of minimum brightness	[ucd=time.epoch]
+#Column	e_T0	(F8.5)	? Time of minimum brightness error	[ucd=stat.error]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F6.2)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F5.2)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positions from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_77_table6:
+#Name: J/AcA/72/77/table6
+#Title: List of pulsators that are not cluster members
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A1)	[123456] Type (G1)	[ucd=meta.code]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a7)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F8.3)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F7.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positions from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_77_table7:
+#Name: J/AcA/72/77/table7
+#Title: List of rotational variables that are not cluster members
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*iI] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	? KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a7)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Per	(F6.3)	Period	[ucd=time.period]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F8.3)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F5.2)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positions from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_77_table8:
+#Name: J/AcA/72/77/table8
+#Title: List of unclassified variables that are not cluster members
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*i] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(A2)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Per	(F5.2)	Period	[ucd=time.period]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I2)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F6.2)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F5.2)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F5.2)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F5.2)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positions from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_77_table9:
+#Name: J/AcA/72/77/table9
+#Title: List of equatorial coordinates that are associated with superstamp pixels showing signal in their amplitude spectra
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	New	(A1)	[*] * for new variable	[ucd=meta.code]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Per	(F5.2)	Period	[ucd=time.period]
+#Column	Type	(A10)	Type	[ucd=meta.code]
+#Column	Note	(A1)	[*] Note (1)	[ucd=meta.note]
+
+#RESOURCE=yCat_120720267
+#Name: J/AcA/72/267
+#Title: Variable star population in NGC 6819 (Sanjayan+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/aca/72/267	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/72/267	    IVOID of underlying data collection
+#INFO	creator=Sanjayan S.	    First author or institution
+#INFO	cites=bibcode:2022AcA....72..267S	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/72/267	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120720267	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_72_267_table1:
+#Name: J/AcA/72/267/table1
+#Title: List of binary stars that are cluster members
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A1)	[eaco] Type (G1)	[ucd=meta.code]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a6)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Porb	(F13.9)	Orbital period	[ucd=time.period]
+#Column	e_Porb	(F12.9)	? Orbital period error	[ucd=stat.error]
+#Column	n_Porb	(A1)	[e] Note on Porb (G5)	[ucd=meta.note]
+#Column	T0	(F14.6)	? Time of minimum brightness (BJD)	[ucd=time.epoch]
+#Column	e_T0	(F9.6)	? Time of minimum brightness error	[ucd=stat.error]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	CMD	(A2)	Position in the CMD (G3)	[ucd=meta.code]
+#Column	HRD	(A2)	Position in the Teff, logg diagram (G3)	[ucd=meta.code]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(I2)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(I2)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positinos from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_267_table2:
+#Name: J/AcA/72/267/table2
+#Title: List of cluster members showing pulsations
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A1)	[1245] Type (G1)	[ucd=meta.code]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a6)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	CMD	(A3)	Position in the CMD (G3)	[ucd=meta.code]
+#Column	HRD	(A3)	Position in the Teff, logg diagram (G3)	[ucd=meta.code]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I2)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F5.2)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F5.2)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F8.4)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F7.4)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positinos from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_267_table3:
+#Name: J/AcA/72/267/table3
+#Title: List of cluster members showing rotational variability
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	? KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a7)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Per	(F7.4)	Period	[ucd=time.period]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	CMD	(A4)	Position in the CMD (G3)	[ucd=meta.code]
+#Column	HRD	(A3)	Position in the Teff, logg diagram (G3)	[ucd=meta.code]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F5.2)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F5.2)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F7.3)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positinos from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_267_table4:
+#Name: J/AcA/72/267/table4
+#Title: List of cluster members with unclassified variability
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	? KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a7)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Per	(F7.4)	Period	[ucd=time.period]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	CMD	(A4)	Position in the CMD (G3)	[ucd=meta.code]
+#Column	HRD	(A3)	Position in the Teff, logg diagram (G3)	[ucd=meta.code]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F5.2)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F5.2)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F7.3)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positinos from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_267_table5:
+#Name: J/AcA/72/267/table5
+#Title: List of binary stars in the field that are not cluster members or no memberships derived
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A1)	[eaco] Type (G1)	[ucd=meta.code]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*I] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	? KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a5)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Porb	(F13.9)	? Orbital period	[ucd=time.period]
+#Column	e_Porb	(F12.9)	? Orbital period error	[ucd=stat.error]
+#Column	n_Porb	(A1)	[es] Note on Porb (G5)	[ucd=meta.note]
+#Column	T0	(F14.6)	? Time of minimum brightness	[ucd=time.epoch]
+#Column	e_T0	(F9.6)	? Time of minimum brightness error	[ucd=stat.error]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	Teff	(I5)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(I3)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(I2)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F5.2)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F5.2)	? Metallicity	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positinos from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_267_table6:
+#Name: J/AcA/72/267/table6
+#Title: List of pulsators in the field that are not cluster members or no memberships derived
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A1)	[123456] Type (G1)	[ucd=meta.code]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(a7)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F8.4)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F7.4)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F7.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positinos from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_267_table7:
+#Name: J/AcA/72/267/table7
+#Title: List of rotational variables that are not cluster members or no memberships derived
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*iI] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	? KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(A3)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Per	(F7.4)	Period	[ucd=time.period]
+#Column	Gmag	(F6.3)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F6.3)	? Surface gravity error	[ucd=stat.error]
+#Column	RV	(F7.3)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F6.3)	? Radial velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	? Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F6.3)	? Metallicity error	[ucd=stat.error;phys.abund.Fe]
+#Column	Ref	(A2)	Source of the spectra (G4)	[ucd=meta.bib]
+#Column	_RA	(F9.5)	Positinos from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_267_table8:
+#Name: J/AcA/72/267/table8
+#Title: List of unclassified variables that are not identified as cluster members in our analysis
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 identifier	[ucd=meta.id;meta.main]
+#Column	n_GaiaEDR3	(A1)	[*i] * for newly detected variables	[ucd=meta.note]
+#Column	KIC	(I7)	? KIC identifier	[ucd=meta.id]
+#Column	n_KIC	(A1)	Note on KIC (G2)	[ucd=meta.note]
+#Column	Per	(F7.4)	Period	[ucd=time.period]
+#Column	Gmag	(F6.3)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	_RA	(F9.5)	Positinos from Gaia EDR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from Gaia EDR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+#Table	J_AcA_72_267_table9:
+#Name: J/AcA/72/267/table9
+#Title: List of equatorial coordinates that are associated with the superstamp pixels showing signal in their amplitude spectra
+#Column	_r	(F6.3)	Distance from center (00 39 11.21+00 17 39.12)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	New	(A1)	[*] * for new variable	[ucd=meta.code]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Per	(F7.4)	Period	[ucd=time.period]
+#Column	Type	(a16)	Type	[ucd=meta.code]
+#Column	Note	(A1)	[*] Note (1)	[ucd=meta.note]
+
+#RESOURCE=yCat_120740241
+#Name: J/AcA/74/241
+#Title: OGLE-IV MC eclipsing and ellipsoidal binaries (Glowacki+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/aca/74/241	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/74/241	    IVOID of underlying data collection
+#INFO	creator=Glowacki M.	    First author or institution
+#INFO	cites=bibcode:2024AcA....74..241G	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/74/241	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bl-2a-7h	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_74_241_smcident:
+#Name: J/AcA/74/241/smcident
+#Title: Identification of SMC stars (27-Aug-2025 version)
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Star	(A18)	Star's ID, OGLE-LMC-ECL-NNNNN or OGLE-SMC-ECL-NNNNN	[ucd=meta.id;meta.main]
+#Column	Type	(A3)	Subtype (C - contact, NC - non-contact, CV - cataclysmic variable, ELL - ellipsoidal variable)	[ucd=src.class]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLE-IV	(A16)	OGLE-IV ID	[ucd=meta.id]
+#Column	OGLE-III	(A15)	OGLE-III ID	[ucd=meta.id]
+#Column	OGLE-II	(A15)	OGLE-II ID	[ucd=meta.id]
+#Column	OName	(a32)	Other designation	[ucd=meta.id]
+#Table	J_AcA_74_241_lmcident:
+#Name: J/AcA/74/241/lmcident
+#Title: Identification of LMC stars (27-Aug-2025 version)
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Star	(A18)	Star's ID, OGLE-LMC-ECL-NNNNN or OGLE-SMC-ECL-NNNNN	[ucd=meta.id;meta.main]
+#Column	Type	(A3)	Subtype (C - contact, NC - non-contact, CV - cataclysmic variable, ELL - ellipsoidal variable)	[ucd=src.class]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLE-IV	(A16)	OGLE-IV ID	[ucd=meta.id]
+#Column	OGLE-III	(A15)	OGLE-III ID	[ucd=meta.id]
+#Column	OGLE-II	(A15)	OGLE-II ID	[ucd=meta.id]
+#Column	OName	(a32)	Other designation	[ucd=meta.id]
+
+#RESOURCE=yCat_120730105
+#Name: J/AcA/73/105
+#Title: OGLE delta Scuti stars in LMC (Soszynski+, 2023)
+#INFO	ivoid=ivo://cds.vizier/j/aca/73/105	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/73/105	    IVOID of underlying data collection
+#INFO	creator=Soszynski I.	    First author or institution
+#INFO	cites=bibcode:2023AcA....73..105S	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2023	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/73/105	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bl-29-39	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_73_105_ident:
+#Name: J/AcA/73/105/ident
+#Title: Identification of stars (26 Aug 2025 version)
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Star	(A19)	Star's ID, OGLE-LMC-DSCT-NNNNN	[ucd=meta.id;meta.main]
+#Column	Type	(A10)	Type (singlemode, multimode)	[ucd=meta.code;src.var]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLE-IV	(A16)	OGLE-IV ID	[ucd=meta.id]
+#Column	OGLE-III	(A15)	OGLE-III ID	[ucd=meta.id]
+#Column	OGLE-II	(A16)	OGLE-II ID	[ucd=meta.id]
+#Column	OName	(a28)	Other designation (GCVS, OGLE-I, MACHO, ASAS-SN)	[ucd=meta.id]
+
+#RESOURCE=yCat_120740043
+#Name: J/AcA/74/43
+#Title: Nearby B-type stars phosphorus abundances (Takeda, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/aca/74/43	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/74/43	    IVOID of underlying data collection
+#INFO	creator=Takeda Y.	    First author or institution
+#INFO	cites=bibcode:2024AcA....74...43T	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/74/43	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bl-2a-1b	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	J2000_2000.000:	eq_FK5 J2000
+#Table	J_AcA_74_43_table1:
+#Name: J/AcA/74/43/table1
+#Title: Program stars and the results of the analysis
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000], at Epoch=J2000.0	[ucd=pos.angDistance]
+#Column	Samp	(A1)	[AB] Sample (1)	[ucd=src.sample]
+#Column	HD	(I6)	HD number	[ucd=meta.id;meta.main]
+#Column	HR	(I4)	HR number	[ucd=meta.id]
+#Column	OName	(a12)	Star name	[ucd=meta.id]
+#Column	SpType	(a12)	Spectral type	[ucd=src.spType]
+#Column	Teff	(I5)	Effective temperature (2)	[ucd=phys.temperature.effective]
+#Column	logg	(F5.2)	Surface gravity (2)	[ucd=phys.gravity]
+#Column	vesini	(I2)	Projected rotational velocity (3)	[ucd=phys.veloc.rotat]
+#Column	W6043	(F5.1)	? Equivalent width of PII 6043 line	[ucd=spect.line.eqWidth]
+#Column	AL	(F5.2)	? P abundance in LTE	[ucd=phys.abund]
+#Column	DELTA	(F5.2)	? Non-LTE correction	[ucd=arith.factor]
+#Column	AN	(F5.2)	? P abundance in non-LTE	[ucd=phys.abund]
+#Column	S/N	(I3)	Signal-to-noise ratio (4)	[ucd=stat.snr]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_120730127
+#Name: J/AcA/73/127
+#Title: OGLE-IV Galactic bulge fields transiting planets (Mroz+, 2023)
+#INFO	ivoid=ivo://cds.vizier/j/aca/73/127	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/73/127	    IVOID of underlying data collection
+#INFO	creator=Mroz M.	    First author or institution
+#INFO	cites=bibcode:2023AcA....73..127M	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2023	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/73/127	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bl-29-3z	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_73_127_table3:
+#Name: J/AcA/73/127/table3
+#Title: Observational parameters of systems with planetary candidates
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A12)	Name (OGLE-TR-NNNN)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Porb	(F11.8)	Orbital period of the companion	[ucd=time.period]
+#Column	Tc	(F10.5)	Time of conjunction (BJD-2450000, TDB)	[ucd=time.epoch]
+#Column	T14	(F7.4)	Total transit duration	[ucd=time.duration]
+#Column	delta	(F9.6)	Fractional transit depth	[ucd=phys.luminosity;arith.ratio]
+#Column	Imag	(F6.3)	Brightness in I-band	[ucd=phot.mag;em.opt.I]
+#Column	Vmag	(F6.3)	Brightness in V-band	[ucd=phot.mag;em.opt.V]
+#Column	SNR	(F5.2)	Signal-to-noise ratio	[ucd=stat.snr]
+#Column	Prob	(F5.2)	Probability that the transit is of planetary origin given the signal Pr(planet|signal)	[ucd=stat.snr;stat.probability]
+
+#RESOURCE=yCat_120730057
+#Name: J/AcA/73/57
+#Title: Search for Planets in Hot Jupiter Systems (Maciejewski+, 2023)
+#INFO	ivoid=ivo://cds.vizier/j/aca/73/57	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/73/57	    IVOID of underlying data collection
+#INFO	creator=Maciejewski G.	    First author or institution
+#INFO	cites=bibcode:2023AcA....73...57M	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2023	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/73/57	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bl-29-1s	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_73_57_table1:
+#Name: J/AcA/73/57/table1
+#Title: Observational properties of the systems of the sample
+#Column	_r	(F4.1)	Distance from center (00 39 11.2+00 17 39)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	LC	(A2)	Show the light curves	[ucd=meta.ref.url]
+#Column	System	(A8)	System name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A10)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Gmag	(F4.1)	Gaia DR3 G magnitude	[ucd=phot.mag;em.opt]
+#Column	Dist	(F5.1)	Distance calculated from the DR3 parallaxes with uncertainties from error propagation	[ucd=pos.distance]
+#Column	e_Dist	(F4.1)	Distance error	[ucd=stat.error]
+#Column	dtr	(F5.1)	Transit duration	[ucd=time.duration]
+#Column	E_dtr	(F4.1)	Transit duration error (upper value)	[ucd=stat.error;stat.max]
+#Column	e_dtr	(F4.1)	Transit duration error (lower value)	[ucd=stat.error]
+#Column	deltatr	(F5.2)	Transit depth refined in this study in parts per thousand of the normalized out-of-transit flux	[ucd=src.var.amplitude]
+#Column	E_deltatr	(F5.2)	Transit depth error (upper value)	[ucd=stat.error;stat.max]
+#Column	e_deltatr	(F5.2)	Transit depth error (lower value)	[ucd=stat.error]
+#Column	T5	(A1)	indicates out-of-transit monitoring runs in table 5	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_120740001
+#Name: J/AcA/74/1
+#Title: OGLE II-III-IV Galactic bulge rotating variables (Iwanek+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/aca/74/1	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/74/1	    IVOID of underlying data collection
+#INFO	creator=Iwanek P.	    First author or institution
+#INFO	cites=bibcode:2024AcA....74....1I	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/74/1	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bl-2a-1	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_74_1_ident:
+#Name: J/AcA/74/1/ident
+#Title: Identification of stars
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A19)	Star's ID, OGLE-BLG-ROT-NNNNNN	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000.0)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLE-IV	(A16)	OGLE-IV ID	[ucd=meta.id]
+#Column	OGLE-III	(A15)	OGLE-III ID	[ucd=meta.id]
+#Column	OGLE-II	(A16)	OGLE-II ID	[ucd=meta.id]
+#Column	OName	(a28)	Other designation (from VSX)	[ucd=meta.id]
+
+#RESOURCE=yCat_120710189
+#Name: J/AcA/71/189
+#Title: OGLE Galactic bulge and disk delta Scuti (Soszynski+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/aca/71/189	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/71/189	    IVOID of underlying data collection
+#INFO	creator=Soszynski I.	    First author or institution
+#INFO	cites=bibcode:2021AcA....71..189S	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/71/189	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bl-27-5x	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_71_189_ident:
+#Name: J/AcA/71/189/ident
+#Title: Identification of stars (15 Dec 2022 version)
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Star	(A19)	Star's ID (G1)	[ucd=meta.id;meta.main]
+#Column	Type	(A10)	Type (singlemode, multimode)	[ucd=meta.code;src.var]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLE-IV	(A16)	OGLE-IV ID	[ucd=meta.id]
+#Column	OGLE-III	(A15)	OGLE-III ID	[ucd=meta.id]
+#Column	OGLE-II	(A16)	OGLE-II ID	[ucd=meta.id]
+#Column	OName	(a28)	Other designation (GCVS, OGLE-I, MACHO, ASAS-SN)	[ucd=meta.id]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	J_AcA_71_189_table1:
+#Name: J/AcA/71/189/table1
+#Title: New delta Sct stars with additional eclipsing or ellipsoidal modulation
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Star	(A19)	Star's ID (G1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	<Imag>	(F6.3)	Intensity mean I-band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	Ppuls	(F11.8)	Pulsation period	[ucd=time.period]
+#Column	Porb	(F9.6)	Orbital period	[ucd=time.period]
+#Column	Bin	(A3)	[EA EB Ell] Binarity type (only in table1)	[ucd=meta.code]
+#Table	J_AcA_71_189_table2:
+#Name: J/AcA/71/189/table2
+#Title: delta Sct stars with additional long-term modulation
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Star	(A19)	Star's ID (G1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	<Imag>	(F6.3)	Intensity mean I-band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	Ppuls	(F11.8)	Pulsation period	[ucd=time.period]
+#Column	Porb	(F9.6)	Orbital period	[ucd=time.period]
+#Column	Bin	(A3)	[EA EB Ell] Binarity type (only in table1)	[ucd=meta.code]
+
+#RESOURCE=yCat_120730159
+#Name: J/AcA/73/159
+#Title: Search for planets in hot Jupiter systems (Maciejewski+, 2023)
+#INFO	ivoid=ivo://cds.vizier/j/aca/73/159	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/73/159	    IVOID of underlying data collection
+#INFO	creator=Maciejewski G.	    First author or institution
+#INFO	cites=bibcode:2023AcA....73..159M	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2023	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/73/159	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120730159	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_73_159_table1:
+#Name: J/AcA/73/159/table1
+#Title: Observational properties of the systems of the sample
+#Column	_r	(F5.2)	Distance from center (00 39 11.2+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	System	(A8)	System name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A10)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Gmag	(F5.2)	Gaia DR3 G magnitude	[ucd=phot.mag;em.opt]
+#Column	Dist	(F5.1)	Distance calculated from the DR3 parallaxes with uncertainties from error propagation	[ucd=pos.distance]
+#Column	e_Dist	(F4.1)	Distance error	[ucd=stat.error]
+#Column	dtr	(F5.1)	Transit duration	[ucd=time.duration]
+#Column	E_dtr	(F4.1)	Transit duration error (upper value)	[ucd=stat.error;stat.max]
+#Column	e_dtr	(F4.1)	Transit duration error (lower value)	[ucd=stat.error]
+#Column	deltatr	(F5.2)	Transit depth refined in this study in parts per thousand of the normalized out-of-transit flux	[ucd=src.var.amplitude]
+#Column	E_deltatr	(F5.2)	Transit depth error (upper value)	[ucd=stat.error;stat.max]
+#Column	e_deltatr	(F5.2)	Transit depth error (lower value)	[ucd=stat.error]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_120720001
+#Name: J/AcA/72/1
+#Title: Search for planets in hot Jupiter systems (Maciejewski, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/aca/72/1	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/72/1	    IVOID of underlying data collection
+#INFO	creator=Maciejewski G.	    First author or institution
+#INFO	cites=bibcode:2022AcA....72....1M	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/72/1	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120720001	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_72_1_table1:
+#Name: J/AcA/72/1/table1
+#Title: Observational properties of the systems of the sample
+#Column	_r	(F4.1)	Distance from center (00 39 11.2+00 17 39)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	System	(A8)	System name	[ucd=meta.id;pos.frame]
+#Column	RAJ2000	(A10)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Gmag	(F4.1)	Gaia DR2 G magnitude	[ucd=phot.mag;em.opt]
+#Column	Dist	(F5.1)	Distance calculated on DR2 parallaxes	[ucd=pos.distance]
+#Column	e_Dist	(F4.1)	Distance error	[ucd=stat.error]
+#Column	dtr	(F5.1)	Transit duration (refined in this study)	[ucd=time.duration]
+#Column	E_dtr	(F4.1)	Error on Transit duration (upper value)	[ucd=stat.error;stat.max]
+#Column	e_dtr	(F4.1)	Error on Transit duration (lower value)	[ucd=stat.error]
+#Column	deltatr	(F5.2)	Transit depth (refined in this study) in parts per thousand of normalized out-of-transit flux (ppth)	[ucd=phot.flux;arith.ratio]
+#Column	E_deltatr	(F5.2)	Error on Transit depth (upper value) in parts per thousand of normalized out-of-transit flux (ppth)	[ucd=stat.error;stat.max]
+#Column	e_deltatr	(F5.2)	Error on Transit depth (lower value) in parts per thousand of normalized out-of-transit flux (ppth)	[ucd=stat.error]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_120710001
+#Name: J/AcA/71/1
+#Title: OGLE wide-orbit exoplanets (Poleski+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/aca/71/1	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/71/1	    IVOID of underlying data collection
+#INFO	creator=Poleski R.	    First author or institution
+#INFO	cites=bibcode:2021AcA....71....1P	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/71/1	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120710001	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_71_1_fields:
+#Name: J/AcA/71/1/fields
+#Title: Information on fields studied
+#Column	_r	(F4.1)	Distance from center (00 39 11.2+00 17 39)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A6)	Name of the field (BLGNNN)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A10)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLEphase	(A1)	[3/4] OGLE phase: 3 or 4	[ucd=time.phase]
+#Column	DeltaTime	(F7.2)	Total time of observations	[ucd=time.interval]
+#Column	Nepochs	(I5)	Number of epochs	[ucd=meta.number]
+#Column	MedianDT	(F7.4)	Median time difference between consecutive epochs	[ucd=time.epoch;stat.median]
+#Table	J_AcA_71_1_events:
+#Name: J/AcA/71/1/events
+#Title: List of microlensing events analyzed
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A16)	Event name (BLGNNN_N_NNNNNN)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLEphase	(I1)	Phase of OGLE project: 3 or 4	[ucd=time.phase]
+#Column	EWSid	(a18)	ID on EWS website or "-" if not announced there (OGLE-YYYY-BLG-NNN)	[ucd=meta.id]
+#Column	Nepochs	(I5)	Number of epochs	[ucd=meta.number]
+#Column	chi2dof	(F8.5)	Chi^2^ per number of degrees of freedom	[ucd=meta.number]
+#Column	t0	(F13.5)	HJD of minimum separation	[ucd=time.epoch]
+#Column	u0	(F9.6)	Impact parameter relative to theta_E	[ucd=src.impactParam]
+#Column	tE	(F10.6)	Einstein ring crossing time	[ucd=time.epoch]
+#Column	piEN	(F8.5)	North component of microlensing parallax	[ucd=pos.parallax]
+#Column	piEE	(F8.5)	East component of microlensing parallax	[ucd=pos.parallax]
+#Column	t0par	(I7)	HJD of parameter reference epoch	[ucd=time.epoch]
+#Column	Ibase	(F6.3)	? Baseline brightness in I band	[ucd=phot.mag;em.opt.I]
+#Column	Isource	(F6.3)	? Source brightness in I band	[ucd=phot.mag;em.opt.I]
+#Column	IRC	(F6.3)	? Red clump brightness in I band	[ucd=phot.mag;em.opt.I]
+#Column	f_IRC	(A1)	[Nf-] Flag for IRC (1)	[ucd=meta.code]
+#Column	rho	(F9.6)	Source radius relative to theta_E	[ucd=phys.angSize;src]
+#Column	e_rho	(F9.6)	Error on rho (lower value)	[ucd=stat.error]
+#Column	E_rho	(F9.6)	Error on rho (upper value)	[ucd=stat.error;stat.max]
+#Column	f_rho	(A1)	[mf-] Flag for rho (2)	[ucd=meta.code]
+
+#RESOURCE=yCat_120700101
+#Name: J/AcA/70/101
+#Title: OGLE IV Galactic Cepheids (Soszynski+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/aca/70/101	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/70/101	    IVOID of underlying data collection
+#INFO	creator=Soszynski I.	    First author or institution
+#INFO	cites=bibcode:2020AcA....70..101S	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/70/101	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120700101	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_70_101_ident:
+#Name: J/AcA/70/101/ident
+#Title: Identification of stars (Galactic bulge and disk fields) (20 Aug 2022 version)
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Star	(A19)	Star's ID (G1)	[ucd=meta.id;meta.main]
+#Column	Mode	(a8)	Subtype or pulsation mode (G2)	[ucd=meta.code;src.var]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000.0)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLE-IV	(a16)	OGLE-IV ID	[ucd=meta.id]
+#Column	OGLE-III	(A15)	OGLE-III ID	[ucd=meta.id]
+#Column	OGLE-II	(A15)	OGLE-II ID	[ucd=meta.id]
+#Column	OName	(a24)	Other designation (from VSX)	[ucd=meta.id]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_120720245
+#Name: J/AcA/72/245
+#Title: OGLE delta Scuti stars in SMC (Soszynski+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/aca/72/245	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/72/245	    IVOID of underlying data collection
+#INFO	creator=Soszynski I.	    First author or institution
+#INFO	cites=bibcode:2022AcA....72..245S	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/72/245	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120720245	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_72_245_ident:
+#Name: J/AcA/72/245/ident
+#Title: Identification of stars (10 Jan 2023 version)
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Star	(A18)	Star's ID, OGLE-SMC-DSCT-NNNN	[ucd=meta.id;meta.main]
+#Column	Type	(A10)	Type (singlemode, multimode)	[ucd=meta.code;src.var]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	OGLE-IV	(A16)	OGLE-IV ID	[ucd=meta.id]
+#Column	OGLE-III	(A15)	OGLE-III ID	[ucd=meta.id]
+#Column	OGLE-II	(a16)	OGLE-II ID	[ucd=meta.id]
+#Column	OName	(a28)	Other designation (GCVS, OGLE-I, MACHO, ASAS-SN)	[ucd=meta.id]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_120700291
+#Name: J/AcA/70/291
+#Title: New GC 3201 variable stars in NGC 3201 (Rozyczka+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/aca/70/291	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aca/70/291	    IVOID of underlying data collection
+#INFO	creator=Rozyczka M.	    First author or institution
+#INFO	cites=bibcode:2020AcA....70..291R	    Article or Data origin sources
+#INFO	journal=AcA	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AcA/70/291	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.120700291	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-25	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AcA_70_291_table1:
+#Name: J/AcA/70/291/table1
+#Title: Basic data of NGC 3201 variables discovered within the present survey
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Id	(A4)	Variable name (Vnnn or VNnn) (1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F9.5)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Vmag	(F6.3)	V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	B-V	(F6.3)	? B-V colour index	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	DV	(F5.2)	Amplitude in V band	[ucd=src.var.amplitude]
+#Column	Per	(F9.6)	Period	[ucd=time.period]
+#Column	Type	(a6)	Type (2)	[ucd=meta.code;src.var]
+#Column	Memb	(A1)	[YU] Menbership code (3)	[ucd=meta.code]

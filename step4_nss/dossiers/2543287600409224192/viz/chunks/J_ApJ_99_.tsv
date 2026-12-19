@@ -1,0 +1,348 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-19T13:44:04 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-19T13:44:05	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F99%2A&-c=009.79672+%2B00.29420&-c.rs=10&-out.max=20&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=20	
+#  20 catalogues with potential matches were examined.
+#
+#INFO	-c=009.796720+00.294200,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_19960069
+#Name: J/ApJ/996/69
+#Title: Open-cluster DA white dwarf IFMR sample (Miller+, 2026)
+#INFO	ivoid=ivo://cds.vizier/j/apj/996/69	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/996/69	    IVOID of underlying data collection
+#INFO	creator=Miller D.R.	    First author or institution
+#INFO	cites=bibcode:2026ApJ...996...69M	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2026	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/996/69	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-z4-25	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H:	ICRS
+#Table	J_ApJ_996_69_ifmr_wds:
+#Name: J/ApJ/996/69/ifmr_wds
+#Title: Spectroscopic and derived quantities for final DA white dwarf used in the IFMR analysis
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[ICRS]	[ucd=pos.angDistance]
+#Column	Name	(a16)	Identifier assigned in this work	[ucd=meta.id;meta.main]
+#Column	Namelit	(a25)	Literature identifier	[ucd=meta.id]
+#Column	Cluster	(a19)	Host cluster name	[ucd=meta.id.parent]
+#Column	RA_ICRS	(F10.6)	Right ascension (ICRS)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F10.6)	Declination (ICRS)	[ucd=pos.eq.dec;meta.main]
+#Column	rPos	(A7)	Source of the adopted coordinates	[ucd=meta.bib]
+#Column	GaiaDR3	(I19)	? Gaia DR3 source identifier	[ucd=meta.id]
+#Column	f_GaiaDR3	(A1)	[y/n] Gaia-supported membership flag (1)	[ucd=meta.code]
+#Column	logg	(F6.3)	log10(surface gravity in cm/s2)	[ucd=phys.gravity]
+#Column	E_logg	(F6.3)	Upper uncertainty in log_g	[ucd=stat.error;stat.max]
+#Column	e_logg	(F6.3)	Lower uncertainty in log_g	[ucd=stat.error]
+#Column	Teff	(I6)	Best-fit effective temperature	[ucd=phys.temperature.effective;meta.modelled]
+#Column	E_Teff	(I4)	Upper uncertainty in teff	[ucd=stat.error;stat.max]
+#Column	e_Teff	(I4)	Lower uncertainty in teff	[ucd=stat.error;phys.temperature.effective]
+#Column	rspec	(A10)	Source of the spectroscopy	[ucd=meta.bib]
+#Column	rfitsource	(a39)	Source of the atmospheric-parameter fit	[ucd=meta.bib]
+#Column	WDMass	(F6.3)	White dwarf mass	[ucd=phys.mass]
+#Column	E_WDMass	(F6.3)	Upper uncertainty in WDMass	[ucd=stat.error;stat.max]
+#Column	e_WDMass	(F6.3)	Lower uncertainty in WDMass	[ucd=stat.error]
+#Column	Tcool	(F8.3)	White dwarf cooling age	[ucd=time.age]
+#Column	E_Tcool	(F7.3)	Upper uncertainty in Tcool	[ucd=stat.error;stat.max]
+#Column	e_Tcool	(F7.3)	Lower uncertainty in Tcool	[ucd=stat.error]
+#Column	Rad	(I5)	White dwarf radius	[ucd=phys.size.radius]
+#Column	E_Rad	(I4)	Upper uncertainty in Rad	[ucd=stat.error;stat.max]
+#Column	e_Rad	(I4)	Lower uncertainty in Rad	[ucd=stat.error]
+#Column	ProgMass	(F6.3)	Progenitor mass	[ucd=phys.mass]
+#Column	E_ProgMass	(F6.3)	Upper uncertainty in prog_mass	[ucd=stat.error;stat.max]
+#Column	e_ProgMass	(F6.3)	Lower uncertainty in prog_mass	[ucd=stat.error]
+#Column	rSource	(A9)	Source of the derived parameters	[ucd=meta.bib]
+#Column	SimbadName	(a28)	Simbad column added by the CDS	[ucd=meta.id]
+#Table	J_ApJ_996_69_clusters:
+#Name: J/ApJ/996/69/clusters
+#Title: Adopted cluster parameters
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Cluster	(a19)	Cluster or association name	[ucd=meta.id;meta.main]
+#Column	AV	(F6.3)	? V-band extinction (1)	[ucd=phys.absorption]
+#Column	Z	(F7.4)	Metal mass fraction	[ucd=phys.abund.Z]
+#Column	Age	(I5)	Adopted cluster age	[ucd=time.age]
+#Column	E_Age	(I4)	Upper uncertainty in age	[ucd=stat.error;stat.max]
+#Column	e_Age	(I4)	Lower uncertainty in age	[ucd=stat.error;time.age]
+#Column	r_Age	(a19)	Source of the adopted isochrone fit	[ucd=meta.ref;pos.frame]
+#Column	SimbadName	(a18)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_19940008
+#Name: J/ApJ/994/8
+#Title: SpiderCat, Compact Binary Millisecond Pulsars (Koljonen+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/994/8	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/994/8	    IVOID of underlying data collection
+#INFO	creator=Koljonen K.I.I.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...994....8K	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/994/8	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-z2-8	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_994_8_table2:
+#Name: J/ApJ/994/8/table2
+#Title: Spider catalog
+#Column	_r	(F6.3)	Distance from center (00 39 11.212800+00 17 39.120000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(a21)	Source name (1)	[ucd=meta.id;meta.main]
+#Column	Type	(A3)	Spider Type (2)	[ucd=src.class]
+#Column	Subtype	(A2)	Spider subtype (3)	[ucd=src.class]
+#Column	RAJ2000	(A15)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A16)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Year	(I4)	Year of discovery (4)	[ucd=time.epoch]
+#Column	RefDisc	(I2)	Reference for the discovery publication, in refs.dat file	[ucd=meta.bib]
+#Column	P	(F19.16)	? Barycentric spin period of the pulsar	[ucd=time.period]
+#Column	Edot	(E8.1)	? Spin down luminosity	[ucd=phys.energy]
+#Column	Pb	(F19.15)	? Binary period of pulsar	[ucd=time.period]
+#Column	Mcmin	(F8.5)	? The minimum companion mass (5)	[ucd=phys.mass]
+#Column	RefDyn	(I2)	Reference for the dynamical parameters, in refs.dat file	[ucd=meta.bib]
+#Column	SimbadName	(a21)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_19930233
+#Name: J/ApJ/993/233
+#Title: Stellar and planetary param. of M-dwarf systems (Wanderley+ 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/993/233	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/993/233	    IVOID of underlying data collection
+#INFO	creator=Wanderley F.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...993..233W	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/993/233	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-z1-79	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_993_233_table1:
+#Name: J/ApJ/993/233/table1
+#Title: Stellar and Planetary Data
+#Column	_r	(F6.3)	Distance from center (  9.7967200 +0.2942000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F11.7)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F11.7)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	HostName	(a14)	Hostname identifier	[ucd=meta.id.parent]
+#Column	Dist	(F6.2)	Stellar distance (1)	[ucd=pos.distance]
+#Column	L*	(I3)	Stellar luminosity (10^-4 Lsun units)	[ucd=phys.luminosity]
+#Column	Teff	(F6.1)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	logg	(F5.2)	? Log of surface gravity	[ucd=phys.gravity]
+#Column	KsMAG	(F5.2)	Absolute Ks magnitude (2MASS)	[ucd=phys.magAbs]
+#Column	sR*	(F5.2)	? Stellar radius derived from APOGEE spectra	[ucd=phys.size.radius]
+#Column	cR*	(F5.2)	Stellar radius derived from MKs versus R* calibration	[ucd=phys.size.radius]
+#Column	Planet	(a16)	Exoplanet identifier	[ucd=meta.id;meta.main]
+#Column	dF	(F5.2)	? Transit depth	[ucd=src.var.amplitude]
+#Column	Rp	(F5.2)	? Planetary radius	[ucd=phys.angSize;src]
+#Column	Porb	(F5.2)	Planetary orbital period	[ucd=time.period]
+#Column	Sp	(F6.2)	? Planetary insolation, in Sgeo unit	[ucd=phot.flux;arith.ratio]
+#Column	Mp	(F5.2)	? Planetary mass	[ucd=phys.mass]
+#Column	rhop	(F5.2)	? Planetary density, in rhogeo unit	[ucd=src.density]
+#Column	r_Mp	(a139)	Bibcodes associated with the selected planetary mass measurements	[ucd=meta.ref;pos.frame]
+#Column	r_dF	(a99)	Bibcodes associated with the selected transit depth measurements	[ucd=meta.ref;pos.frame]
+#Column	SimbadName	(a16)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_19990244
+#Name: J/ApJ/999/244
+#Title: X-ray catalog and classification of 4FGL-DR4 UGSs (Neumann+ 2026)
+#INFO	ivoid=ivo://cds.vizier/j/apj/999/244	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/999/244	    IVOID of underlying data collection
+#INFO	creator=Neumann K.D.	    First author or institution
+#INFO	cites=bibcode:2026ApJ...999..244N	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2026	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/999/244	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-z7-7m	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-14	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_999_244_table9a:
+#Name: J/ApJ/999/244/table9a
+#Title: Targets with a single significant X-ray sources
+#Column	_r	(F2)	Distance from center (009.797+00.294)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F7.3)	Right ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F7.3)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	4FGL	(A13)	Target 4FGL identifier	[ucd=meta.id;meta.main]
+#Column	logFG	(F6.2)	Log {gamma}-ray 0.1-100GeV flux (erg/s/cm2) (1)	[ucd=phot.flux.density;em.gamma.hard]
+#Column	e_logFG	(F5.2)	Uncertainty in logFG (erg/s/cm2) (1)	[ucd=stat.error]
+#Column	PLIndex	(F6.3)	Gamma-ray photon index when fitting with PowerLaw (1)	[ucd=stat.fit.param]
+#Column	VIndex	(F7.3)	Year-to-year {gamma}-ray variability (1)	[ucd=src.var.index]
+#Column	PLECSigC	(F6.3)	Curvature significance of PLEC model (1)	[ucd=stat.fit.param]
+#Column	SGU	(I1)	Soft Galactic Unassociated source flag (1)	[ucd=meta.code]
+#Column	SwXF4-DR4	(A16)	Target SwXF4-DR4 identifier	[ucd=meta.id]
+#Column	SwUVF4-DR4	(A16)	Target SwUVF4-DR4 identifier	[ucd=meta.id]
+#Column	erad	(F5.2)	Positional XRT uncertainty	[ucd=stat.error;pos]
+#Column	Counts	(F6.1)	? Background subtracted X-ray counts of XRT source	[ucd=phot.count;em.X-ray]
+#Column	SNSOSTA	(F5.2)	SOSTA XRT Signal-to-Noise	[ucd=stat.snr]
+#Column	logFX	(F6.2)	Unabsorbed log X-ray 0.3-10keV flux (erg/s/cm2)	[ucd=phot.flux;em.X-ray]
+#Column	e_logFX	(F5.2)	Uncertainty in logFX (erg/s/cm2)	[ucd=stat.error]
+#Column	alphaX	(F5.2)	X-ray photon index	[ucd=stat.fit.param]
+#Column	e_alphaX	(F5.2)	Uncertainty in PhoInd	[ucd=stat.error]
+#Column	UVOT	(A2)	Swift-UVOT filter used for Vmag	[ucd=meta.code;instr.filter]
+#Column	f_UVOT	(A1)	Flag on UVOT (2)	[ucd=meta.code]
+#Column	Vmag	(F5.2)	? Apparent V band AB magnitude estimate (3)	[ucd=phot.mag;em.opt.V]
+#Column	l_Vmag	(A1)	[l] l for detection limiting V magnitude	[ucd=meta.code.error]
+#Column	e_Vmag	(F5.2)	? Uncertainty in Vmag (3)	[ucd=stat.error;phot.mag]
+#Column	vvmag	(F5.2)	? Apparent vv band (547nm) AB magnitude measurement (3)	[ucd=phot.mag;em.opt.V]
+#Column	l_vvmag	(A1)	[l] l for detection limiting vv magnitude	[ucd=meta.code.error]
+#Column	e_vvmag	(F5.2)	? Uncertainty in vvmag (3)	[ucd=stat.error;phot.mag]
+#Column	bbmag	(F5.2)	? Apparent bb band (439nm) AB magnitude measurement (3)	[ucd=phot.mag;em.opt.B]
+#Column	l_bbmag	(A1)	[l] l for detection limiting bb magnitude	[ucd=meta.code.error]
+#Column	e_bbmag	(F5.2)	? Uncertainty in bbmag (3)	[ucd=stat.error;phot.mag]
+#Column	uumag	(F5.2)	? Apparent uu band (347nm) AB magnitude measurement (3)	[ucd=phot.mag;em.opt.U]
+#Column	l_uumag	(A1)	[l] l for detection limiting uu magnitude	[ucd=meta.code.error]
+#Column	e_uumag	(F5.2)	? Uncertainty in uumag (3)	[ucd=stat.error;phot.mag]
+#Column	w1mag	(F5.2)	? Apparent w1 band (260nm) AB magnitude measurement (3)	[ucd=phot.mag;em.UV]
+#Column	l_w1mag	(A1)	[l] l for detection limiting w1 magnitude	[ucd=meta.code.error]
+#Column	e_w1mag	(F5.2)	? Uncertainty in w1mag (3)	[ucd=stat.error;phot.mag]
+#Column	m2mag	(F5.2)	? Apparent m2 (225nm) band AB magnitude measurement (3)	[ucd=phot.mag;em.UV]
+#Column	l_m2mag	(A1)	[l] l for detection limiting m2 magnitude	[ucd=meta.code.error]
+#Column	e_m2mag	(F5.2)	? Uncertainty in m2mag (3)	[ucd=stat.error;phot.mag]
+#Column	w2mag	(F5.2)	? Apparent w2 band (193nm) AB magnitude measurement (3)	[ucd=phot.mag;em.UV]
+#Column	l_w2mag	(A1)	[l] l for detection limiting w2 magnitude	[ucd=meta.code.error]
+#Column	e_w2mag	(F5.2)	? Uncertainty in w2mag (3)	[ucd=stat.error;phot.mag]
+#Column	Pbzr	(F7.4)	? NNC blazar probability	[ucd=stat.fit.goodness]
+#Column	Plim	(F7.4)	? Blazar probability limit, mV=30 (4)	[ucd=stat.fit.goodness]
+#Column	SwXF4-DR4K	(A16)	Target SwXF4-DR4 identifier (5)	[ucd=meta.id]
+#Column	PK21	(F7.4)	? Blazar probability (5)	[ucd=stat.fit.goodness]
+#Column	SIM-src	(a28)	Likely counterpart in SIMBAD	[ucd=meta.id.assoc]
+#Column	f_SIM-src	(A1)	Flag on SIM-src (6)	[ucd=meta.code]
+#Column	SIM-dist	(F5.2)	? Offset from SIMBAD counterpart	[ucd=pos.distance]
+#Column	SIM-type	(a22)	SIMBAD counterpart classification	[ucd=src.class]
+#Column	Rad-src	(a31)	Likely radio counterpart (7)	[ucd=meta.id.assoc]
+#Column	Rad-dist	(F5.2)	? Offset from radio counterpart	[ucd=pos.distance]
+#Column	FRad	(F7.2)	? Radio counterpart radio flux density (8)	[ucd=phot.flux.density;em.radio]
+#Column	Rloud	(I4)	Radio loudness parameter	[ucd=phot.flux;arith.ratio]
+#Column	l_Rloud	(I1)	[0/1] Radio loudness parameter lower limit flag (9)	[ucd=meta.code.error]
+#Table	J_ApJ_999_244_table9b:
+#Name: J/ApJ/999/244/table9b
+#Title: Targets with multiple significant X-ray sources
+#Column	_r	(F2)	Distance from center (009.797+00.294)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F7.3)	Right ascension in decimal degrees (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F7.3)	Declination in decimal degrees (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	4FGL	(A13)	Target 4FGL identifier	[ucd=meta.id;meta.main]
+#Column	logFG	(F6.2)	Log {gamma}-ray 0.1-100GeV flux (erg/s/cm2) (1)	[ucd=phot.flux.density;em.gamma.hard]
+#Column	e_logFG	(F5.2)	Uncertainty in logFG (erg/s/cm2) (1)	[ucd=stat.error]
+#Column	PLIndex	(F6.3)	Gamma-ray photon index when fitting with PowerLaw (1)	[ucd=stat.fit.param]
+#Column	VIndex	(F7.3)	Year-to-year {gamma}-ray variability (1)	[ucd=src.var.index]
+#Column	PLECSigC	(F6.3)	Curvature significance of PLEC model (1)	[ucd=stat.fit.param]
+#Column	SGU	(I1)	Soft Galactic Unassociated source flag (1)	[ucd=meta.code]
+#Column	SwXF4-DR4	(A16)	Target SwXF4-DR4 identifier	[ucd=meta.id]
+#Column	SwUVF4-DR4	(A16)	Target SwUVF4-DR4 identifier	[ucd=meta.id]
+#Column	erad	(F5.2)	Positional XRT uncertainty	[ucd=stat.error;pos]
+#Column	counts	(F5.1)	Background subtracted X-ray counts of XRT source	[ucd=phot.count;em.X-ray]
+#Column	SNSOSTA	(F5.2)	SOSTA XRT Signal-to-Noise	[ucd=stat.snr]
+#Column	logFX	(F6.2)	Unabsorbed log X-ray 0.3-10keV flux (erg/s/cm2)	[ucd=phot.flux;em.X-ray]
+#Column	e_logFX	(F5.2)	Uncertainty in logFX (erg/s/cm2)	[ucd=stat.error]
+#Column	alphaX	(F5.2)	X-ray photon index	[ucd=stat.fit.param]
+#Column	e_alphaX	(F5.2)	Uncertainty in PhoInd	[ucd=stat.error]
+#Column	UVOT	(A2)	Swift-UVOT filter used for Vmag	[ucd=meta.code;instr.filter]
+#Column	f_UVOT	(A1)	Flag on UVOT (2)	[ucd=meta.code]
+#Column	Vmag	(F5.2)	? Apparent V band AB magnitude estimate (3)	[ucd=phot.mag;em.opt.V]
+#Column	l_Vmag	(A1)	[l] l for detection limiting V magnitude	[ucd=meta.code.error]
+#Column	e_Vmag	(F5.2)	? Uncertainty in Vmag (3)	[ucd=stat.error;phot.mag]
+#Column	vvmag	(F5.2)	? Apparent vv band AB magnitude measurement (3)	[ucd=phot.mag;em.opt.V]
+#Column	l_vvmag	(A1)	[l] l for detection limiting vv magnitude	[ucd=meta.code.error]
+#Column	e_vvmag	(F5.2)	? Uncertainty in vvmag (3)	[ucd=stat.error;phot.mag]
+#Column	bbmag	(F5.2)	? Apparent bb band AB magnitude measurement (3)	[ucd=phot.mag;em.opt.B]
+#Column	l_bbmag	(A1)	[l] l for detection limiting bb magnitude	[ucd=meta.code.error]
+#Column	e_bbmag	(F5.2)	? Uncertainty in bbmag (3)	[ucd=stat.error;phot.mag]
+#Column	uumag	(F5.2)	? Apparent uu band AB magnitude measurement (3)	[ucd=phot.mag;em.opt.U]
+#Column	l_uumag	(A1)	[l] l for detection limiting uu magnitude	[ucd=meta.code.error]
+#Column	e_uumag	(F5.2)	? Uncertainty in uumag (3)	[ucd=stat.error;phot.mag]
+#Column	w1mag	(F5.2)	? Apparent w1 band AB magnitude measurement (3)	[ucd=phot.mag;em.UV]
+#Column	l_w1mag	(A1)	[l] l for detection limiting w1 magnitude	[ucd=meta.code.error]
+#Column	e_w1mag	(F5.2)	? Uncertainty in w1mag (3)	[ucd=stat.error;phot.mag]
+#Column	m2mag	(F5.2)	? Apparent m2 band AB magnitude measurement (3)	[ucd=phot.mag;em.UV]
+#Column	l_m2mag	(A1)	[l] l for detection limiting m2 magnitude	[ucd=meta.code.error]
+#Column	e_m2mag	(F5.2)	? Uncertainty in m2mag (3)	[ucd=stat.error;phot.mag]
+#Column	w2mag	(F5.2)	? Apparent w2 band AB magnitude measurement (3)	[ucd=phot.mag;em.UV]
+#Column	l_w2mag	(A1)	[l] l for detection limiting w2 magnitude	[ucd=meta.code.error]
+#Column	e_w2mag	(F5.2)	? Uncertainty in w2mag (3)	[ucd=stat.error;phot.mag]
+#Column	Pbzr	(F7.4)	? NNC blazar probability	[ucd=stat.fit.goodness]
+#Column	Plim	(F7.4)	? Blazar probability limit, mV=30 (4)	[ucd=stat.fit.goodness]
+#Column	SwXF4-DR4K	(A16)	Target SwXF4 identifier (5)	[ucd=meta.id]
+#Column	PK21	(F7.4)	? Blazar probability (5)	[ucd=stat.fit.goodness]
+#Column	SIM-src	(a28)	Likely counterpart in SIMBAD	[ucd=meta.id.assoc]
+#Column	f_SIM-src	(A1)	Flag on SIM-src (6)	[ucd=meta.code]
+#Column	SIM-dist	(F5.2)	? Offset from SIMBAD counterpart	[ucd=pos.distance]
+#Column	SIM-type	(a21)	SIMBAD counterpart classification	[ucd=src.class]
+#Column	Rad-src	(A31)	Likely radio counterpart (7)	[ucd=meta.id.assoc]
+#Column	Rad-dist	(F5.2)	? Offset from radio counterpart	[ucd=pos.distance]
+#Column	FRad	(F5.2)	? Radio counterpart radio flux density (8)	[ucd=phot.flux.density;em.radio]
+#Column	Rloud	(I4)	Radio loudness parameter	[ucd=phot.flux;arith.ratio]
+#Column	l_Rloud	(I1)	[0/1] Radio loudness parameter lower limit flag (9)	[ucd=meta.code.error]
+
+#RESOURCE=yCat_19920093
+#Name: J/ApJ/992/93
+#Title: Classifying cool dwarfs (Zhou+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/apj/992/93	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/992/93	    IVOID of underlying data collection
+#INFO	creator=Zhou T.	    First author or institution
+#INFO	cites=bibcode:2025ApJ...992...93Z	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/992/93	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/ba-z0-2x	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_992_93_table2:
+#Name: J/ApJ/992/93/table2
+#Title: SpeX Prism Library validation/testing sample
+#Column	_r	(F6.3)	Distance from center (009.796720000+00.294200000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	more	(A1)	indicates more SpType estimations	[ucd=meta.ref.url]
+#Column	Name	(a32)	Source identifier	[ucd=meta.id;meta.main]
+#Column	ShortName	(A10)	Short name (JMHHMM+DDMM)	[ucd=meta.id]
+#Column	RAJ2000	(F13.9)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F13.9)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	AName	(A19)	Designation (JHHMMSSss+DDMMSSs)	[ucd=meta.id]
+#Column	SpType	(a7)	Adopted NIR spectral type	[ucd=src.spType]
+#Column	Chi2	(F8.2)	Chi-square of spectral standard fit	[ucd=stat.fit.param;meta.modelled]
+#Column	DwarfType	(I2)	Dwarf type flag	[ucd=meta.code]
+#Column	SNR	(I4)	SpeX prism S/N	[ucd=stat.snr]
+#Column	SpTypeB06	(a7)	Spectral type from Burgasser et al. (2006ApJ...637.1067B, Cat. J/ApJ/637/1067)	[ucd=src.spType]
+#Column	SpTypeC18	(a7)	Spectral type from Cruz et al. (2018AJ....155...34C, Cat. J/AJ/155/34)	[ucd=src.spType]
+#Column	SpTypeK10	(a7)	Spectral type from Kirkpatrick et al. (2010ApJS..190..100K. Cat. J/ApJS/190/100)	[ucd=src.spType]
+#Column	SpTypeSimbad	(a10)	Spectral type from SIMBAD	[ucd=src.spType]
+#Column	r_SpType	(A19)	Bibcode for SpType	[ucd=meta.ref;pos.frame]
+#Column	Refs	(I3)	Reference code	[ucd=meta.ref;pos.frame]
+#Column	plx	(F7.3)	? Trigonometric parallax	[ucd=pos.parallax.trig]
+#Column	e_plx	(F6.3)	? Parallax uncertainty	[ucd=stat.error;pos.parallax]
+#Column	r_plx	(A19)	Bibcode for parallax	[ucd=meta.ref;pos.frame]
+#Column	Jmag	(F5.2)	? 2MASS J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F5.2)	? 2MASS H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Kmag	(F5.2)	? 2MASS Ks magnitude	[ucd=phot.mag;em.IR.K]
+#Column	JMAG	(F5.2)	? Absolute J magnitude from Jmag and plx	[ucd=phot.mag]
+#Column	SimbadName	(a32)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_19980307
+#Name: J/ApJ/998/307
+#Title: High-confidence Galactic RSGs (Zhang+, 2026)
+#INFO	ivoid=ivo://cds.vizier/j/apj/998/307	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/998/307	    IVOID of underlying data collection
+#INFO	creator=Zhang Z.	    First author or institution
+#INFO	cites=bibcode:2026ApJ...998..307Z	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2026	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/998/307	    Dataset landing page
+#INFO	publication_date=2026-10-09	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	J_ApJ_998_307_table3:
+#Name: J/ApJ/998/307/table3
+#Title: High-confidence Galactic RSG catalog
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 source identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F15.11)	Right ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	PRSG	(F7.4)	[0/1] Mean RSG-class probability (1)	[ucd=stat.fit.goodness]
+#Column	Dist	(F7.4)	Adopted heliocentric distance (2)	[ucd=pos.distance]
+#Column	X	(F9.5)	? Galactocentric X-coordinate (3)	[ucd=pos.cartesian.x;pos.galactocentric]
+#Column	Y	(F7.4)	? Galactocentric Y-coordinate (3)	[ucd=pos.cartesian.y;pos.galactocentric]
+#Column	Z	(F8.5)	? Galactocentric Z-coordinate (3)	[ucd=pos.cartesian.z;pos.galactocentric]

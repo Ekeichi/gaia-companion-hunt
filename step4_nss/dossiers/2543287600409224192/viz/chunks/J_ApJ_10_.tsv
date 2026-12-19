@@ -1,0 +1,230 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-19T13:44:05 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-19T13:44:06	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F10%2A&-c=009.79672+%2B00.29420&-c.rs=10&-out.max=20&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=11	
+#  11 catalogues with potential matches were examined.
+#
+#INFO	-c=009.796720+00.294200,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_2001003102
+#Name: J/ApJ/1004/220
+#Title: PNe using Gaia DR3 and O/H gradient (Cavichia+, 2026)
+#INFO	ivoid=ivo://cds.vizier/j/apj/1004/220	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/1004/220	    IVOID of underlying data collection
+#INFO	creator=Cavichia O.	    First author or institution
+#INFO	cites=bibcode:2026ApJ..1004..220C	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2026	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/1004/220	    Dataset landing page
+#INFO	publication_date=2026-06-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	J_ApJ_1004_220_table1:
+#Name: J/ApJ/1004/220/table1
+#Title: Gaia DR3 sources identified as CSPNe
+#Column	_r	(F2)	Distance from center (009.797+00.294)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	PNG	(A10)	Name given in PNG nomenclature (LLL.l+BB.b)	[ucd=meta.id;meta.main]
+#Column	Name	(a17)	Common name	[ucd=meta.id]
+#Column	GaiaDR3	(I19)	Gaia DR3 ID number	[ucd=meta.id]
+#Column	RA_ICRS	(F7.3)	Right Ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F7.3)	Declination (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	Gmag	(F5.2)	? Apparent magnitude in Gaia G band	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	RUWE	(F5.2)	Renormalised unit weight error (ruwe)	[ucd=stat.error]
+#Column	Plx	(F6.3)	Gaia DR3 parallax (1)	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Gaia DR3 parallax uncertainty (2)	[ucd=stat.error;pos.parallax]
+#Column	Ang-Sep	(F5.2)	Angular distance to the nebular centre (3)	[ucd=pos.angDistance]
+#Column	Group	(A1)	[ABC] Identification reliability group (4)	[ucd=pos.lg]
+#Column	AV	(F5.2)	Interstellar extinction in V magnitude (5)	[ucd=phys.absorption]
+#Column	(BP-RP)0	(F6.3)	? De-reddened Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	SimbadName	(A14)	Simbad column added by the CDS	[ucd=meta.id]
+#Table	J_ApJ_1004_220_table3:
+#Name: J/ApJ/1004/220/table3
+#Title: Catalogue of distances
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	PNG	(A11)	Name given in PNG nomenclature	[ucd=meta.id;meta.main]
+#Column	Name	(a17)	Common name	[ucd=meta.id]
+#Column	Radius	(F7.2)	Nebular geometric mean angular radius (1)	[ucd=phys.angSize;stat.mean]
+#Column	logS	(F5.2)	H-alpha surface brightness (2)	[ucd=phot.flux;spect.line]
+#Column	e_logS	(F5.2)	H-alpha surface brightness uncertainty (2)	[ucd=stat.error]
+#Column	E(B-V)	(F5.2)	Reddening (2)	[ucd=phot.color.excess]
+#Column	e_E(B-V)	(F5.2)	Reddening uncertainty	[ucd=stat.error]
+#Column	Vpec	(F5.1)	? Peculiar velocity	[ucd=phys.veloc]
+#Column	e_Vpec	(F5.1)	? Peculiar velocity uncertainty	[ucd=stat.error]
+#Column	D	(F5.2)	Heliocentric distance (3)	[ucd=pos.distance;pos.heliocentric]
+#Column	E_D	(F5.2)	Heliocentric distance upper error (3)	[ucd=stat.error;stat.max]
+#Column	e_D	(F5.2)	Heliocentric distance lower error (3)	[ucd=stat.error]
+#Column	R	(F5.2)	Galactocentric distance (4)	[ucd=pos.distance;pos.galactocentric]
+#Column	E_R	(F5.2)	Galactocentric distance upper error (4)	[ucd=stat.error;stat.max]
+#Column	e_R	(F5.2)	Galactocentric distance lower error (4)	[ucd=stat.error]
+#Column	Rx	(F6.2)	Galactocentric distance x-component (5)	[ucd=pos.distance;pos.galactocentric]
+#Column	E_Rx	(F5.2)	Rx upper error (5)	[ucd=stat.error;stat.max]
+#Column	e_Rx	(F5.2)	Rx lower error (5)	[ucd=stat.error]
+#Column	Ry	(F6.2)	Galactocentric distance y-component (5)	[ucd=pos.distance;pos.galactocentric]
+#Column	E_Ry	(F5.2)	Ry upper error (5)	[ucd=stat.error;stat.max]
+#Column	e_Ry	(F5.2)	Ry lower error (5)	[ucd=stat.error]
+#Column	Rz	(F6.2)	Galactocentric distance z-component (5)	[ucd=pos.distance;pos.galactocentric]
+#Column	E_Rz	(F5.2)	Rz upper error (5)	[ucd=stat.error;stat.max]
+#Column	e_Rz	(F5.2)	Rz lower error (5)	[ucd=stat.error]
+#Column	Flag	(A1)	[*] CSPN identification flag (6)	[ucd=meta.code.error]
+#Column	OH	(F5.2)	? Oxygen abundance in log(O/H)+12 (7)	[ucd=phys.abund]
+#Column	e_OH	(F5.2)	? Oxygen abundance uncertainty (7)	[ucd=stat.error]
+#Column	SimbadName	(A15)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Positions from Simbad ans HASH (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Simbad ans HASH (declination part)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_11020017
+#Name: J/ApJ/102/17
+#Title: V light curves of variable stars in NGC 6229 (Baade+, 1945)
+#INFO	ivoid=ivo://cds.vizier/j/apj/102/17	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/102/17	    IVOID of underlying data collection
+#INFO	creator=Baade W.	    First author or institution
+#INFO	cites=bibcode:1945ApJ...102...17B	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=1945	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/102/17	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.11020017	    Dataset identifier that can be used for citation
+#INFO	publication_date=2017-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_102_17_table5:
+#Name: J/ApJ/102/17/table5
+#Title: Coordinates of variable stars in NGC 6229 (completed with data from C. Clement)
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	VName	(A3)	Variable name (V1 to V21)	[ucd=meta.id;meta.main]
+#Column	n_VName	(A1)	[*+] Component of a double (1)	[ucd=meta.note]
+#Column	Xpos	(F6.1)	[-196/141] X position (scale: 3.57arcsec/mm)	[ucd=pos.cartesian.x;instr.plate]
+#Column	Ypos	(F6.1)	[-106/73] Y position (scale: 3.57arcsec/mm)	[ucd=pos.cartesian.y;instr.plate]
+#Column	RAJ2000	(A11)	Right Ascension J2000	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination J2000	[ucd=pos.eq.dec;meta.main]
+#Column	Per	(F7.4)	Period (days) (2)	[ucd=time.period]
+#Column	Vmag	(F6.3)	Mean V-band magnitude (2)	[ucd=phot.mag;em.opt.V]
+#Column	Vamp	(F5.2)	Light amplitude (2)	[ucd=src.var.amplitude]
+#Column	Vtype	(A3)	Variability type (RR0 or CW)	[ucd=meta.note]
+#Column	LC	(A2)	Show the light curve	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_11050085
+#Name: J/ApJ/105/85
+#Title: A search for faint blue stars (Humason+, 1947)
+#INFO	ivoid=ivo://cds.vizier/j/apj/105/85	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/105/85	    IVOID of underlying data collection
+#INFO	creator=Humason M.L.	    First author or institution
+#INFO	cites=bibcode:1947ApJ...105...85H	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=1947	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/105/85	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.11050085	    Dataset identifier that can be used for citation
+#INFO	publication_date=2018-01-05	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_105_85_hz:
+#Name: J/ApJ/105/85/hz
+#Title: Preliminary list of faint blue stars
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	HZ	(I2)	[1/48] Humason-Zwicky star number, as in table 4	[ucd=meta.id;meta.main]
+#Column	m_HZ	(A1)	[ab] Multiplicity index (added B. Skiff)	[ucd=meta.code.multip]
+#Column	RAJ2000	(A11)	Right Ascension J2000	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination J2000	[ucd=pos.eq.dec;meta.main]
+#Column	s	(A1)	[UbM] Source of position (1)	[ucd=meta.ref;pos.frame]
+#Column	GSC	(A9)	Designation in GSC-1.2 (I/254)	[ucd=meta.id]
+#Column	UCAC2	(I8)	? Designation in UCAC2 (I/289)	[ucd=meta.id]
+#Column	USNO-B1	(A12)	Designation in USNO-B1.0 (I/284)	[ucd=meta.id]
+#Column	Vmag	(F4.1)	Visual approximative magnitude (from B. Skiff)	[ucd=phot.mag;em.opt.V]
+#Column	SpT	(A3)	Spectral type, as given in table4	[ucd=src.spType]
+#Column	Remark	(a19)	Comments from B. Skiff	[ucd=meta.note]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_2000000003
+#Name: J/ApJ/1000/69
+#Title: INT survey of local dwarf gal. VIII. LPV stars (Abdollahi+, 2026)
+#INFO	ivoid=ivo://cds.vizier/j/apj/1000/69	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apj/1000/69	    IVOID of underlying data collection
+#INFO	creator=Abdollahi H.	    First author or institution
+#INFO	cites=bibcode:2026ApJ..1000...69A	    Article or Data origin sources
+#INFO	journal=ApJ	    Journal name
+#INFO	original_date=2026	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/1000/69	    Dataset landing page
+#INFO	publication_date=2026-09-14	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJ_1000_69_galaxies:
+#Name: J/ApJ/1000/69/galaxies
+#Title: Observational properties and half-light radius (Table 1) and physical characteristics (Table 2) of targets
+#Column	_r	(F4.1)	Distance from center (00 39 11.2+00 17 39)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Galaxy	(a8)	Target galaxy	[ucd=meta.id;meta.main]
+#Column	r_Galaxy	(A1)	Flag on Galaxy (1)	[ucd=meta.ref;pos.frame]
+#Column	RAJ2000	(A10)	Hour of right ascension (J2000) (2)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Degree of declination (J2000) (2)	[ucd=pos.eq.dec;meta.main]
+#Column	ell	(F5.2)	[0/0.61] Ellipticity, {epsilon} (3)	[ucd=src.ellipticity]
+#Column	E_ell	(F5.2)	[0.02/0.5] Upper uncertainty in ell (3)	[ucd=stat.error;stat.max;src.ellipticity]
+#Column	e_ell	(F5.2)	[0/0.5] Lower uncertainty in ell (3)	[ucd=stat.error;stat.min;src.ellipticity]
+#Column	[Fe/H]	(F5.2)	[-2.26/-1.3] Metallicity from McConnachie (2012, J/AJ/144/4)	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F5.2)	[0.04/0.3]? Uncertainty in [Fe/H]	[ucd=stat.error;phys.abund.Fe]
+#Column	rh	(F5.2)	[0.4/14.2] Referred half-light radius (3)	[ucd=phys.angSize;src]
+#Column	e_rh	(F5.2)	[0.1/3.4] Uncertainty in rh (3)	[ucd=stat.error;phys.angSize]
+#Column	rhE	(F5.2)	[0.5/14.3] Half-light radius obtained from Exponential fit calculated in this work (see section 4.2)	[ucd=phys.angSize]
+#Column	E_rhE	(F5.2)	[0.02/0.6] Upper uncertainty in rhE	[ucd=stat.error;stat.max;phys.angSize]
+#Column	e_rhE	(F5.2)	[0.02/0.6] Lower uncertainty in rhE	[ucd=stat.error;stat.min;phys.angSize]
+#Column	rhP	(F5.2)	[0.49/14.1]? Half-light radius obtained from Plummer fit calculated in this work (see section 4.2)	[ucd=phys.angSize]
+#Column	E_rhP	(F5.2)	[0.03/0.54]? Upper uncertainty in rhP	[ucd=stat.error;stat.max;phys.angSize]
+#Column	e_rhP	(F5.2)	[0.07/0.54]? Lower uncertainty in rhP	[ucd=stat.error;stat.min;phys.angSize]
+#Column	rhS	(F5.2)	[0.49/14.4]? Half-light radius obtained from Sersic fit calculated in this work (see section 4.2)	[ucd=phys.angSize]
+#Column	E_rhS	(F5.2)	[0.02/0.6]? Upper uncertainty in rhS	[ucd=stat.error;stat.max;phys.angSize]
+#Column	e_rhS	(F5.2)	[0.05/0.6]? Lower uncertainty in rhS	[ucd=stat.error;stat.min;phys.angSize]
+#Column	Ni	(I2)	[4/10] Total number of observations in i-band, E_i_	[ucd=meta.number;obs]
+#Column	NV	(I1)	[1/6] Total number of observations in V-band, E_V_	[ucd=meta.number;obs]
+#Column	NTot	(I5)	[2544/11230]? Total number of stellar population detected in observed field	[ucd=meta.number]
+#Column	NLPV	(I3)	[48/470] Number of confirmed LPV candidates in observed field based on the criteria	[ucd=meta.number]
+#Column	f_Galaxy	(A1)	Flag on Galaxy (1)	[ucd=meta.code]
+#Column	magTRGB	(F5.2)	[20/22.1] TRGB magnitude from this work	[ucd=phot.mag;em.opt]
+#Column	e_magTRGB	(F5.2)	[0.05/0.15] Uncertainty in magTRGB	[ucd=stat.error;phot.mag;em.opt]
+#Column	mu	(F5.2)	[23.38/25.35] Distance modulus from this work	[ucd=phot.mag.distMod]
+#Column	e_mu	(F5.2)	[0.05/0.15] Uncertainty in mu	[ucd=stat.error;phot.mag.distMod]
+#Column	Dist	(F7.2)	[473/1177] Distance from this work	[ucd=pos.distance]
+#Column	E_Dist	(F5.2)	[13/55] Upper uncertainty in Dist	[ucd=stat.error;stat.max;pos.distance]
+#Column	e_Dist	(F5.2)	[12.9/55] Lower uncertainty in Dist	[ucd=stat.error;stat.min;pos.distance]
+#Column	magTRGBc	(F5.2)	[20.27/22.2]? TRGB magnitude from Conn+ 2012, J/ApJ/758/11	[ucd=phot.mag;em.opt]
+#Column	e_magTRGBc	(F5.2)	[0.05/0.6]? Uncertainty in TRGBCmag	[ucd=stat.error;phot.mag;em.opt]
+#Column	b_mu	(F5.2)	[23.3/25.42] Minimum distance modulus, {mu}_min_	[ucd=phot.mag.distMod;stat.min]
+#Column	e_b_mu	(F5.2)	[0.05/0.5] Uncertainty in b_mu	[ucd=stat.error;phot.mag.distMod;stat.min]
+#Column	f_b_mu	(A1)	Flag on muMin (3)	[ucd=meta.code]
+#Column	b_Dist	(F7.2)	[467/1214] Minimum distance	[ucd=pos.distance;stat.min]
+#Column	e_b_Dist	(F6.2)	[16.9/193] Uncertainty in b_Dist	[ucd=stat.error;pos.distance;stat.min]
+#Column	B_mu	(F5.2)	[24.13/25.7] Maximum distance modulus, {mu}_max_	[ucd=phot.mag.distMod;stat.max]
+#Column	e_B_mu	(F5.2)	[0.04/0.8]? Uncertainty in B_mu	[ucd=stat.error;phot.mag.distMod;stat.max]
+#Column	r_B_mu	(A1)	Flag on muMax (3)	[ucd=meta.ref;phot.mag.distMod]
+#Column	B_Dist	(F7.2)	[669/1356] Maximum distance	[ucd=pos.distance;stat.max]
+#Column	e_B_Dist	(F6.2)	[12.4/326]? Uncertainty in B_Dist	[ucd=stat.error;pos.distance;stat.max]
+#Column	Av	(F6.3)	[0.12/0.54] V-band Galactic extinction (4)	[ucd=phys.absorption.gal;em.opt.V]
+#Column	Ai	(F6.3)	[0.079/0.33] i-band Galactic extinction (4)	[ucd=phys.absorption.gal;em.opt.I]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	NED	(A3)	NED column added by the CDS	[ucd=meta.ref.url]
+#Table	J_ApJ_1000_69_table3:
+#Name: J/ApJ/1000/69/table3
+#Title: Master catalog of Andromeda dwarf satellite galaxies
+#Column	_r	(F5.2)	Distance from center (009.796720+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Galaxy	(a8)	Target galaxy	[ucd=meta.id.parent]
+#Column	ID	(I6)	[1/183214] Star identifier within Galaxy	[ucd=meta.id.part;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	[24.49/47.7] Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Vmag	(F6.3)	[9.14/28.42]? Apparent Harris V-band magnitude	[ucd=phot.mag;em.opt.V]
+#Column	e_Vmag	(F6.3)	[0.002/10.05]? Uncertainty in Vmag	[ucd=stat.error;phot.mag;em.opt.V]
+#Column	imag	(F6.3)	[9.58/27.4]? Apparent Sloan i-band magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F6.3)	[0.002/8]? Uncertainty in imag	[ucd=stat.error;phot.mag;em.opt.I]
+#Column	Av	(F6.3)	[0/13.2]? V-band Galactic extinction	[ucd=phys.absorption.gal;em.opt.V]
+#Column	Ai	(F6.3)	[0/14.93]? i-band Galactic extinction	[ucd=phys.absorption.gal;em.opt.I]
+#Column	I	(F8.3)	[-23.65/3751]? I index (1)	[ucd=src.var.index]
+#Column	J	(F6.3)	[-7.7/75.7]? Stetson J index (Equation 2)	[ucd=src.var.index]
+#Column	K	(F6.3)	[0.38/1]? Kurtosis index K (Equation 4)	[ucd=src.var.index]
+#Column	L	(F6.3)	[-4.25/45.1]? Final variability index, L (Equation 5, section 3.4)	[ucd=src.var.index]
+#Column	N	(I2)	[1/14] Number of observations	[ucd=meta.number;obs]
+#Column	Np	(I3)	Number of photometry measurements for this LPV candidate (link to Table 4)	[ucd=meta.number]

@@ -1,0 +1,60 @@
+{
+ "accel_ra_pred": [
+  -1.626,
+  -1.441,
+  -1.255,
+  -1.075,
+  -0.907
+ ],
+ "accel_dec_pred": [
+  3.232,
+  3.373,
+  3.488,
+  3.619,
+  3.727
+ ],
+ "accel_obs": {
+  "ra": [
+   -1.0765,
+   0.1749
+  ],
+  "dec": [
+   3.2149,
+   0.0788
+  ]
+ },
+ "pa_pred_deg": [
+  -25.452,
+  -22.739,
+  -19.666,
+  -16.992,
+  -14.423
+ ],
+ "pa_obs_deg": -18.5,
+ "mod_pred": [
+  3.472,
+  3.604,
+  3.715,
+  3.835,
+  3.946
+ ],
+ "mod_obs": 3.39,
+ "dplx_dr3acc_minus_dr4_6p_pred": [
+  -0.346,
+  -0.331,
+  -0.316,
+  -0.298,
+  -0.283
+ ],
+ "dplx_dr3acc_minus_dr4_6p_obs": -0.269,
+ "dplx_dr3_5p_minus_dr4_6p_pred": [
+  0.305,
+  0.321,
+  0.336,
+  0.351,
+  0.366
+ ],
+ "dplx_dr3_5p_minus_dr4_6p_obs": 0.196,
+ "corr_e_accel_dec": 0.15577076373628287,
+ "note": "DR3 ½ g t² ; le DR3 a d autres étalonnages et le point zéro de parallaxe DR3 diffère de ~0,02-0,04 mas"
+}

@@ -1,0 +1,39 @@
+{
+ "n_ref": 13532,
+ "MG_6p": 10.447549831370406,
+ "MG_corr": 10.41573182810287,
+ "ref_MG_pct_5_16_50_84_95": [
+  10.44,
+  10.771,
+  11.216,
+  11.631,
+  11.929
+ ],
+ "dMG_vs_median": -0.799776953481171,
+ "frac_ref_brighter_than_target": 0.047073603310671,
+ "ipdh_target": 1.5943656,
+ "ipdhg_target": 41,
+ "ipdh_pct_ruwe_lt_1p4_G14p5_15p5": [
+  0.072,
+  0.227,
+  1.351
+ ],
+ "ipdh_pct_ruwe_gt_2_G14p5_15p5": [
+  1.618,
+  3.139,
+  4.935
+ ],
+ "ipdh_frac_ruwe_gt_2_above_target": 0.504364694471387,
+ "n_ruwe_gt_2": 1031,
+ "ipdhg_pct_ruwe_lt_1p4": [
+  1.0,
+  4.0,
+  85.0
+ ],
+ "ipdhg_pct_ruwe_gt_2": [
+  47.0,
+  84.0,
+  99.0
+ ],
+ "corr_ipdh_eps_ruwe_gt_2": 0.1395620897374064
+}

@@ -1,0 +1,741 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-19T13:44:06 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-19T13:44:06	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FPASJ%2F7%2A&-c=009.79672+%2B00.29420&-c.rs=10&-out.max=20&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=40	
+#  40 catalogues with potential matches were examined.
+#
+#INFO	-c=009.796720+00.294200,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_100730817
+#Name: J/PASJ/73/817
+#Title: weak lensing shear-selected cluster samples (Oguri+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/73/817	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/73/817	    IVOID of underlying data collection
+#INFO	creator=Oguri M.	    First author or institution
+#INFO	cites=bibcode:2021PASJ...73..817O	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/73/817	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-29-sh	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_73_817_table1:
+#Name: J/PASJ/73/817/table1
+#Title: HSC S19A shear-selected cluster catalog with TG15 set-up
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I3)	[1/187] Sequential number	[ucd=meta.id;meta.main]
+#Column	S/N	(F6.3)	Signal-to-noise ratio	[ucd=stat.snr]
+#Column	RAJ2000	(F9.5)	Mass map peak right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Mass map peak declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F6.3)	Primary-match cluster redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	r_z	(I1)	[1/4]? Source of primary-match cluster redshift (G1)	[ucd=meta.ref;pos.frame]
+#Column	LambdaCa1	(F6.2)	? CAMIRA match (1), richness	[ucd=src.class.richness]
+#Column	zCa1	(F6.3)	? CAMIRA match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrCa1	(F6.3)	? CAMIRA match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	LambdarP1	(F6.2)	? redMaPPer match (1), richness	[ucd=src.class.richness]
+#Column	zrP1	(F6.3)	? redMaPPer match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrrP1	(F6.3)	? redMaPPer match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	LambdaW1	(F6.2)	? WHL15 match (1), richness	[ucd=src.class.richness]
+#Column	zW1	(F6.3)	? WHL15 match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrW1	(F6.3)	? WHL15 match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	LXCo1	(F6.2)	? CODEX match (1), X-ray luminosity	[ucd=phys.luminosity;em.X-ray]
+#Column	zCo1	(F6.3)	? CODEX match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrCo1	(F6.3)	? CODEX match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	M500c	(F5.2)	Best-fit mass M_500c [in 10^14^Msun/h unit)	[ucd=phys.mass]
+#Column	c500c	(F5.2)	Best-fit concentration parameter c_500c	[ucd=stat.param;meta.modelled]
+#Table	J_PASJ_73_817_table2:
+#Name: J/PASJ/73/817/table2
+#Title: HSC S19A shear-selected cluster catalog with TI05 set-up
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I3)	[1/418] Sequential number	[ucd=meta.id;meta.main]
+#Column	S/N	(F6.3)	Signal-to-noise ratio	[ucd=stat.snr]
+#Column	zmin	(F4.1)	Minimum redshift of the mass map from which this peak is selected	[ucd=src.redshift;pos.heliocentric]
+#Column	RAJ2000	(F9.5)	Mass map peak right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Mass map peak declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F6.3)	Primary-match cluster redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	r_z	(I1)	[1/4]? Source of primary-match cluster redshift (G1)	[ucd=meta.ref;pos.frame]
+#Column	LambdaCa1	(F6.2)	? CAMIRA match (1), richness	[ucd=src.class.richness]
+#Column	zCa1	(F6.3)	? CAMIRA match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrCa1	(F6.3)	? CAMIRA match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	LambdarP1	(F6.2)	? redMaPPer match (1), richness	[ucd=src.class.richness]
+#Column	zrP1	(F6.3)	? redMaPPer match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrrP1	(F6.3)	? redMaPPer match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	LambdaW1	(F6.2)	? WHL15 match (1), richness	[ucd=src.class.richness]
+#Column	zW1	(F6.3)	? WHL15 match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrW1	(F6.3)	? WHL15 match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	M500c	(F5.2)	Best-fit mass M_500c [in 10^14^Msun/h unit)	[ucd=phys.mass]
+#Column	c500c	(F5.2)	Best-fit concentration parameter c_500c	[ucd=stat.param;meta.modelled]
+#Table	J_PASJ_73_817_table3:
+#Name: J/PASJ/73/817/table3
+#Title: HSC S19A shear-selected cluster catalog with TI20 set-up
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I3)	[1/418] Sequential number	[ucd=meta.id;meta.main]
+#Column	S/N	(F6.3)	Signal-to-noise ratio	[ucd=stat.snr]
+#Column	zmin	(F4.1)	Minimum redshift of the mass map from which this peak is selected	[ucd=src.redshift;pos.heliocentric]
+#Column	RAJ2000	(F9.5)	Mass map peak right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Mass map peak declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F6.3)	Primary-match cluster redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	r_z	(I1)	[1/4]? Source of primary-match cluster redshift (G1)	[ucd=meta.ref;pos.frame]
+#Column	LambdaCa1	(F6.2)	? CAMIRA match (1), richness	[ucd=src.class.richness]
+#Column	zCa1	(F6.3)	? CAMIRA match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrCa1	(F6.3)	? CAMIRA match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	LambdarP1	(F6.2)	? redMaPPer match (1), richness	[ucd=src.class.richness]
+#Column	zrP1	(F6.3)	? redMaPPer match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrrP1	(F6.3)	? redMaPPer match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	LambdaW1	(F6.2)	? WHL15 match (1), richness	[ucd=src.class.richness]
+#Column	zW1	(F6.3)	? WHL15 match (1), redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	DistTrW1	(F6.3)	? WHL15 match (1), transverse distance (on Mpc/h unit)	[ucd=pos.distance]
+#Column	M500c	(F5.2)	Best-fit mass M_500c [in 10^14^Msun/h unit)	[ucd=phys.mass]
+#Column	c500c	(F5.2)	Best-fit concentration parameter c_500c	[ucd=stat.param;meta.modelled]
+
+#RESOURCE=yCat_100720055
+#Name: J/PASJ/72/55
+#Title: L1482 filament cores (Omodaka+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/72/55	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/72/55	    IVOID of underlying data collection
+#INFO	creator=Omodaka T.	    First author or institution
+#INFO	cites=bibcode:2020PASJ...72...55O	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/72/55	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-28-1q	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_72_55_table2:
+#Name: J/PASJ/72/55/table2
+#Title: Properties of identified cores using dendrogram
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I3)	Sequential number	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Rcore	(F6.3)	Core radius	[ucd=phys.size.radius]
+#Column	Tpeak	(F6.3)	Peak temperature	[ucd=phys.temperature]
+#Column	backg	(F4.1)	Background level	[ucd=instr.background]
+#Column	DV	(F6.3)	Line width	[ucd=spect.line.width]
+#Column	Mvir	(F5.2)	Virial mass	[ucd=phys.mass]
+#Column	SNH2	(F5.2)	Total molecular column density	[ucd=phys.columnDensity]
+#Column	MLTE	(F5.2)	LTE mass	[ucd=phys.mass]
+#Column	n	(F5.2)	Mean molecular number density	[ucd=meta.number;phys.density;stat.mean]
+#Column	Mvir/MLTE	(F5.2)	Virial to core mass ratio (={alpha}_vir_)	[ucd=phys.mass;arith.ratio]
+
+#RESOURCE=yCat_100730313
+#Name: J/PASJ/73/313
+#Title: Radio loudness and classification for radio source (Zhang+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/73/313	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/73/313	    IVOID of underlying data collection
+#INFO	creator=Zhang L.	    First author or institution
+#INFO	cites=bibcode:2021PASJ...73..313Z	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/73/313	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-29-9s	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	G:	galactic
+#Table	J_PASJ_73_313_table1:
+#Name: J/PASJ/73/313/table1
+#Title: Samples
+#Column	_r	(F2)	Distance from center (116.31-62.42)[Galactic]	[ucd=pos.angDistance]
+#Column	Name	(a17)	Source name	[ucd=meta.id;meta.main]
+#Column	GLON	(F6.2)	? Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F6.2)	? Galactic latitude	[ucd=pos.galactic.lat]
+#Column	CL	(A2)	[A BL Q] Type (1)	[ucd=src.class]
+#Column	z	(F5.2)	? Redshift	[ucd=src.redshift]
+#Column	F6	(F5.2)	? Radio flux density at 6cm	[ucd=phot.flux.density;em.radio.3-6GHz]
+#Column	F20	(F5.2)	? Radio flux density at 20cm	[ucd=phot.flux.density;em.radio.750-1500MHz]
+#Column	Vmag	(F5.2)	? V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	B-V	(F5.2)	? B-V colour index	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	U-B	(F5.2)	? U-B colour index	[ucd=phot.color;em.opt.U;em.opt.B]
+#Column	Jmag	(F6.3)	? J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	? H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Kmag	(F6.3)	K magnitude	[ucd=phot.mag;em.IR.K]
+#Column	aR	(F5.2)	? Radio spectral index, {alpha}_R_	[ucd=spect.index]
+#Column	aO	(F5.2)	? Optical spectral index, {alpha}_O_	[ucd=spect.index]
+#Column	e_aO	(F5.2)	rms uncertainty on aO	[ucd=stat.error]
+#Column	aRO	(F5.2)	Radio-optical effective spectral index, {alpha}_RO_	[ucd=spect.index]
+#Column	logR	(F5.2)	? Radio loudness	[ucd=phot.flux;arith.ratio]
+#Column	e_logR	(F5.2)	? rms uncertainty on logR	[ucd=stat.error]
+#Column	logLR	(F5.2)	? Radio luminosity at 6cm	[ucd=phys.luminosity]
+#Column	logLO	(F5.2)	? optical luminosity at the B band	[ucd=phys.luminosity;em.opt]
+#Column	Mod	(A2)	[RL RQ] Classification mode from Bayesian analysis method (2)	[ucd=meta.code.class]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_100709036
+#Name: J/PASJ/70/S36
+#Title: X-ray-bright optically faint AGN (Terashima+, 2018)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/70/s36	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/70/s36	    IVOID of underlying data collection
+#INFO	creator=Terashima Y.	    First author or institution
+#INFO	cites=bibcode:2018PASJ...70S..36T	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2018	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/70/S36	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-26/3dg	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_70_S36_table2:
+#Name: J/PASJ/70/S36/table2
+#Title: Results of SED fits
+#Column	_r	(F6.3)	Distance from center (009.7967200+00.2942000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	3XMM	(A16)	3XMM name (JHHMMSS.s+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	zph	(F6.3)	Photometric redshift	[ucd=src.redshift]
+#Column	AV	(F5.2)	Extinction in V band	[ucd=phys.absorption;em.opt.V]
+#Column	SED	(a9)	Adopted SED template (1)	[ucd=meta.id;stat.fit]
+#Column	Class1	(A4)	Classification of SED type (AGN1, AGN2 or SF)	[ucd=meta.note]
+#Column	zsp	(F6.3)	? Spectroscopic redshift presented in Akiyama et al. (2015PASJ...67...82A)	[ucd=src.redshift]
+#Column	Class2	(A3)	Spectroscopic classification in Akiyama et al. (2015PASJ...67...82A) (2)	[ucd=src.class]
+#Column	Note	(A3)	[a,bc ] Note (3)	[ucd=meta.note]
+#Column	3XMMDR6	(a7)	Display the 3XMM-DR6 (Cat. IX/50) data	[ucd=meta.ref.url]
+#Column	_RA	(F11.7)	Positions from 3XMM, DR6 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F11.7)	Positions from 3XMM, DR6 (declination part)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_100760219
+#Name: J/PASJ/76/219
+#Title: z=4-10 galaxies UV and Opt magnitudes (Ono+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/76/219	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/76/219	    IVOID of underlying data collection
+#INFO	creator=Ono Y.	    First author or institution
+#INFO	cites=bibcode:2024PASJ...76..219O	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/76/219	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-2c-6v	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_76_219_table5:
+#Name: J/PASJ/76/219/table5
+#Title: z~4-10 galaxies in the CEERS fields reported in the literature
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GALFIT	(A1)	indicates GALFIT results in table 6	[ucd=meta.ref.url]
+#Column	ID	(A6)	Identifier (CNN_NN)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F9.5)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	IDN	(a10)	Nakajima et al. (2023ApJS..269...33N) ID	[ucd=meta.id]
+#Column	zspN	(F5.2)	? Nakajima et al. (2023ApJS..269...33N) spectroscopic redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	IDF	(I4)	? Finkelstein et al. (2023ApJ...946L..13F) ID, [FBF2023] CEERS1 NNNN in Simbad	[ucd=meta.id]
+#Column	zphF	(F5.2)	? Finkelstein et al. (2023ApJ...946L..13F) photometric redshift	[ucd=src.redshift.phot]
+#Column	IDB	(a15)	Bouwens et al. (2015ApJ...803...34B) ID, [BIO2015] EGSY-NNNNNNNNNN in Simbad	[ucd=meta.id]
+#Column	zphB	(F5.2)	? Bouwens et al. (2015ApJ...803...34B) photometric redshift	[ucd=src.redshift.phot]
+#Column	IDS	(I5)	? Shibuya, Ouchi & Harikane (2015ApJS..219...15S) ID	[ucd=meta.id]
+#Column	zphS	(I1)	? Shibuya, Ouchi & Harikane (2015ApJS..219...15S) photometric redshift	[ucd=src.redshift.phot]
+#Column	Refs	(a5)	Other references (1)	[ucd=meta.ref;pos.frame]
+#Column	SimbadName	(a36)	Simbad column added by the CDS	[ucd=meta.id]
+#Table	J_PASJ_76_219_table6:
+#Name: J/PASJ/76/219/table6
+#Title: GALFIT results
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(A6)	Identifier (CNN_NN)	[ucd=meta.id;meta.main]
+#Column	mUVF150W	(F5.2)	Total apparent UV magnitude in F150W	[ucd=phot.mag;em.UV.100-200nm]
+#Column	E_mUVF150W	(F5.2)	Total apparent UV magnitude in F150W upper error	[ucd=stat.error;stat.max]
+#Column	MUVF150W	(F6.2)	Total absolute UV magnitude in F150W	[ucd=phys.magAbs]
+#Column	E_MUVF150W	(F5.2)	Total absolute UV magnitude in F150W upper error	[ucd=stat.error;stat.max]
+#Column	reF150W	(F5.2)	UV size measured in F150W	[ucd=phys.size]
+#Column	E_reF150W	(F5.2)	UV size measured in F150W upper error	[ucd=stat.error;stat.max]
+#Column	mUVF150WP	(F5.2)	? Total apparent UV magnitude measured in the smoothed F150W images	[ucd=phot.mag;em.UV.100-200nm]
+#Column	E_mUVF150WP	(F5.2)	? Total apparent UV magnitude measured in the smoothed F150W images upper error	[ucd=stat.error;stat.max]
+#Column	MUVF150WP	(F6.2)	? Total absolute UV magnitude measured in the smoothed F150W images	[ucd=phys.magAbs]
+#Column	E_MUVF150WP	(F5.2)	? Total absolute UV magnitude measured in the smoothed F150W images upper error	[ucd=stat.error;stat.max]
+#Column	reF150WP	(F5.2)	? UV size measured in the smoothed F150W images	[ucd=phys.size]
+#Column	E_reF150WP	(F5.2)	? UV size measured in the smoothed F150W images upper error	[ucd=stat.error;stat.max]
+#Column	mUVF144W	(F5.2)	? Total apparent optical magnitude in F444W	[ucd=phot.mag;em.opt]
+#Column	E_mUVF144W	(F5.2)	? Total apparent optical magnitude in F444W upper error	[ucd=stat.error;stat.max]
+#Column	MUVF144W	(F6.2)	? Total absolute optical magnitude in F444W	[ucd=phys.magAbs]
+#Column	E_MUVF144W	(F5.2)	? Total absolute optical magnitude in F444W upper error	[ucd=stat.error;stat.max]
+#Column	reF144W	(F5.2)	? Optical size measured in F444W	[ucd=phys.size]
+#Column	E_reF144W	(F5.2)	? Optical size measured in F444W upper error	[ucd=stat.error;stat.max]
+#Column	reopt/UV	(F5.2)	? The component fitted in the smoothed F150W image and/or the F444W image is a single component in the original F150W image	[ucd=stat.fit.param]
+#Column	E_reopt/UV	(F5.2)	? The component fitted in the smoothed F150W image and/or the F444W image is a single component in the original F150W image upper error	[ucd=stat.error;stat.max]
+#Column	taureopt/UV	(F5.2)	? The component fitted in the smoothed F150W image and/or the F444W image consists of multiple components in the original F150W image	[ucd=stat.fit.param]
+#Column	E_taureopt/UV	(F5.2)	? The component fitted in the smoothed F150W image and/or the F444W image consists of multiple components in the original F150W image upper error	[ucd=stat.error;stat.max]
+#Column	Flag	(A1)	[012] Flag about blendedness (1)	[ucd=meta.code.error]
+#Column	_RA	(F9.5)	Positinos from table 5 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positinos from table 5 (declination part)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_100709020
+#Name: J/PASJ/70/S20
+#Title: HSC Wide S16A cluster catalog (Oguri+, 2018)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/70/s20	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/70/s20	    IVOID of underlying data collection
+#INFO	creator=Oguri M.	    First author or institution
+#INFO	cites=bibcode:2018PASJ...70S..20O	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2018	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/70/S20	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-26/3ca	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_70_S20_table1:
+#Name: J/PASJ/70/S20/table1
+#Title: CAMIRA HSC S16A Wide cluster catalog (w/o bright star mask)
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I4)	Sequential number (within the table)	[ucd=meta.id]
+#Column	Name	(A17)	Name (HSCJHHMMSSs+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	zph	(F7.4)	cluster photometric redshift z_cl	[ucd=src.redshift]
+#Column	Nmem	(F7.3)	Richness	[ucd=meta.number]
+#Column	zsp	(F8.5)	? Spectroscopic redshift of BCG (-1.0 if not available)	[ucd=src.redshift]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	J_PASJ_70_S20_table2:
+#Name: J/PASJ/70/S20/table2
+#Title: CAMIRA HSC S16A Wide cluster catalog (with bright star mask)
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I4)	Sequential number (within the table)	[ucd=meta.id]
+#Column	Name	(A17)	Name (HSCJHHMMSSs+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	zph	(F7.4)	cluster photometric redshift z_cl	[ucd=src.redshift]
+#Column	Nmem	(F7.3)	Richness	[ucd=meta.number]
+#Column	zsp	(F8.5)	? Spectroscopic redshift of BCG (-1.0 if not available)	[ucd=src.redshift]
+#Table	J_PASJ_70_S20_table2n:
+#Name: J/PASJ/70/S20/table2n
+#Title: CAMIRA HSC S16A Wide cluster catalog (with new star mask 'Arcturus'), update of table2.dat
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I4)	Sequential number (within the table)	[ucd=meta.id]
+#Column	Name	(A17)	Name (HSCJHHMMSSs+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	zph	(F7.4)	cluster photometric redshift z_cl	[ucd=src.redshift]
+#Column	Nmem	(F7.3)	Richness	[ucd=meta.number]
+#Column	zsp	(F8.5)	? Spectroscopic redshift of BCG (-1.0 if not available)	[ucd=src.redshift]
+#Table	J_PASJ_70_S20_table3:
+#Name: J/PASJ/70/S20/table3
+#Title: CAMIRA HSC S16A Deep cluster catalog
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I4)	Sequential number (within the table)	[ucd=meta.id]
+#Column	Name	(A17)	Name (HSCJHHMMSSs+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	zph	(F7.4)	cluster photometric redshift z_cl	[ucd=src.redshift]
+#Column	Nmem	(F7.3)	Richness	[ucd=meta.number]
+#Column	zsp	(F8.5)	? Spectroscopic redshift of BCG (-1.0 if not available)	[ucd=src.redshift]
+
+#RESOURCE=yCat_100700028
+#Name: J/PASJ/70/28
+#Title: Subaru HSC counterpart candidates of GW170817 (Tominaga+, 2018)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/70/28	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/70/28	    IVOID of underlying data collection
+#INFO	creator=Tominaga N.	    First author or institution
+#INFO	cites=bibcode:2018PASJ...70...28T	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2018	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/70/28	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-26-w	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_70_28_table5:
+#Name: J/PASJ/70/28/table5
+#Title: The 60 final candidate extragalactic transients
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A10)	Name of the candidate; <[TTM2018] J-GEM17aaa> for Simbad	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_100710013
+#Name: J/PASJ/71/13
+#Title: Herschel-PACS North Ecliptic Pole Survey (Pearson+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/71/13	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/71/13	    IVOID of underlying data collection
+#INFO	creator=Pearson C.	    First author or institution
+#INFO	cites=bibcode:2019PASJ...71...13P	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/71/13	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-27-d	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_71_13_greennep:
+#Name: J/PASJ/71/13/greennep
+#Title: PACS North Ecliptic Pole in Green (100um) band
+#Column	_r	(F6.3)	Distance from center (009.7967200+00.29420000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F11.7)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F12.8)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	FluxGreen	(F7.3)	Flux Density in green band (100um)	[ucd=phot.flux.density;em.IR.60-100um]
+#Column	e_FluxGreen	(F7.3)	Error on Flux	[ucd=stat.error]
+#Table	J_PASJ_71_13_rednep:
+#Name: J/PASJ/71/13/rednep
+#Title: PACS North Ecliptic Pole in Red (160um) band
+#Column	_r	(F6.3)	Distance from center (009.7967200+00.29420000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F11.7)	Rigth ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F12.8)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	FluxRed	(F7.3)	Flux Density in red (160um) band	[ucd=phot.flux.density;em.mm.1500-3000GHz]
+#Column	e_FluxRed	(F7.3)	Error on Flux	[ucd=stat.error]
+
+#RESOURCE=yCat_100710001
+#Name: J/PASJ/71/1
+#Title: AKARI Near Infrared Asteroid Spectral Catalog V1 (Usui+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/71/1	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/71/1	    IVOID of underlying data collection
+#INFO	creator=Usui F.	    First author or institution
+#INFO	cites=bibcode:2019PASJ...71....1U	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/71/1	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-27-1	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_71_1_target:
+#Name: J/PASJ/71/1/target
+#Title: Target list
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Number	(I4)	Asteroid's number	[ucd=meta.id]
+#Column	Name	(a17)	Asteroid's name	[ucd=meta.id;meta.main]
+#Column	ObsID	(A11)	Observational ID	[ucd=meta.id;obs]
+#Column	Obs.date	(A19)	Observation date (UT)	[ucd=time.epoch;obs]
+#Column	RAJ2000	(F8.4)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F8.4)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	spF	(A3)	Show the spectrum of flux density	[ucd=meta.ref.url]
+#Column	spR	(A3)	Show the spectrum of relative reflectance	[ucd=meta.ref.url]
+#Column	Flux	(a38)	Name of the file with spectrum of flux density in subdirectory flux	[ucd=meta.id;meta.file]
+#Column	Rflec	(a20)	Name of the file with spectrum of relative reflectance in subdirectory rflec	[ucd=meta.id;meta.file]
+
+#RESOURCE=yCat_100720043
+#Name: J/PASJ/72/43
+#Title: FUGIN. VII. Galactic plane HI clouds (Nakanishi+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/72/43	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/72/43	    IVOID of underlying data collection
+#INFO	creator=Nakanishi H.	    First author or institution
+#INFO	cites=bibcode:2020PASJ...72...43N	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/72/43	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-28-1b	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_72_43_table1:
+#Name: J/PASJ/72/43/table1
+#Title: Identified HI clouds
+#Column	_r	(F2)	Distance from center (116.31-62.42)[Galactic]	[ucd=pos.angDistance]
+#Column	ID	(I4)	[1/5737] Sequential number	[ucd=meta.id;meta.main]
+#Column	GLON	(F6.2)	Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F6.2)	Galactic longitude	[ucd=pos.galactic.lat]
+#Column	VLSR	(F5.1)	LSR velocity	[ucd=phys.veloc;pos.lsr]
+#Column	D	(F4.1)	Heliocentric distance	[ucd=pos.distance;pos.heliocentric]
+#Column	R	(F4.1)	Galactocentric distance	[ucd=pos.distance;pos.galactocentric]
+#Column	Rmin	(F4.1)	Minor-axis radius	[ucd=phys.angSize;src]
+#Column	Rmaj	(F4.1)	Major-axis radius	[ucd=phys.angSize]
+#Column	PA	(F6.1)	[] Position angle	[ucd=pos.posAng]
+#Column	sigma	(F4.1)	Velocity dispersion	[ucd=phys.veloc.dispersion]
+#Column	MHI	(F7.1)	HI mass	[ucd=phys.mass]
+#Column	e_MHI	(F4.1)	rms uncertainty on MHI	[ucd=stat.error]
+#Column	MH2	(F7.1)	H_2_ mass	[ucd=phys.mass]
+#Column	e_MH2	(F4.1)	rms uncertainty on MH2	[ucd=stat.error]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_100740612
+#Name: J/PASJ/74/612
+#Title: Passive spiral galaxies (Shimakawa+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/74/612	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/74/612	    IVOID of underlying data collection
+#INFO	creator=Shimakawa R.	    First author or institution
+#INFO	cites=bibcode:2022PASJ...74..612S	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/74/612	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-2a-k4	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_74_612_catalog:
+#Name: J/PASJ/74/612/catalog
+#Title: Passive spiral catalog
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	HSC3	(I17)	object_id in HSC-SSP PDR3 (1)	[ucd=meta.id;meta.main]
+#Column	SDSS	(I19)	object_id in SDSS (GSWLC) (2)	[ucd=meta.id]
+#Column	RAJ2000	(F15.11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F13.10)	Spectroscopic redshift from SDSS DR15 (3)	[ucd=src.redshift]
+#Column	ypred	(F11.8)	[0.5/1] Probability value by CNN classification	[ucd=meta.code]
+#Column	flag-vc	(F19.16)	[0/1] Vote fraction for suspicious objects (4)	[ucd=meta.code.error]
+#Column	flag-uv	(A1)	[MD] Validation flag with in-depth UV data (5)	[ucd=meta.code.error]
+#Column	SimbadName	(A24)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_100730487
+#Name: J/PASJ/73/487
+#Title: C18O cores in Orion A (Takemura+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/73/487	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/73/487	    IVOID of underlying data collection
+#INFO	creator=Takemura H.	    First author or institution
+#INFO	cites=bibcode:2021PASJ...73..487T	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/73/487	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-29-f7	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_73_487_table3:
+#Name: J/PASJ/73/487/table3
+#Title: Properties of identified cores
+#Column	_r	(F4.1)	Distance from center (00 39 11.2+00 17 39)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I3)	[1/746] Sequential number	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A10)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	vLSR	(F4.1)	LSR velocity	[ucd=phys.veloc;pos.lsr]
+#Column	Area	(I5)	Exact area of the core projected on to the plane of the sky	[ucd=phys.area]
+#Column	2Rcore	(I3)	Angular core diameter	[ucd=phys.angSize]
+#Column	2Rcorepc	(F5.2)	Linear core diameter	[ucd=phys.size.diameter]
+#Column	amajor	(F4.1)	Semi-major axis	[ucd=phys.angSize;src]
+#Column	aminor	(F4.1)	Semi-minor axis	[ucd=phys.angSize.sminAxis]
+#Column	PA	(I4)	[] Position angle	[ucd=pos.posAng]
+#Column	dVcore	(F5.2)	FWHM velocity width	[ucd=instr.bandwidth]
+#Column	YSO	(A1)	[Y/N] YSO ?	[ucd=meta.code]
+
+#RESOURCE=yCat_100761084
+#Name: J/PASJ/76/1084
+#Title: MK-like spectral classification (Zou+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/76/1084	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/76/1084	    IVOID of underlying data collection
+#INFO	creator=Zou X.	    First author or institution
+#INFO	cites=bibcode:2024PASJ...76.1084Z	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/76/1084	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-2c-11w	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_76_1084_table2:
+#Name: J/PASJ/76/1084/table2
+#Title: Main parameters for the 1224 hot subdwarfs with MK-like spectral classifications in this study
+#Column	_r	(F6.3)	Distance from center (009.796720000+00.294200000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ObsID	(I9)	The LAMOST obsid	[ucd=meta.id;meta.main]
+#Column	n_ObsID	(A2)	[*+ ] Note on LAMOST obsid (1)	[ucd=meta.note]
+#Column	RAJ2000	(F13.9)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F13.9)	Declination sign (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SNRU	(F6.2)	Signal-to-Noise Ratio	[ucd=stat.snr]
+#Column	Gmag	(F7.4)	Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	e_Gmag	(F7.4)	rms uncertainty on Gmag	[ucd=stat.error;phot.mag]
+#Column	Teff	(I5)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I5)	? rms uncertainty on Teff	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F5.2)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F5.2)	? rms uncertainty on logg	[ucd=stat.error]
+#Column	log(nHe/nH)	(F5.2)	? Helium abundance (log[N(He)/N(H)] (2)	[ucd=phys.abund.Y]
+#Column	e_log(nHe/nH)	(F5.2)	? Uncertainty flag on log(nHe/nH) (2)	[ucd=stat.error]
+#Column	SpClass	(a7)	MK-like Spectral type obtained in this study	[ucd=src.spType]
+#Column	He-class	(A4)	The Helium class obtained in this study	[ucd=meta.code.class]
+#Column	LumClass	(A4)	The luminosity class obtained in this study	[ucd=src.class.luminosity]
+#Column	SpNum	(F5.2)	The numerical form of MK-like Spectral type	[ucd=meta.code.class]
+#Column	HeNum	(I2)	The numerical form of Helium class	[ucd=meta.code.class]
+#Column	LumNum	(I1)	The numerical form of The luminosity class	[ucd=src.class.luminosity]
+
+#RESOURCE=yCat_100709010
+#Name: J/PASJ/70/S10
+#Title: GOLDRUSH I. UV magnitudes (Ono+, 2018)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/70/s10	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/70/s10	    IVOID of underlying data collection
+#INFO	creator=Ono Y.	    First author or institution
+#INFO	cites=bibcode:2018PASJ...70S..10O	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2018	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/70/S10	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-26/3ba	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_70_S10_table4:
+#Name: J/PASJ/70/S10/table4
+#Title: Spectroscopically identified galaxies and AGNs in our dropout samples
+#Column	_r	(F6.3)	Distance from center (00 39 11.21+00 17 39.12)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Type	(A8)	[Galaxies AGNs] Type	[ucd=src.class]
+#Column	HSC	(A14)	HSC designation (JHHMMSS+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Declination (J2000.0)	[ucd=pos.eq.dec;meta.main]
+#Column	zsp	(F6.3)	Spectroscopic redshift	[ucd=src.redshift]
+#Column	UVmag	(F4.1)	Apparent UV magnitude	[ucd=phot.mag;em.UV]
+#Column	UVMAG	(F5.1)	Absolute UV magnitude	[ucd=phys.magAbs]
+#Column	Sample	(I1)	[1/4] Sample (1)	[ucd=src.sample]
+#Column	Flag	(I1)	[1/2] Galaxy/AGN flag (1 = galaxy; 2 = AGN)	[ucd=meta.code.error]
+#Column	r_zsp	(a10)	Reference for spectroscopic redshift (2)	[ucd=meta.ref;pos.frame]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_100731315
+#Name: J/PASJ/73/1315
+#Title: Extragalactic X-ray binaries catalog (Inoue+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/73/1315	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/73/1315	    IVOID of underlying data collection
+#INFO	creator=Inoue Y.	    First author or institution
+#INFO	cites=bibcode:2021PASJ...73.1315I	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/73/1315	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-29-193	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_73_1315_csc2:
+#Name: J/PASJ/73/1315/csc2
+#Title: Main catalog including Chandra data only
+#Column	_r	(F6.3)	Distance from center (00 39 11.2128+00 17 39.1200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A22)	X-ray binary name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A13)	Source right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A14)	Source declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	LX2-10	(D12.5)	2-10keV luminosity	[ucd=phys.luminosity;em.X-ray.medium]
+#Column	Sat	(A1)	[XCS] Identification of the satellite which measured the source (1)	[ucd=meta.code]
+#Column	Host	(a16)	Host galaxy name	[ucd=meta.id.parent]
+#Column	RAH	(A11)	Host right ascension (J2000)	[ucd=pos.eq.ra]
+#Column	DEH	(A11)	Host declination (J2000)	[ucd=pos.eq.dec]
+#Column	a26	(F7.4)	Major angular diameter of the host galaxy	[ucd=phys.angSize]
+#Column	b/a	(F6.3)	Axial ratio between major and minor axes of the host galaxy	[ucd=phys.angSize;arith.ratio]
+#Column	PA	(I3)	Position angle of the host galaxy	[ucd=pos.posAng]
+#Column	Morph	(I2)	Morphology of the host galaxy, defined by de Vaucouleurs et al. (1991, Cat. VII/155)	[ucd=src.morph]
+#Column	Dist	(F7.3)	Distance to the host galaxy	[ucd=pos.distance]
+#Column	SFR	(F9.6)	? Star formation rate of the host galaxy	[ucd=phys.SFR]
+#Column	M*	(D12.5)	Stellar mass of the host galaxy	[ucd=src.class.starGalaxy]
+#Column	Cat	(A4)	Identification of the parent galaxy catalog (IRAS or LVG)	[ucd=meta.id;src.class.starGalaxy;meta.table]
+#Table	J_PASJ_73_1315_cxs:
+#Name: J/PASJ/73/1315/cxs
+#Title: Full catalog including Chandra, XMM-Newton & Swift data
+#Column	_r	(F6.3)	Distance from center (00 39 11.2128+00 17 39.1200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A22)	X-ray binary name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A13)	Source right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A14)	Source declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	LX2-10	(D12.5)	2-10keV luminosity	[ucd=phys.luminosity;em.X-ray.medium]
+#Column	Sat	(A1)	[XCS] Identification of the satellite which measured the source (1)	[ucd=meta.code]
+#Column	Host	(a16)	Host galaxy name	[ucd=meta.id.parent]
+#Column	RAH	(A11)	Host right ascension (J2000)	[ucd=pos.eq.ra]
+#Column	DEH	(A11)	Host declination (J2000)	[ucd=pos.eq.dec]
+#Column	a26	(F7.4)	Major angular diameter of the host galaxy	[ucd=phys.angSize]
+#Column	b/a	(F6.3)	Axial ratio between major and minor axes of the host galaxy	[ucd=phys.angSize;arith.ratio]
+#Column	PA	(I3)	Position angle of the host galaxy	[ucd=pos.posAng]
+#Column	Morph	(I2)	Morphology of the host galaxy, defined by de Vaucouleurs et al. (1991, Cat. VII/155)	[ucd=src.morph]
+#Column	Dist	(F7.3)	Distance to the host galaxy	[ucd=pos.distance]
+#Column	SFR	(F9.6)	? Star formation rate of the host galaxy	[ucd=phys.SFR]
+#Column	M*	(D12.5)	Stellar mass of the host galaxy	[ucd=src.class.starGalaxy]
+#Column	Cat	(A4)	Identification of the parent galaxy catalog (IRAS or LVG)	[ucd=meta.id;src.class.starGalaxy;meta.table]
+
+#RESOURCE=yCat_100740239
+#Name: J/PASJ/74/239
+#Title: Radio dichotomy of active galactic nuclei (Xiao+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/74/239	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/74/239	    IVOID of underlying data collection
+#INFO	creator=Xiao H.	    First author or institution
+#INFO	cites=bibcode:2022PASJ...74..239X	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/74/239	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-2a-7f	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_74_239_table1:
+#Name: J/PASJ/74/239/table1
+#Title: Radio sources of our sample
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(a17)	Source name (1)	[ucd=meta.id;meta.main]
+#Column	Class	(A1)	[ABQ] Sources classification (1) (2)	[ucd=meta.code.class]
+#Column	z	(F6.3)	Redshift (1)	[ucd=src.redshift]
+#Column	F6cm	(F6.3)	Radio flux density at 6 cm (1)	[ucd=phot.flux.density;em.radio.3-6GHz]
+#Column	Vmag	(F5.2)	Optical magnitude at V band (1)	[ucd=phot.mag;em.opt.V]
+#Column	B-V	(F5.2)	Color index of B-V (1)	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	E(B-V)	(F7.4)	Galaxy extinction	[ucd=phot.color.excess]
+#Column	RClass	(A2)	[RL RQ] New classification at radio band in this work (3)	[ucd=meta.code.class]
+#Column	_RA	(F9.5)	Positions from Quasars and Active Galactic Nuclei (13th Ed.), Veron-Cetty and Veron (2010, Cat. VII/258) (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Quasars and Active Galactic Nuclei (13th Ed.), Veron-Cetty and Veron (2010, Cat. VII/258) (declination part)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_100741209
+#Name: J/PASJ/74/1209
+#Title: SuGOHI VIII. Lens candidates (Wong+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/74/1209	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/74/1209	    IVOID of underlying data collection
+#INFO	creator=Wong K.C.	    First author or institution
+#INFO	cites=bibcode:2022PASJ...74.1209W	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/74/1209	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-2a-15s	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_74_1209_table1:
+#Name: J/PASJ/74/1209/table1
+#Title: Grade A and B lens candidates
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A18)	Name (HSC JHHMMSS+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F8.4)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F8.4)	Declination (J2000.0)	[ucd=pos.eq.dec;meta.main]
+#Column	zL	(F7.4)	Lens redshift from SDSS DR15	[ucd=src.redshift]
+#Column	zS	(F7.4)	? Redshift from other references	[ucd=src.redshift;pos.heliocentric]
+#Column	r_zS	(A1)	[+ds] References for zS (1)	[ucd=meta.ref;pos.frame]
+#Column	Grade	(A1)	[AB] Grade	[ucd=meta.note]
+#Column	Refs	(a7)	Recent publications that also identified these systems as lens candidates (2)	[ucd=meta.bib]
+#Table	J_PASJ_74_1209_table2:
+#Name: J/PASJ/74/1209/table2
+#Title: Grade C lens candidates
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A18)	Name (HSC JHHMMSS+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F8.4)	Right ascension (J2000.0)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F8.4)	Declination (J2000.0)	[ucd=pos.eq.dec;meta.main]
+#Column	zL	(F7.4)	Lens redshift from SDSS DR15	[ucd=src.redshift]
+
+#RESOURCE=yCat_100710006
+#Name: J/PASJ/71/6
+#Title: Galactic infrared bubbles (Hanaoka+, 2019)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/71/6	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/71/6	    IVOID of underlying data collection
+#INFO	creator=Hanaoka M.	    First author or institution
+#INFO	cites=bibcode:2019PASJ...71....6H	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2019	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/71/6	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-27-6	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_71_6_table2:
+#Name: J/PASJ/71/6/table2
+#Title: Summary of the central positions, radii, distances, and covering fractions of the IR bubbles
+#Column	_r	(F2)	Distance from center (116.305-62.420)[Galactic]	[ucd=pos.angDistance]
+#Column	Name	(A5)	Name	[ucd=meta.id;meta.main]
+#Column	GLON	(F7.3)	Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F7.3)	Galactic latitude	[ucd=pos.galactic.lat]
+#Column	Rad	(F5.2)	Radius	[ucd=phys.angSize]
+#Column	Dist	(F4.1)	? Distance	[ucd=pos.distance;pos.heliocentric]
+#Column	e_Dist	(F4.1)	? rms uncertainty in Dist	[ucd=stat.error]
+#Column	n_Dist	(A1)	[+] + when the nearer kinematic distance is adopted	[ucd=meta.note]
+#Column	r_Dist	(a13)	Distance reference (1)	[ucd=meta.ref;pos.frame]
+#Column	DGal	(F4.1)	? Galactocentric distance	[ucd=pos.distance]
+#Column	e_DGal	(F4.1)	? rms uncertainty on galactocentric distance	[ucd=stat.error;pos.distance;pos.galactocentric]
+#Column	R	(F5.2)	? Linear radius	[ucd=phys.size.radius]
+#Column	CF	(F5.2)	Covering fraction	[ucd=stat.fit.param]
+#Column	SimbadName	(a16)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_100740283
+#Name: J/PASJ/74/283
+#Title: NIR identified X-ray sources in Galactic bulge (Morihana+, 2022)
+#INFO	ivoid=ivo://cds.vizier/j/pasj/74/283	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/pasj/74/283	    IVOID of underlying data collection
+#INFO	creator=Morihana K.	    First author or institution
+#INFO	cites=bibcode:2022PASJ...74..283M	    Article or Data origin sources
+#INFO	journal=PASJ	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/PASJ/74/283	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bj-2a-8v	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_PASJ_74_283_table3:
+#Name: J/PASJ/74/283/table3
+#Title: NIR identified X-ray source catalog
+#Column	_r	(F5.2)	Distance from center (009.796720+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Seq	(I4)	X-ray catalog source number in Morihana et al. (2013ApJ...766...14M, Cat. J/ApJ/766/14)	[ucd=meta.id]
+#Column	CXOU	(A18)	CXOU J designation (HHMMSS.ss+DDMMSS.s)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	X-ray right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	X-ray declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	RANdeg	(F9.5)	NIR right ascension (J2000)	[ucd=pos.eq.ra]
+#Column	DENdeg	(F9.5)	NIR declination (J2000)	[ucd=pos.eq.dec]
+#Column	ePos	(F4.1)	X-ray position error (1{sigma})	[ucd=stat.error;pos]
+#Column	F0.5-8keV	(E8.1)	Photometric flux in the total (0.5-8.0keV) band (1)	[ucd=phot.flux;em.X-ray]
+#Column	F2-8keV	(E8.1)	? Photometric flux in the hard (2.0-8.0keV) band (1)	[ucd=phot.flux;em.X-ray]
+#Column	Jmag	(F5.2)	? Subaru J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	e_Jmag	(F5.2)	? Subaru J magnitude error	[ucd=stat.error;phot.mag]
+#Column	Hmag	(F5.2)	? Subaru H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	e_Hmag	(F5.2)	? Subaru H magnitude error	[ucd=stat.error;phot.mag]
+#Column	Ksmag	(F5.2)	? Subaru Ks magnitude	[ucd=phot.mag;em.IR.K]
+#Column	e_Ksmag	(F5.2)	? Subaru Ks magnitude error	[ucd=stat.error;phot.mag]

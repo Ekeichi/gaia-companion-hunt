@@ -1,0 +1,2162 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-19T13:43:42 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-19T13:43:42	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FMNRAS%2F53%2A&-c=009.79672+%2B00.29420&-c.rs=10&-out.max=20&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=106	
+#  106 catalogues with potential matches were examined.
+#
+#INFO	-c=009.796720+00.294200,rs=10.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_75311998
+#Name: J/MNRAS/531/1998
+#Title: ComPACT, ACT+Planck galaxy cluster cat. (Voskresenskaia+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/531/1998	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/531/1998	    IVOID of underlying data collection
+#INFO	creator=Voskresenskaia S.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.531.1998V	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/531/1998	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75311998	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-18	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_531_1998_compact:
+#Name: J/MNRAS/531/1998/compact
+#Title: Galaxy cluster catalogue
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A23)	ID of a ComPACT candidate	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F9.5)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	S	(I3)	Object mask area in pixels	[ucd=phys.area]
+#Column	pmax	(F19.16)	Maximum probability for an object	[ucd=stat.fit.goodness]
+#Column	SZcat	(A16)	Name of the object from the SZcat catalogue (1)	[ucd=meta.id]
+#Column	ACT	(A19)	Cluster name in the ACT DR5 catalogue (2)	[ucd=meta.id]
+#Column	PSZ2	(A18)	PSZ2 source name (3)	[ucd=meta.id]
+#Column	Priority	(A1)	Reliability of candidate along S area (4)	[ucd=meta.code]
+
+#RESOURCE=yCat_75322159
+#Name: J/MNRAS/532/2159
+#Title: Variable stars in the field of NGC 6558 (Arellano Ferro+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/532/2159	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/532/2159	    IVOID of underlying data collection
+#INFO	creator=Arellano Ferro A.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.532.2159A	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/532/2159	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75322159	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-01-29	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_532_2159_tablea:
+#Name: J/MNRAS/532/2159/tablea
+#Title: *General data for variables in the field of the cluster (table A2) and crossmatch between OGLE and Gaia DR3 (table A1)
+#Column	_r	(F6.3)	Distance from center (00 39 11.21+00 17 39.12)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	plotlc	(a6)	Show the light curves	[ucd=meta.ref.url]
+#Column	LC	(A2)	[LC] indicates available light curves	[ucd=meta.code]
+#Column	VName	(A3)	Variable name	[ucd=meta.id;meta.main]
+#Column	AName	(A5)	Other identifier	[ucd=meta.id]
+#Column	Vtype	(A5)	Variable type	[ucd=meta.note]
+#Column	<Vmag>	(F6.3)	? Mean V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	<Imag>	(F6.3)	Mean I magnitude	[ucd=phot.mag;em.opt.I]
+#Column	AV	(F6.3)	? Amplitude of variation in V	[ucd=arith.rate;phot.mag]
+#Column	AI	(F6.3)	? Amplitude of variation in I	[ucd=arith.rate;phot.mag]
+#Column	Per	(F10.6)	? Period	[ucd=time.period]
+#Column	Epoch	(F10.5)	? Epoch (JD-2450000)	[ucd=time.epoch]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Flag	(A1)	[mfu-] Flag (1)	[ucd=meta.code.error]
+#Column	OGLE	(A11)	OGLE name	[ucd=meta.id]
+#Column	GaiaDR3	(I19)	? GaiaDR3 name	[ucd=meta.id]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_75320424
+#Name: J/MNRAS/532/424
+#Title: Magellan/FIRE quasar [OIII] spectra (Temple+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/532/424	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/532/424	    IVOID of underlying data collection
+#INFO	creator=Temple M.J.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.532..424T	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/532/424	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75320424	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-11-06	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_532_424_table1:
+#Name: J/MNRAS/532/424/table1
+#Title: Source identification for new spectra
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A19)	SDSS source name (JHHMMSS.ss+DDMMSS.s)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F15.11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F8.5)	Redshift	[ucd=src.redshift]
+#Column	sp	(A2)	Show the spectrum	[ucd=meta.ref.url]
+#Column	FileName	(A11)	Name of the spectrum file in subdirectory fits	[ucd=meta.id;meta.file]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_75380605
+#Name: J/MNRAS/538/605
+#Title: Gaia RVS stellar labels using The Cannon (Das+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/538/605	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/538/605	    IVOID of underlying data collection
+#INFO	creator=Das P.B.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.538..605D	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/538/605	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75380605	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-05-22	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_538_605_rvs_gal:
+#Name: J/MNRAS/538/605/rvs_gal
+#Title: The Cannon predictions for stellar labels
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 source_id	[ucd=meta.id;meta.main]
+#Column	GaiaRVSSNR	(F12.7)	Signal-to-Noise of RVS spectra	[ucd=stat.snr]
+#Column	flagCannon	(A1)	[0/1] Cannon flag (1)	[ucd=meta.code.error]
+#Column	Teff	(F10.5)	Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(F10.5)	rms uncertainty on Teff	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F7.4)	Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F7.4)	rms uncertainty on logg	[ucd=stat.error]
+#Column	vsini	(F10.7)	Broadening velocity	[ucd=phys.veloc]
+#Column	e_vsini	(F10.7)	rms uncertainty on vsini	[ucd=stat.error;phys.veloc.rotat]
+#Column	[Fe/H]	(F9.7)	Fe abundance	[ucd=phys.abund.Fe]
+#Column	e_[Fe/H]	(F9.7)	rms uncertainty on [Fe/H]	[ucd=stat.error;phys.abund.Fe]
+#Column	[Ca/Fe]	(F9.7)	Ca abundance	[ucd=phys.abund]
+#Column	e_[Ca/Fe]	(F9.7)	rms uncertainty on [Ca/Fe]	[ucd=stat.error;phys.abund]
+#Column	[Ti/Fe]	(F9.7)	Ti abundance	[ucd=phys.abund]
+#Column	e_[Ti/Fe]	(F9.7)	rms uncertainty on [Ti/Fe]	[ucd=stat.error;phys.abund]
+#Column	[Si/Fe]	(F9.7)	Si abundance	[ucd=phys.abund]
+#Column	e_[Si/Fe]	(F9.7)	rms uncertainty on [Si/Fe]	[ucd=stat.error;phys.abund]
+#Column	[Ni/Fe]	(F9.7)	Ni abundance	[ucd=phys.abund]
+#Column	e_[Ni/Fe]	(F9.7)	rms uncertainty on [Ni/Fe]	[ucd=stat.error;phys.abund]
+#Column	chisq	(F9.5)	Chi2 value of stellar label fitting	[ucd=stat.fit.chi2]
+#Column	_RA	(F9.5)	Positions from Gaia DR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from Gaia DR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75370931
+#Name: J/MNRAS/537/931
+#Title: Chandra X-ray flares and dips (Dillmann+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/537/931	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/537/931	    IVOID of underlying data collection
+#INFO	creator=Dillmann S.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.537..931D	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/537/931	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75370931	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-07	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_537_931_catalog:
+#Name: J/MNRAS/537/931/catalog
+#Title: Chandra X-ray flares and dips
+#Column	_r	(F6.3)	Distance from center (00 39 11.21+00 17 39.12)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	CSCName	(A22)	Name of the source in the CSC, 2CXO JHHMMSS.s+DDMMSS	[ucd=meta.id;meta.main]
+#Column	TransType	(A1)	[F/D] Transient (F:flare, D:dip)	[ucd=meta.code]
+#Column	CSCFluxap-b	(D23.16)	? Broad band flux in the CSC	[ucd=phot.flux;em.X-ray]
+#Column	CSChardhm	(F19.16)	? Hard-to-medium hardness ratio	[ucd=phot.flux;arith.ratio]
+#Column	CSChard-ms	(F19.16)	? Medium-to-soft hardness ratio	[ucd=phot.flux;arith.ratio]
+#Column	CSChard-hs	(D22.15)	? Hard-to-soft hardness ratio	[ucd=phot.flux;arith.ratio]
+#Column	PSid	(I18)	? PanSTARRS-1 unique object ID	[ucd=meta.id]
+#Column	sepCSC-PS	(F11.8)	? Distance CSC-PS source	[ucd=pos.angDistance]
+#Column	GaiaId	(I19)	? Gaia unique object ID	[ucd=meta.id]
+#Column	sepCSC-Gaia	(D13.6)	? Distance CSC-GAIA source	[ucd=pos.angDistance]
+#Column	LSId	(I17)	? Legacy Survey DR10 ID	[ucd=meta.id]
+#Column	sepCSC-LS	(D14.7)	? Distance CSC-LS source	[ucd=pos.angDistance]
+#Column	2MASSId	(A16)	2MASS name	[ucd=meta.id]
+#Column	sepCSC-Sp	(F19.16)	? Distance CSC-SPEC source	[ucd=pos.angDistance]
+#Column	Spz	(D17.10)	? SDSS spectroscopic redshift	[ucd=src.redshift;pos.heliocentric]
+#Column	sepCSC-SDSS	(F9.6)	? Distance CSC-SDSS source	[ucd=pos.angDistance]
+#Column	SDSSType	(A1)	[S/G] SDSS type (S:star, G:galaxy)	[ucd=meta.code]
+
+#RESOURCE=yCat_75322875
+#Name: J/MNRAS/532/2875
+#Title: Extreme velocity stars in the Galaxy (Nelson+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/532/2875	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/532/2875	    IVOID of underlying data collection
+#INFO	creator=Nelson T.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.532.2875N	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/532/2875	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75322875	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	J_MNRAS_532_2875_table1:
+#Name: J/MNRAS/532/2875/table1
+#Title: Observational data gathered for the science program stars
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 source id	[ucd=meta.id;meta.main]
+#Column	Name	(A7)	Alias of star for the program	[ucd=meta.id]
+#Column	Obs	(A3)	Which observatory the data was gathered at (McD is McDonald Observatory, APO is Apache Point Observatory)	[ucd=meta.id;obs]
+#Column	RA_ICRS	(F8.4)	Right ascension of star (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F8.4)	Declination of star (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	Dist	(I5)	Distance estimate from the Bailer-Jones et al., (2021AJ....161..147B, Cat. I/352) catalog, using the photogeometric distances	[ucd=pos.distance]
+#Column	Gmag	(F5.2)	Gaia G band magnitude from Gaia DR3	[ucd=phot.mag;em.opt.V]
+#Column	RV	(F6.1)	Radial velocity measurement after barycentric correction (determined using iSpec)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RVcor	(F4.1)	Radial velocity measurement after barycentric correction (determined using iSpec)	[ucd=phys.veloc;pos.barycenter]
+#Column	SNR	(I2)	Signal to noise ratio for the data	[ucd=stat.snr]
+#Column	Ref	(a37)	Source of the HVS candidate examined	[ucd=meta.bib]
+#Table	J_MNRAS_532_2875_table4:
+#Name: J/MNRAS/532/2875/table4
+#Title: *Atmospheric parameters and abundances for stars used in this study
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A9)	Alias of star for the program	[ucd=meta.id;meta.main]
+#Column	Program	(a9)	Program label (1)	[ucd=meta.id;obs]
+#Column	Teff	(F6.1)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	logg	(F5.2)	? Surface gravity measurement provided by isochrones	[ucd=phys.gravity]
+#Column	[Fe/H]	(F8.5)	? [Fe/H] abundance measurement	[ucd=phys.abund]
+#Column	[Fe/H]LTE	(F8.5)	? LTE [Fe/H] abundance measurement from LoneStar	[ucd=phys.abund.Fe]
+#Column	xi	(F7.4)	? micro turbulence as measured by LoneStar	[ucd=phys.veloc.microTurb]
+#Column	[Na/H]	(F8.5)	? [Na/H] abundance measurement	[ucd=phys.abund]
+#Column	[Na/Fe]	(F8.5)	? [Na/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Mg/H]	(F8.5)	? [Mg/H] abundance measurement	[ucd=phys.abund]
+#Column	[Mg/Fe]	(F8.5)	? [Mg/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Mg/H]LTE	(F8.5)	? LTE [Mg/H] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Al/H]	(F8.5)	? [Al/H] abundance measurement	[ucd=phys.abund]
+#Column	[Al/Fe]	(F8.5)	? [Al/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Si/H]	(F8.5)	? [Si/H] abundance measurement	[ucd=phys.abund]
+#Column	[Si/Fe]	(F8.5)	? [Si/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Si/H]LTE	(F8.5)	? LTE [Si/H] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Ca/H]	(F8.5)	? [Ca/H] abundance measurement	[ucd=phys.abund]
+#Column	[Ca/Fe]	(F8.5)	? [Ca/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Ca/H]LTE	(F8.5)	? LTE [Ca/H] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Sc/H]	(F8.5)	? [Sc/H] abundance measurement	[ucd=phys.abund]
+#Column	[Sc/Fe]	(F8.5)	? [Sc/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Ti/H]	(F8.5)	? [Ti/H] abundance measurement	[ucd=phys.abund]
+#Column	[Ti/Fe]	(F8.5)	? [Ti/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Ti/H]LTE	(F8.5)	? LTE [Ti/H] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[V/H]	(F8.5)	? [V/H] abundance measurement	[ucd=phys.abund]
+#Column	[V/Fe]	(F8.5)	? [V/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Cr/H]	(F8.5)	? [Cr/H] abundance measurement	[ucd=phys.abund]
+#Column	[Cr/Fe]	(F8.5)	? [Cr/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Mn/H]	(F8.5)	? [Mn/H] abundance measurement	[ucd=phys.abund]
+#Column	[Mn/Fe]	(F8.5)	? [Mn/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Mn/H]LTE	(F8.5)	? LTE [Mn/H] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Co/H]	(F8.5)	? [Co/H] abundance measurement	[ucd=phys.abund]
+#Column	[Co/Fe]	(F8.5)	? [Co/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Co/H]LTE	(F8.5)	? LTE [Co/H] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Ni/H]	(F8.5)	? [Ni/H] abundance measurement	[ucd=phys.abund]
+#Column	[Ni/Fe]	(F8.5)	? [Ni/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Cu/H]	(F8.5)	? [Cu/H] abundance measurement	[ucd=phys.abund]
+#Column	[Cu/Fe]	(F8.5)	? [Cu/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Zn/H]	(F8.5)	? [Zn/H] abundance measurement	[ucd=phys.abund]
+#Column	[Zn/Fe]	(F8.5)	? [Zn/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Sr/H]	(F8.5)	? [Sr/H] abundance measurement	[ucd=phys.abund]
+#Column	[Sr/Fe]	(F8.5)	? [Sr/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Y/H]	(F8.5)	? [Y/H] abundance measurement	[ucd=phys.abund]
+#Column	[Y/Fe]	(F8.5)	? [Y/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Zr/H]	(F8.5)	? [Zr/H] abundance measurement	[ucd=phys.abund]
+#Column	[Zr/Fe]	(F8.5)	? [Zr/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Ba/H]	(F8.5)	? [Ba/H] abundance measurement	[ucd=phys.abund]
+#Column	[Ba/Fe]	(F8.5)	? [Ba/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[La/H]	(F8.5)	? [La/H] abundance measurement	[ucd=phys.abund]
+#Column	[La/Fe]	(F8.5)	? [La/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Nd/H]	(F8.5)	? [Nd/H] abundance measurement	[ucd=phys.abund]
+#Column	[Nd/Fe]	(F8.5)	? [Nd/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	[Eu/H]	(F8.5)	? [Eu/H] abundance measurement	[ucd=phys.abund]
+#Column	[Eu/Fe]	(F8.5)	? [Eu/Fe] abundance measurement from LoneStar	[ucd=phys.abund]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75323069
+#Name: J/MNRAS/532/3069
+#Title: Extreme radio variability in early-stage AGN (Jarvela+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/532/3069	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/532/3069	    IVOID of underlying data collection
+#INFO	creator=Jarvela E.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.532.3069J	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/532/3069	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75323069	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_532_3069_sample:
+#Name: J/MNRAS/532/3069/sample
+#Title: Basic properties of the (table 1)
+#Column	_r	(F6.3)	Distance from center (00 39 11.21+00 17 39.12)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	SDSS	(A19)	Source SDSS name	[ucd=meta.id;meta.main]
+#Column	Note	(A2)	Band the coordinates are from (1)	[ucd=meta.note]
+#Column	SName	(A10)	Short alias	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F6.3)	redshift	[ucd=src.redshift]
+#Column	Scale	(F6.3)	Scale at the redshift of the source	[ucd=instr.scale]
+#Column	logMBH	(F5.2)	logarithmic black hole mass (2)	[ucd=phys.mass]
+#Column	LSenv	(a12)	large-scale environment (3)	[ucd=meta.note]
+#Column	Host	(a25)	Host galaxy morphology (4)	[ucd=src.morph.type]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_75313973
+#Name: J/MNRAS/531/3973
+#Title: SPT-SZ MCMF catalog (Klein+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/531/3973	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/531/3973	    IVOID of underlying data collection
+#INFO	creator=Klein M.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.531.3973K	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/531/3973	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75313973	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-09-14	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_531_3973_catalog:
+#Name: J/MNRAS/531/3973/catalog
+#Title: SPT-SZ MCMF catalogue
+#Column	_r	(F4.1)	Distance from center (009.796720+00.2942)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	SPT	(A16)	Cluster name, SPT-CLJHHMM-DDMM (SPT_ID)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension of SZ centre (J2000) (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F8.4)	Declination of SZ centre (J2000) (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	Xi	(F17.14)	Highest detection significance in the filtered map (XI)	[ucd=stat.fit.goodness]
+#Column	theta	(F5.2)	Best fit core radius in arcmin (THETA)	[ucd=phys.angSize]
+#Column	Field	(a14)	Name of subfield (FIELD)	[ucd=obs.field]
+#Column	zBest	(F18.15)	MCMF photo-z of best counterpart (Z_BEST)	[ucd=src.redshift.phot]
+#Column	zspec	(F18.15)	? Spectroscopic redshift (z_spec)	[ucd=src.redshift]
+#Column	fcontBest	(F18.15)	Contamination estimator of best counterpart (F_CONT_BEST)	[ucd=stat.fit.param]
+#Column	LambdaBest	(F17.13)	Richness of best counterpart (LAMBDA_BEST)	[ucd=src.class.richness]
+#Column	RAMdeg	(F15.11)	? Right ascension of MCMF centre (RA_MCMF)	[ucd=pos.eq.ra]
+#Column	DEMdeg	(F15.11)	? Declination of MCMF centre (DEC_MCMF)	[ucd=pos.eq.dec]
+#Column	M500Best	(F17.14)	M500 marginalise over sys. uncertainties as in see Bocquet et al., 2019ApJ...878...55B, Cat. J/ApJ/878/55 (M_500_BEST)	[ucd=phys.mass]
+#Column	RABdeg	(F10.6)	Right ascension of MCMF based BCG candidate (RA_BCG)	[ucd=pos.eq.ra]
+#Column	DEBdeg	(F10.6)	Declination of MCMF based BCG candidate (DEC_BCG)	[ucd=pos.eq.dec]
+#Column	zDES1	(F9.6)	Redshift first DES MCMF counterpart (Z_DES_1)	[ucd=src.redshift;pos.heliocentric]
+#Column	fcontDES1	(F18.15)	Contamination estimator first DES MCMF counterpart (F_CONT_DES_1)	[ucd=stat.fit.param]
+
+#RESOURCE=yCat_75331782
+#Name: J/MNRAS/533/1782
+#Title: Stars assoc. and open clusters subgroups (Gregorio-Hetem+ 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/533/1782	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/533/1782	    IVOID of underlying data collection
+#INFO	creator=Gregorio-Hetem J.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.533.1782G	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/533/1782	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75331782	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_533_1782_table2:
+#Name: J/MNRAS/533/1782/table2
+#Title: Parameters estimated for the P50 members (probability over 50 percent)
+#Column	_r	(F2)	Distance from center (009.797+00.294)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Cluster	(A8)	Cluster name	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F7.3)	Mean right ascension of P50 members (ICRS) at Ep=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F6.3)	Standard deviation in right ascension	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F7.3)	Mean declination of P50 members (ICRS) at Ep=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F6.3)	Standard deviation in declination	[ucd=stat.error;pos.eq.dec]
+#Column	pmRA	(F6.2)	Proper motion along RA, pmRA*cos(DE)	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F5.2)	Standard deviation in pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F6.2)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F5.2)	Standard deviation in DEC	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Dist	(I4)	Distance obtained from the mean values of the modes	[ucd=pos.distance]
+#Column	e_Dist	(I3)	Uncertainty in Dist	[ucd=stat.error]
+#Column	NP50	(I4)	Number of P50 members identified on the basis of proper motion	[ucd=meta.number]
+#Column	RP50	(F5.2)	Cluster radius determined from the distribution of P50 members	[ucd=phys.size.radius]
+#Column	e_RP50	(F5.2)	Uncertainty in RP50	[ucd=stat.error]
+#Column	MP50	(I4)	Mass of P50 members	[ucd=phys.mass]
+#Column	Age	(I3)	Age	[ucd=time.age]
+#Column	E(B-V)	(F5.2)	Reddening	[ucd=phot.color.excess]
+#Column	AVmin	(F4.1)	Minimum visual extinction	[ucd=phys.absorption]
+#Column	AVmax	(F4.1)	Maximum visual extinction	[ucd=phys.absorption]
+#Column	Table	(A12)	Table name with members data	[ucd=meta.id;meta.table]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_col205:
+#Name: J/MNRAS/533/1782/col205
+#Title: Data for the member sources found in Col205
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_ic2602:
+#Name: J/MNRAS/533/1782/ic2602
+#Title: Data for the member sources found in IC2602
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_mrk38a:
+#Name: J/MNRAS/533/1782/mrk38a
+#Title: Data for the member sources found in Mrk38a
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_mrk38b:
+#Name: J/MNRAS/533/1782/mrk38b
+#Title: Data for the member sources found in Mrk38b
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_ngc2168:
+#Name: J/MNRAS/533/1782/ngc2168
+#Title: Data for the member sources found in NGC2168
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_ngc2659a:
+#Name: J/MNRAS/533/1782/ngc2659a
+#Title: Data for the member sources found in NGC2659a
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_ngc2659b:
+#Name: J/MNRAS/533/1782/ngc2659b
+#Title: Data for the member sources found in NGC2659b
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_ngc3532:
+#Name: J/MNRAS/533/1782/ngc3532
+#Title: Data for the member sources found in NGC3532
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_533_1782_ngc6494:
+#Name: J/MNRAS/533/1782/ngc6494
+#Title: Data for the member sources found in NGC6494
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 identifier	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F8.4)	Right ascension (ICRS) at Epoch=2016	[ucd=pos.eq.ra;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Right ascension error	[ucd=stat.error;pos.eq.ra]
+#Column	DE_ICRS	(F8.4)	Declination (ICRS) at Epoch=2016	[ucd=pos.eq.dec;meta.main]
+#Column	e_DE_ICRS	(F7.4)	Declination error	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F6.3)	Parallax	[ucd=pos.parallax]
+#Column	e_Plx	(F6.3)	Error in parallax	[ucd=stat.error;pos.parallax]
+#Column	pmRA	(F8.4)	Proper motion along RA, pmRA*cosDE	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F7.4)	Uncertainty on pmRA	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.4)	Proper motion along DE	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F7.4)	Uncertainty on DE	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Gmag	(F5.2)	? Gaia G magnitude	[ucd=phot.mag;em.opt]
+#Column	BP-RP	(F5.2)	? Gaia BP-RP colour	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Dmode	(F6.3)	Distance mode	[ucd=pos.distance]
+#Column	E_Dmode	(F6.3)	Dmode superior limit	[ucd=stat.error;stat.max]
+#Column	e_Dmode	(F6.3)	Dmode inferior limit	[ucd=stat.error]
+#Column	Pmemb	(F5.2)	Membership probability	[ucd=stat.probability]
+#Column	Mass	(F5.2)	? Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	? Mass inferior limit	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	? Mass superior limit	[ucd=stat.error;stat.max]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_75341775
+#Name: J/MNRAS/534/1775
+#Title: Spectroscopic masses of 249 evolved stars (Malla+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/534/1775	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/534/1775	    IVOID of underlying data collection
+#INFO	creator=Malla S.P.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.534.1775M	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/534/1775	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75341775	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_534_1775_table3:
+#Name: J/MNRAS/534/1775/table3
+#Title: TESS coverage and spectroscopic masses of the targets
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	more	(A1)	indicates data in tables 4 and 5	[ucd=meta.ref.url]
+#Column	TIC	(I9)	Star Identifier in the TESS Input Catalogue	[ucd=meta.id;meta.main]
+#Column	HD	(I6)	? HD Identifier	[ucd=meta.id]
+#Column	Name	(a15)	Commonly known name(s)	[ucd=meta.id]
+#Column	Tmag	(F5.2)	Tess Magnitude	[ucd=phot.mag;em.opt]
+#Column	Sector	(I2)	Number of sectors of data used in the analysis	[ucd=obs.field]
+#Column	MassM13	(F5.2)	? Spectroscopic mass from M13 (G1)	[ucd=phys.mass]
+#Column	e_MassM13	(F5.2)	? Error in spectroscopic mass from M13	[ucd=stat.error]
+#Column	MassJ15	(F5.2)	? Spectroscopic mass from J15 (G1)	[ucd=phys.mass]
+#Column	e_MassJ15	(F5.2)	? Error in spectroscopic mass from M13	[ucd=stat.error]
+#Column	MassW16	(F5.2)	? Spectroscopic mass from W16 (G1)	[ucd=phys.mass]
+#Column	e_MassW16	(F5.2)	? Error in spectroscopic mass from M13	[ucd=stat.error]
+#Column	MassG18	(F6.3)	? Spectroscopic mass from G18 (G1)	[ucd=phys.mass]
+#Column	e_MassG18	(F6.3)	? Error in spectroscopic mass from M13	[ucd=stat.error]
+#Column	MassS18	(F5.2)	? Spectroscopic mass from S18 (G1)	[ucd=phys.mass]
+#Column	e_MassS18	(F5.3)	? Error in spectroscopic mass from M13	[ucd=stat.error]
+#Column	Category	(A1)	[LH] Whether the star is a low- or high-luminosity star	[ucd=meta.code]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75330705
+#Name: J/MNRAS/533/705
+#Title: Young groups and clusters from GES and Gaia EDR3 (Wright+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/533/705	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/533/705	    IVOID of underlying data collection
+#INFO	creator=Wright N.J.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.533..705W	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/533/705	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75330705	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-24	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_533_705_data:
+#Name: J/MNRAS/533/705/data
+#Title: young stars with kinematics
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	RA_ICRS	(F10.6)	Right Ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F10.6)	Declination (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	Fpos	(A1)	[G2] G for (ICRS) at Ep=2016.0, 2 for J2000 (1)	[ucd=meta.code]
+#Column	Gmag	(F9.6)	? Gaia G-band photometric magnitude	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F9.6)	? Gaia BP-band photometric magnitude	[ucd=phot.mag;em.opt.V]
+#Column	RPmag	(F9.6)	? Gaia RP-band photometric magnitude	[ucd=phot.mag;em.opt.V]
+#Column	Jmag	(F6.3)	? 2MASS J-band photometric magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	? 2MASS H-band photometric magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Kmag	(F6.3)	? 2MASS K-band photometric magnitude	[ucd=phot.mag;em.IR.K]
+#Column	fNIR	(A3)	2MASS Near-IR photometric quality flag	[ucd=meta.code.qual;phot]
+#Column	RV	(F8.3)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	Teff	(I5)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	f_Teff	(A4)	Flag indicating how Teff was calculated (2)	[ucd=meta.code]
+#Column	logg	(F5.2)	? Spectroscopic surface gravity	[ucd=phys.gravity]
+#Column	Gamma	(F6.3)	? Spectroscopic Gamma index	[ucd=meta.code;spect.index]
+#Column	Tau	(F6.3)	? Spectroscopic Tau index	[ucd=spect.index]
+#Column	EWLi	(F5.1)	? Equivalent Width for the Li 6708 line	[ucd=spect.line.eqWidth]
+#Column	FWZIHa	(F7.3)	? Full-Width at Zero Intensity of Halpha	[ucd=spect.line.width]
+#Column	EWHa	(F7.3)	? Equivalent Width of H-alpha	[ucd=spect.line.eqWidth]
+#Column	Ha10	(F7.3)	? Width of H-alpha at 10%	[ucd=spect.line.eqWidth]
+#Column	vsini	(F7.2)	? Rotational velocity	[ucd=phys.veloc.rotat]
+#Column	plx	(F7.4)	? Gaia parallax	[ucd=pos.parallax.trig]
+#Column	pmRA	(F7.3)	? Proper motion in Right Ascension	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F7.3)	? Proper motion in Declination	[ucd=pos.pm;pos.eq.dec]
+#Column	_RA.icrs	(F10.6)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F10.6)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_75334068
+#Name: J/MNRAS/533/4068
+#Title: POSSUM RMs and galaxy group associations (Anderson+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/533/4068	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/533/4068	    IVOID of underlying data collection
+#INFO	creator=Anderson C.S.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.533.4068A	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/533/4068	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75334068	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-24	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_533_4068_table:
+#Name: J/MNRAS/533/4068/table
+#Title: POSSUM Rotation Measure (RM) measurement
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F15.11)	Right Ascension of RM source (J2000) (RAdeg)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination of RM source (J2000) (DEdeg)	[ucd=pos.eq.dec;meta.main]
+#Column	SBID	(I5)	ASKAP Telescope Scheduling Block ID (sbid)	[ucd=meta.id;obs]
+#Column	peakRM	(D22.15)	Peak RM (peak_RM_radmm)	[ucd=phys.polarization.rotMeasure]
+#Column	e_peakRM	(F21.18)	Error in Peak RM (peak_RM_err_radmm)	[ucd=stat.error]
+#Column	peakRMc	(F26.20)	Peak RM with foreground scalar correction (peak_RM_foreground_corrected_radmm)	[ucd=phys.polarization.rotMeasure]
+#Column	peakRMfor	(F23.19)	Peak RM with surrounding foreground scalar (peak_RM_foreground_estimate_radmm)	[ucd=phys.polarization.rotMeasure]
+#Column	Ipeak	(F8.3)	Stokes I peak flux density (stokes_I_peak_flux_density_mJy)	[ucd=phys.polarization.stokes]
+#Column	e_Ipeak	(F6.3)	Stokes I peak flux density (stokes_I_peak_flux_density_err_mJy)	[ucd=stat.error]
+#Column	PI	(F21.17)	Polarised intensity (pol_int_mJy)	[ucd=phot.flux.density]
+#Column	e_PI	(F21.18)	Error in polarised intensity (pol_int_err_mJy)	[ucd=stat.error]
+#Column	polsnr	(F20.15)	Signal-to-noise ratio of polarised intensity (pol_snr)	[ucd=stat.snr]
+#Column	RAndeg	(F9.5)	Right Ascension of nearest group (nearest_group_ra_deg)	[ucd=pos.eq.ra]
+#Column	DEndeg	(F9.5)	Declination of nearest group (nearest_group_dec_deg)	[ucd=pos.eq.dec]
+#Column	TnestID	(I6)	Tully NEST ID (tully_nest_ID)	[ucd=meta.id]
+#Column	MKnestID	(a20)	MK NEST ID (MK_nest_ID)	[ucd=meta.id]
+#Column	nearb	(F30.19)	Fiducial scaled impact parameter to nearest group member (nearest_group_scaled_impact_parameter)	[ucd=src.impactParam;pos.lg]
+#Column	nearr2td	(F20.17)	Angular size of splashback radius region (nearest_group_angular_r_2t_degs)	[ucd=phys.angSize;obs.field]
+#Column	nearr2tM	(F20.17)	Physical size of splashback radius region (nearest_group_r_2t_Mpc)	[ucd=phys.size.radius;obs.field]
+#Column	nearDist	(F18.15)	Distance to nearest group from Earth (nearest_group_dist_from_earth_Mpc)	[ucd=pos.distance]
+#Column	nearRVcmb	(F6.1)	CMB-relative velocity of nearest group (nearest_group_cmb_relative_velocity_km_per_sec)	[ucd=spect.dopplerVeloc;pos.lg]
+#Column	nearM	(F16.1)	Mass of nearest group (nearest_group_nest_mass_Msol)	[ucd=phys.mass]
+#Column	nearNmemb	(F4.1)	Number of members in the nearest group (nearest_group_number_of_members)	[ucd=meta.number]
+
+#RESOURCE=yCat_75310137
+#Name: J/MNRAS/531/137
+#Title: GALAH DR3 RR Lyrae abundances (D'Orazi+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/531/137	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/531/137	    IVOID of underlying data collection
+#INFO	creator=D&apos;Orazi V.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.531..137D	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/531/137	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75310137	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-11-06	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	J2000_2000.000:	eq_FK5 J2000
+#Table	J_MNRAS_531_137_table1:
+#Name: J/MNRAS/531/137/table1
+#Title: Atmospheric parameters and abundances
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000], at Epoch=J2000.0	[ucd=pos.angDistance]
+#Column	GALAH	(I15)	GALAH identifier	[ucd=meta.id;meta.main]
+#Column	Teff	(I4)	Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F5.2)	Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F5.2)	Surface gravity	[ucd=stat.error]
+#Column	Vmic	(F5.2)	Micro-turbulence velocity	[ucd=phys.veloc.microTurb]
+#Column	e_Vmic	(F5.2)	Micro-turbulence velocity error	[ucd=stat.error]
+#Column	[Fe/H]	(F5.2)	Abundance [Fe/H]	[ucd=phys.abund.Fe]
+#Column	e_[Fe/H]	(F5.2)	Error on [Fe/H]	[ucd=stat.error;phys.abund.Fe]
+#Column	[Mg/Fe]	(F5.2)	? Abundance [Mg/Fe]	[ucd=phys.abund]
+#Column	e_[Mg/Fe]	(F4.1)	? Error on [Mg/Fe]	[ucd=stat.error;phys.abund]
+#Column	[Ca/Fe]	(F5.2)	? Abundance [Ca/Fe]	[ucd=phys.abund]
+#Column	e_[Ca/Fe]	(F5.2)	? Error on [Ca/Fe]	[ucd=stat.error;phys.abund]
+#Column	[Si/Fe]	(F5.2)	? Abundance [Si/Fe]	[ucd=phys.abund]
+#Column	e_[Si/Fe]	(F5.2)	? Error on [Si/Fe]	[ucd=stat.error;phys.abund]
+#Column	[Y/Fe]	(F5.2)	? Abundance [Y/Fe]	[ucd=phys.abund]
+#Column	e_[Y/Fe]	(F5.2)	? Error on [Y/Fe]	[ucd=stat.error;phys.abund]
+#Column	[Ba/Fe]	(F5.2)	? Abundance [Ba/Fe]	[ucd=phys.abund]
+#Column	e_[Ba/Fe]	(F5.2)	? Error on [Ba/Fe]	[ucd=stat.error;phys.abund]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75360498
+#Name: J/MNRAS/536/498
+#Title: Evolution of Sun-like stars (Lehmann+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/536/498	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/536/498	    IVOID of underlying data collection
+#INFO	creator=Lehmann C.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.536..498L	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/536/498	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75360498	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-24	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_536_498_catalog:
+#Name: J/MNRAS/536/498/catalog
+#Title: Value added catalogue
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	GALAH	(I15)	GALAH DR3 Object ID (sobject_id) (sobject_id)	[ucd=meta.id;meta.main]
+#Column	Agemp	(F4.1)	? Age q2_output (age_mp)	[ucd=time.age]
+#Column	E_Agemp	(F6.3)	? Age upper limit (1sigma) q2_output (age_ul1s)	[ucd=stat.error;stat.max]
+#Column	e2_Agemp	(F6.3)	? Age lower limit (2sigma) q2_output (age_ll2s)	[ucd=time.age;stat.min]
+#Column	E2_Agemp	(F6.3)	? Age upper limit (2sigma) q2_output (age_ul2s)	[ucd=time.age;stat.max]
+#Column	Agemean	(F6.3)	? Mean age q2_output (age_mean)	[ucd=time.age;stat.mean]
+#Column	Teff	(F6.1)	Spectroscopic temperature (teff)	[ucd=phys.temperature.effective]
+#Column	logg	(F7.4)	Spectroscopic surface gravity (logg)	[ucd=phys.gravity]
+#Column	[Fe/H]	(E9.2)	Spectroscopic metallicity (feh)	[ucd=phys.abund.Fe]
+#Column	RV	(E9.2)	Radial_velocity (RV)	[ucd=phys.veloc;pos.heliocentric]
+#Column	f_RV	(A4)	[F/T] Radial velocity flag (RV_flag)	[ucd=meta.code]
+#Column	Teffnc	(F6.1)	Photometric effective temperature (teff_nc)	[ucd=phys.temperature.effective]
+#Column	loggnc	(F7.4)	Photometric surface gravity (logg_nc)	[ucd=phys.gravity]
+#Column	[Fe/H]nc	(E9.2)	Photometric metallicity (feh_nc)	[ucd=phys.abund.Fe]
+#Column	AgeMed	(F4.1)	Median_age_SAMD (aMedian_gfunc)	[ucd=time.age]
+#Column	AgeMode	(F4.1)	? Mode_age_SAMD (aMode_gfunc)	[ucd=time.age]
+#Column	_RA	(F9.5)	Position from GALAH DR3 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Position from GALAH DR3 (declination part)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75361057
+#Name: J/MNRAS/536/1057
+#Title: CVs from SDSS-V (Inight+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/536/1057	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/536/1057	    IVOID of underlying data collection
+#INFO	creator=Inight K.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.536.1057I	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/536/1057	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75361057	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-24	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_536_1057_table1:
+#Name: J/MNRAS/536/1057/table1
+#Title: Summary of the spectroscopic samples used to train and test the CNN
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	SDSS	(A23)	Unique reference for the SDSS object (JHHMMSS.ss+DDMMSS.s)	[ucd=meta.id;meta.main]
+#Column	Name	(A29)	Other name (where available)	[ucd=meta.id]
+#Column	GaiaEDR3	(I19)	? The unique source_id of the Gaia EDR3 counterpart source_id	[ucd=meta.id]
+#Column	Per	(F11.8)	? Orbital period	[ucd=time.period]
+#Column	e_Per	(F11.8)	? Orbital period error	[ucd=stat.error]
+#Column	n_Per	(A2)	[*: ] Note on Per (1)	[ucd=meta.note]
+#Column	Gmag	(F17.14)	? G-band magnitude from the Gaia EDR3 survey	[ucd=phot.mag;em.opt]
+#Column	Distance	(F18.13)	? Distance from Bailer-Jones et al. (2021AJ....161..147B, Cat. I/352)	[ucd=pos.distance]
+#Column	Vtype	(A9)	Classification using the taxonomy defined in 2023MNRAS.524.4867I (2)	[ucd=meta.code.class;src.class]
+#Column	Ref-disc	(a27)	BibCode of the earliest identification of this CV	[ucd=meta.bib.bibcode]
+#Column	Ref-sp	(a19)	BibCode of the first published spectrum	[ucd=meta.bib.bibcode]
+#Column	Ref-P	(a27)	BibCode of the source of the orbital period	[ucd=meta.bib.bibcode]
+#Column	RAJ2000	(F15.11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75352562
+#Name: J/MNRAS/535/2562
+#Title: Stellar surface inform. from CaII H&K lines (Cretignier+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/535/2562	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/535/2562	    IVOID of underlying data collection
+#INFO	creator=Cretignier M.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.535.2562C	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/535/2562	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75352562	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-13	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_535_2562_table_e1:
+#Name: J/MNRAS/535/2562/table_e1
+#Title: Stars used for the E1 empirical profiles
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Index	(I3)	[0/106] Index of the table	[ucd=meta.id]
+#Column	Name	(a11)	Star name	[ucd=meta.id;meta.main]
+#Column	Inst	(A7)	Instrument	[ucd=meta.id;instr]
+#Column	Teff	(I4)	[3451/5934] Stellar effective temperature	[ucd=phys.temperature.effective]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75343654
+#Name: J/MNRAS/534/3654
+#Title: Membership of variable stars in Galactic GC (Prudil+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/534/3654	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/534/3654	    IVOID of underlying data collection
+#INFO	creator=Prudil Z.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.534.3654P	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/534/3654	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75343654	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-13	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_534_3654_clusters:
+#Name: J/MNRAS/534/3654/clusters
+#Title: Studied clusters
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Cluster	(a8)	Cluster name	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Simbad right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Simbad declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	N	(I3)	Number of stars in members.dat table	[ucd=meta.number]
+#Column	SName	(a19)	Simbad name of the cluster	[ucd=meta.id]
+#Table	J_MNRAS_534_3654_members:
+#Name: J/MNRAS/534/3654/members
+#Title: Variable stars and their cluster membership probabilities (table 2)
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Cluster	(a8)	Cluter name	[ucd=meta.id.parent]
+#Column	VName	(a10)	Variable name	[ucd=meta.id;meta.main]
+#Column	Cooframe	(A2)	Coordinate reference frame (1)	[ucd=meta.code]
+#Column	RAdeg	(F12.8)	? Right Ascension (J2000) except if Cooframe = XA for NGC 1851 stars	[ucd=pos.eq.ra]
+#Column	DEdeg	(F12.8)	? Declination (J2000) except if Cooframe = XA for NGC 1851 stars	[ucd=pos.eq.dec]
+#Column	Vartype	(a6)	Variability type	[ucd=meta.note]
+#Column	Period	(F7.4)	? Variability periods	[ucd=src.var]
+#Column	Memprob	(F10.5)	? Membership probability	[ucd=stat.fit.goodness]
+#Column	Probname	(A2)	Code for membership probability (2)	[ucd=meta.code.member]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75303391
+#Name: J/MNRAS/530/3391
+#Title: Pristine Inner Galaxy Survey PIGS VIII (Ardern-Arentsen+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/530/3391	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/530/3391	    IVOID of underlying data collection
+#INFO	creator=Ardern-Arentsen A.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.530.3391A	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/530/3391	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75303391	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-11-06	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_530_3391_tabled2:
+#Name: J/MNRAS/530/3391/tabled2
+#Title: PIGS stellar parameters
+#Column	_r	(F6.3)	Distance from center (009.79672000000+00.29420000000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Star	(A27)	Unique Pristine target name, Pristine_HHMMSS.ss+DDMMSS.s (starname)	[ucd=meta.id;meta.main]
+#Column	Field	(a19)	AAT field name (see Table D1), FieldDDD.d+DD.d (fieldname)	[ucd=obs.field]
+#Column	GaiaDR3	(I19)	Gaia DR3 source ID (source_id)	[ucd=meta.id]
+#Column	RA_ICRS	(F15.11)	Right ascension (ICRS) at Ep=2016.0 from Gaia DR3 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination from (ICRS) at Ep=2016.0 Gaia DR3 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F24.20)	[] Galactic longitude (l)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F20.16)	Galactic latitude (b)	[ucd=pos.galactic.lat]
+#Column	E(B-V)	(F19.16)	? Reddening E(B-V) from Green et al. (2019ApJ...887...93G) (ebv_green19)	[ucd=phot.color.excess]
+#Column	SNR4000-4100	(F21.16)	Signal-to-noise ratio between 3993-4093 (SNR_4000_4100)	[ucd=stat.snr]
+#Column	SNR5000-5100	(F21.16)	Signal-to-noise ratio between 4993-5093 (SNR_5000_5100)	[ucd=stat.snr]
+#Column	SNRCaT	(F21.16)	Signal-to-noise ratio in the calcium triplet (red arm) (SNR_CaT)	[ucd=stat.snr]
+#Column	RV	(F22.16)	FXCOR radial velocity (rv)	[ucd=phys.veloc;pos.heliocentric]
+#Column	TeffF	(F18.13)	FERRE effective temperature (teff_ferre)	[ucd=phys.temperature.effective]
+#Column	loggF	(F19.16)	FERRE surface gravity (logg_ferre)	[ucd=phys.gravity]
+#Column	[Fe/H]F	(F19.16)	FERRE metallicity (feh_ferre)	[ucd=phys.abund.Fe]
+#Column	[C/Fe]F	(F19.16)	FERRE carbon over iron abundance (cfe_ferre)	[ucd=phys.abund]
+#Column	mccor100	(F22.19)	? median Placco et al. (2014ApJ...797...21P) evolutionary carbon correction (mccor100)	[ucd=arith.factor]
+#Column	s_nccor100	(F22.19)	? standard deviation of Placco et al. (2014ApJ...797...21P) evolutionary carbon correction (sccor100)	[ucd=arith.factor;time.age]
+#Column	chi2F	(F19.16)	FERRE log chi square (chi2_ferre)	[ucd=stat.fit.chi2]
+#Column	TeffU	(F19.13)	? ULySS effective temperature (teff_ulyss)	[ucd=phys.temperature.effective]
+#Column	loggU	(F19.16)	? ULySS surface gravity (logg_ulyss)	[ucd=phys.gravity]
+#Column	[Fe/H]U	(F19.16)	? ULySS metallicity (feh_ulyss)	[ucd=phys.abund.Fe]
+#Column	srrU	(F21.16)	? ULySS signal-to-residual ratio (srr_ulyss)	[ucd=stat.fit.omc]
+#Column	sigU	(F21.15)	? ULySS broadening width (sig_ulyss)	[ucd=spect.line.broad]
+#Column	fbpC2aU	(F19.16)	? ULySS fraction of rejected pixels in the fit between 4600-4800{AA} (f_badpix_C2a_ulyss)	[ucd=stat.fit.param]
+#Column	fbpC2bU	(F19.16)	? ULySS fraction of rejected pixels in the fit between 5000-5200{AA} (f_badpix_C2b_ulyss)	[ucd=stat.fit.param]
+#Column	double	(A5)	[false/true ] if True, the CaT spectrum is clearly double-lined (most likely chance-alignment) (double)	[ucd=meta.code]
+#Column	goodF	(A5)	[false/true ] if True, star passes all Arentsen et al. (2020MNRAS.496.4964A) quality flags (FERRE case) (good_ferre)	[ucd=meta.code.qual]
+#Column	goodU	(A5)	[false/true ] if True, star passes all Arentsen et al. (2020MNRAS.496.4964A) quality flags (ULySS case) (good_ulyss)	[ucd=meta.code.qual]
+
+#RESOURCE=yCat_75371444
+#Name: J/MNRAS/537/1444
+#Title: SRG/eROSITA CT AGN cand. in Lockman Hole (Belvedersky+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/537/1444	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/537/1444	    IVOID of underlying data collection
+#INFO	creator=Belvedersky M.I.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.537.1444B	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/537/1444	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75371444	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_537_1444_tablea1:
+#Name: J/MNRAS/537/1444/tablea1
+#Title: SRG/eROSITA CT AGN candidates in Lockman Hole, bright sample
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	srcid	(I4)	SRG/eROSITA short unique source ID (srcid)	[ucd=meta.id]
+#Column	Name	(A21)	SRG/eROSITA source name, SRGe JHHMMSS.s+DDMMSS (NAME)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F15.11)	SRG/eROSITA right ascension (J2000) (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	SRG/eROSITA declination (J2000) (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	ePos	(F10.7)	SRG/eROSITA positional uncertainty (98% confidence) (POS_R98)	[ucd=stat.error;stat.fit.param]
+#Column	Cts	(F12.7)	SRG/eROSITA source count number (CTS)	[ucd=phot.count;em.X-ray]
+#Column	e_Cts	(F10.7)	? SRG/eROSITA source count number error (CTS_ERR)	[ucd=stat.error]
+#Column	F0.5-2.0	(D13.6)	SRG/eROSITA source flux in the 0.5-2.0keV energy range (FLUX_05-20)	[ucd=phot.flux;em.X-ray]
+#Column	e_F0.5-2.0	(D13.6)	? SRG/eROSITA source flux error in the 0.5-2.0keV energy range (FLUX_05-20_ERR)	[ucd=stat.error]
+#Column	Cat	(I1)	[1/3] Category of a reflection-dominated CT AGN candidate (category) (1)	[ucd=meta.code]
+#Column	DESI	(A16)	Optical counterpart ID from Bykov et al. (2022, AstL, 48, 653, doi.org/10.1134/S1063773722110044) (desi_id)	[ucd=meta.id;spect.dopplerVeloc.opt]
+#Column	RADdeg	(F18.14)	Optical counterpart right ascension (J2000) (desi_ra)	[ucd=pos.eq.ra]
+#Column	DEDdeg	(F18.15)	Optical counterpart declination (J2000) (desi_dec)	[ucd=pos.eq.dec]
+#Column	mo1-PhIndex	(F6.3)	? Photon index derived using the phabs*powerlaw XSPEC model (model 1) (mo1_PhoIndex)	[ucd=spect.index]
+#Column	mo2-PhIndex	(F4.1)	? Photon index derived using the phabs*zphabs*zpowerlw XSPEC model (model 2) (mo2_PhoIndex)	[ucd=spect.index]
+#Column	mo2-nH	(F22.18)	? Intrinsic absorption derived using the phabs*zphabs*zpowerlw XSPEC model (model 2) (mo2_nH)	[ucd=phys.columnDensity]
+#Column	z	(F20.17)	Redshift (z)	[ucd=src.redshift]
+#Column	n_z	(A1)	[ps] spectroscopic (s) or photometric (p) redshift (is_z_spec)	[ucd=meta.note]
+#Table	J_MNRAS_537_1444_tablea2:
+#Name: J/MNRAS/537/1444/tablea2
+#Title: SRG/eROSITA CT AGN candidates in Lockman Hole, faint sample
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	srcid	(I4)	SRG/eROSITA short unique source ID (srcid)	[ucd=meta.id]
+#Column	Name	(A21)	SRG/eROSITA source name, SRGe JHHMMSS.s+DDMMSS (NAME)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F15.11)	SRG/eROSITA right ascension (J2000) (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	SRG/eROSITA declination (J2000) (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	ePos	(F10.7)	SRG/eROSITA positional uncertainty (98% confidence) (POS_R98)	[ucd=stat.error;stat.fit.param]
+#Column	Cts	(F12.7)	SRG/eROSITA source count number (CTS)	[ucd=phot.count;em.X-ray]
+#Column	e_Cts	(F10.7)	? SRG/eROSITA source count number error (CTS_ERR)	[ucd=stat.error]
+#Column	F0.5-2.0	(D13.6)	SRG/eROSITA source flux in the 0.5-2.0keV energy range (FLUX_05-20)	[ucd=phot.flux;em.X-ray]
+#Column	e_F0.5-2.0	(D13.6)	? SRG/eROSITA source flux error in the 0.5-2.0keV energy range (FLUX_05-20_ERR)	[ucd=stat.error]
+#Column	Cat	(I1)	[1/3] Category of a reflection-dominated CT AGN candidate (category) (1)	[ucd=meta.code]
+#Column	DESI	(A16)	Optical counterpart ID from Bykov et al. (2022, AstL, 48, 653, doi.org/10.1134/S1063773722110044) (desi_id)	[ucd=meta.id;spect.dopplerVeloc.opt]
+#Column	RADdeg	(F18.14)	Optical counterpart right ascension (J2000) (desi_ra)	[ucd=pos.eq.ra]
+#Column	DEDdeg	(F18.15)	Optical counterpart declination (J2000) (desi_dec)	[ucd=pos.eq.dec]
+#Column	mo1-PhIndex	(F6.3)	? Photon index derived using the phabs*powerlaw XSPEC model (model 1) (mo1_PhoIndex)	[ucd=spect.index]
+#Column	mo2-PhIndex	(F4.1)	? Photon index derived using the phabs*zphabs*zpowerlw XSPEC model (model 2) (mo2_PhoIndex)	[ucd=spect.index]
+#Column	mo2-nH	(F22.18)	? Intrinsic absorption derived using the phabs*zphabs*zpowerlw XSPEC model (model 2) (mo2_nH)	[ucd=phys.columnDensity]
+#Column	z	(F20.17)	Redshift (z)	[ucd=src.redshift]
+#Column	n_z	(A1)	[ps] spectroscopic (s) or photometric (p) redshift (is_z_spec)	[ucd=meta.note]
+
+#RESOURCE=yCat_75371459
+#Name: J/MNRAS/537/1459
+#Title: Activity diagnostic via PCA of visible spectra (Tous+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/537/1459	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/537/1459	    IVOID of underlying data collection
+#INFO	creator=Tous J.L.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.537.1459T	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/537/1459	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75371459	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_537_1459_tablea1:
+#Name: J/MNRAS/537/1459/tablea1
+#Title: DPS-PC3 coordinates, spectral class, probability of BPT type, and activity class inferred from the traditional BPT-NII diagram
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	objID	(I19)	SDSS object identifier	[ucd=meta.id;meta.main]
+#Column	PC3	(F7)	Projection of spectrum onto 3rth component	[ucd=stat.fit.param]
+#Column	DeltaPS	(F7)	Distance from the passive sequence	[ucd=stat.fit.param]
+#Column	SpClass	(A2)	[AC PS TR] Spectral class from Tous et al. (2020MNRAS.495.4135T) (1)	[ucd=src.spType]
+#Column	Pstarforming	(F7)	Probability of being star forming (2)	[ucd=stat.fit.goodness]
+#Column	Pcomposite	(F7)	Probability of being composite (2)	[ucd=stat.fit.goodness]
+#Column	PLINER	(F7)	Probability of being LINER (2)	[ucd=stat.fit.goodness]
+#Column	PSeyfert	(F7)	Probability of being Seyfert (2)	[ucd=stat.fit.goodness]
+#Column	BPTClass	(A12)	Activity class from BPT-NII diagram	[ucd=meta.code.class]
+#Column	Sloan	(a5)	Display the SDSS data for this object	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Positions from SDSS DR 16 (right ascension part)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Positions from SDSS DR 16 (declination part)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75371763
+#Name: J/MNRAS/537/1763
+#Title: B-type stars in NGC 6834 (Ruiz Diaz+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/537/1763	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/537/1763	    IVOID of underlying data collection
+#INFO	creator=Ruiz Diaz M.A.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.537.1763R	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/537/1763	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75371763	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_537_1763_table2:
+#Name: J/MNRAS/537/1763/table2
+#Title: Photometric data
+#Column	_r	(F6.3)	Distance from center (009.7967200000+00.2942000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F14.10)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F14.10)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Name	(A19)	2MASS identifier (if available) JHHMMSS.ss+DDMMSS.s	[ucd=meta.id;meta.main]
+#Column	SourceID	(A14)	IGAPS identifier (if available) NNNNNN-N-NNNNN	[ucd=meta.id]
+#Column	Source	(A5)	Source catalog of the gri magnitudes	[ucd=meta.bib]
+#Column	Umag	(F8.3)	? U magnitude	[ucd=phot.mag;em.opt.U]
+#Column	e_Umag	(F8.3)	? Error in U magnitude	[ucd=stat.error;phot.mag]
+#Column	gmag	(F8.3)	? g magnitude	[ucd=phot.mag;em.opt.B]
+#Column	e_gmag	(F8.3)	? Error in g magnitude	[ucd=stat.error;phot.mag]
+#Column	rmag	(F8.3)	? r magnitude	[ucd=phot.mag;em.opt.R]
+#Column	e_rmag	(F8.3)	? Error in r magnitude	[ucd=stat.error;phot.mag]
+#Column	imag	(F8.3)	? i magnitude	[ucd=phot.mag;em.opt.I]
+#Column	e_imag	(F8.3)	? Error in i magnitude	[ucd=stat.error;phot.mag]
+#Column	Hamag	(F8.3)	? Halpha magnitude	[ucd=phot.flux;em.line.Halpha]
+#Column	e_Hamag	(F8.3)	? Error in Halpha magnitude	[ucd=stat.error;phot.mag]
+#Table	J_MNRAS_537_1763_table4:
+#Name: J/MNRAS/537/1763/table4
+#Title: Spectral classification and fundamental parameters for stars with GMOS spectroscopic observations
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	NGC6834	(I3)	? Funfschilling (1967ZA.....66..440F) identification, NGC 6834 NNN in Simbad	[ucd=meta.id;meta.main]
+#Column	2MASS	(A16)	2MASS identification, HHMMSSss+DDMMSSs	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	gmag	(F5.2)	g magnitude	[ucd=phot.mag;em.opt.B]
+#Column	SpType	(a8)	MK spectral type	[ucd=src.spType]
+#Column	Teff	(I5)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Error in effective temperature	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F5.2)	? Surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F5.2)	? Error in surface gravity	[ucd=stat.error]
+#Column	VMAG	(F5.2)	? Absolute visual magnitude	[ucd=phys.magAbs]
+#Column	BC	(F5.2)	? Bolometric correction	[ucd=phot.mag.bc]
+#Column	(B-V)0	(F5.2)	? Intrinsic color index	[ucd=phot.color;em.opt.B;em.opt.V]
+#Column	Member	(A2)	[m nm] Membership to the cluster, m = member, nm = not member	[ucd=meta.code.member]
+#Table	J_MNRAS_537_1763_table5:
+#Name: J/MNRAS/537/1763/table5
+#Title: Extinction and absorption values for stars
+#Column	_r	(F6.3)	Distance from center (009.79672000000+00.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(a23)	Funfschilling (1967ZA.....66..440F) identification, NGC 6834 NNN or 2MASS id	[ucd=meta.id;meta.main]
+#Column	2MASS	(A16)	2MASS identification, HHMMSSss+DDMMSSs	[ucd=meta.id]
+#Column	gMAG	(F5.2)	Absolute g magnitude	[ucd=phys.magAbs]
+#Column	Ag	(F5.2)	Extinction in g band	[ucd=phys.absorption]
+#Column	rMAG	(F5.2)	Absolute r magnitude	[ucd=phys.magAbs]
+#Column	Ar	(F5.2)	Extinction in r band	[ucd=phys.absorption]
+#Column	iMAG	(F5.2)	Absolute i magnitude	[ucd=phys.magAbs]
+#Column	Ai	(F5.2)	Extinction in i band	[ucd=phys.absorption]
+#Column	HaMAG	(F5.2)	Absolute Halpha magnitude	[ucd=phys.magAbs]
+#Column	AHa	(F5.2)	Extinction in Halpha band	[ucd=phys.absorption]
+#Column	E(g-r)	(F5.2)	Excess in (g-r) colour	[ucd=phot.color.excess]
+#Column	E(r-Ha)	(F5.2)	Excess in (r-Ha) colour	[ucd=phot.color.excess]
+#Column	E(r-i)	(F5.2)	Excess in (r-i) colour	[ucd=phot.color.excess]
+#Column	RAJ2000	(F15.11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Table	J_MNRAS_537_1763_table9:
+#Name: J/MNRAS/537/1763/table9
+#Title: EW and FWHM measured values for MgII4481{AA} and HeIi5875{AA}, and derived vsini values
+#Column	_r	(F6.3)	Distance from center (009.79672000000+00.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	NGC6834	(I3)	? Funfschilling (1967ZA.....66..440F) identification, NGC 6834 NNN in Simbad	[ucd=meta.id;meta.main]
+#Column	2MASS	(A16)	2MASS ID, HHMMSSss+DDMMSSs	[ucd=meta.id]
+#Column	EW4471	(F5.2)	? HeI 4471{AA} equivalent width	[ucd=spect.line.eqWidth]
+#Column	e_EW4471	(F5.2)	? Error in HeI 4471{AA} equivalent width	[ucd=stat.error]
+#Column	FWHM4471	(F5.2)	? HeI 4471{AA} FWHM	[ucd=spect.line.width]
+#Column	e_FWHM4471	(F5.2)	? Error in HeI 4471{AA} FWHM	[ucd=stat.error]
+#Column	EW4481	(F5.2)	? MgII 4481{AA} equivalent width	[ucd=spect.line.eqWidth]
+#Column	e_EW4481	(F5.2)	? Error in MgII 4481{AA} equivalent width	[ucd=stat.error]
+#Column	FWHM4481	(F5.2)	? MgII 4481{AA} FWHM	[ucd=spect.line.width]
+#Column	e_FWHM4481	(F5.2)	? Error in MgII 4481{AA} FWHM	[ucd=stat.error]
+#Column	EW5875	(F5.2)	? HeI 5875{AA} equivalent width	[ucd=spect.line.eqWidth]
+#Column	e_EW5875	(F5.2)	? Error in HeI 5875{AA} equivalent width	[ucd=stat.error]
+#Column	FWHM5875	(F6.2)	? HeI 5875{AA} FWHM	[ucd=spect.line.width]
+#Column	e_FWHM5875	(F5.2)	? Error in HeI 5875{AA} FWHM	[ucd=stat.error]
+#Column	EW6678	(F5.2)	? HeI 6678{AA} equivalent width	[ucd=spect.line.eqWidth]
+#Column	e_EW6678	(F5.2)	? Error in HeI 6678{AA} equivalent width	[ucd=stat.error]
+#Column	FWHM6678	(F6.2)	? HeI 6678{AA} FWHM	[ucd=spect.line.width]
+#Column	e_FWHM6678	(F5.2)	? Error in HeI 6678{AA} FWHM	[ucd=stat.error]
+#Column	vsini	(I3)	? Rotational velocity vsini derived	[ucd=phys.veloc.rotat]
+#Column	e_vsini	(I3)	? Error in vsini derived	[ucd=stat.error;phys.veloc.rotat]
+#Column	RAJ2000	(F15.11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75371984
+#Name: J/MNRAS/537/1984
+#Title: CEMP prediction abundances (Ardern-Arentsen+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/537/1984	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/537/1984	    IVOID of underlying data collection
+#INFO	creator=Ardern-Arentsen A.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.537.1984A	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/537/1984	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75371984	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_537_1984_ref:
+#Name: J/MNRAS/537/1984/ref
+#Title: Reference sample
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 source_id (source_id)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F15.11)	Gaia DR3 right ascension (ICRS) at Ep=2016.0 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Gaia DR3 declination (ICRS) at Ep=2016.0 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	Gmag	(F10.7)	Gaia DR3 G magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	plx	(F24.20)	? Gaia DR3 parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	pvar	(E8.1)	Probability star is photometric variable (pvar)	[ucd=stat.fit.goodness]
+#Column	E(B-V)	(F13.10)	SFD E(B-V) (ebv)	[ucd=phot.color.excess]
+#Column	(BP-RP)0	(F21.18)	Extinction-corrected BP-RP (BPRP_0)	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Gmag0	(F18.15)	Extinction-corrected G (G_0)	[ucd=phot.mag;em.opt]
+#Column	Teff-spec	(F8.3)	Spectroscopic effective temperature (teff_spec)	[ucd=phys.temperature.effective]
+#Column	[Fe/H]-spec	(F6.3)	Spectroscopic [Fe/H] (feh_spec)	[ucd=phys.abund.Fe]
+#Column	[C/Fe]-spec	(F6.3)	Spectroscopic [C/Fe] (cfe_spec)	[ucd=phys.abund]
+#Column	logg-spec	(F6.3)	Spectroscopic surface gravity (logg_spec)	[ucd=phys.gravity]
+#Column	Teff	(F18.13)	Predicted effective temperature (teff)	[ucd=phys.temperature.effective]
+#Column	[Fe/H]	(F19.16)	Predicted [Fe/H] (feh)	[ucd=phys.abund.Fe]
+#Column	[C/Fe]	(F19.16)	Predicted [C/Fe] (cfe)	[ucd=phys.abund]
+#Column	logg	(F19.16)	Predicted surface gravity (logg)	[ucd=phys.gravity]
+#Column	Cat	(a25)	Reference for spectroscopic values (cat) (1)	[ucd=meta.bib]
+#Column	train	(F4.1)	[0/1] Equal to 1 if used in training and 0 if used for testing (train)	[ucd=meta.code]
+#Table	J_MNRAS_537_1984_l23:
+#Name: J/MNRAS/537/1984/l23
+#Title: Lucey et al. (2023MNRAS.523.4049L, Cat. J/MNRAS/523/4049) predictions
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 source_id (source_id)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F15.11)	Gaia DR3 right ascension (ICRS) at Ep=2016.0 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Gaia DR3 declination (ICRS) at Ep=2016.0 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	Gmag	(F10.7)	Gaia DR3 G magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	plx	(D23.16)	Gaia DR3 parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	pvar	(E8.1)	? Probability star is photometric variable ( pvar)	[ucd=stat.fit.goodness]
+#Column	E(B-V)	(F13.10)	SFD E(B-V) (ebv)	[ucd=phot.color.excess]
+#Column	(BP-RP)0	(D23.16)	? Extinction-corrected BP-RP (BPRP_0)	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Gmag0	(D23.16)	? Extinction-corrected G (G_0)	[ucd=phot.mag;em.opt]
+#Column	Teff	(F18.13)	Predicted effective temperature (teff)	[ucd=phys.temperature.effective]
+#Column	[Fe/H]	(F20.16)	Predicted [Fe/H] (feh)	[ucd=phys.abund.Fe]
+#Column	[C/Fe]	(D22.15)	Predicted [C/Fe] (cfe)	[ucd=phys.abund]
+#Column	logg	(D22.15)	Predicted surface gravity (logg)	[ucd=phys.gravity]
+#Table	J_MNRAS_537_1984_a23:
+#Name: J/MNRAS/537/1984/a23
+#Title: XP vetted giants from Andrae et al. (2023ApJS..267....8A)
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	GaiaDR3	(I19)	Gaia DR3 source_id (source_id)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F15.11)	Gaia DR3 right ascension (ICRS) at Ep=2016.0 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Gaia DR3 declination (ICRS) at Ep=2016.0 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	Gmag	(F10.7)	Gaia DR3 G magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	plx	(F19.16)	Gaia DR3 parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	pvar	(E9.2)	? Probability star is photometric variable (pvar)	[ucd=stat.fit.goodness]
+#Column	E(B-V)	(F10.6)	SFD E(B-V) (ebv)	[ucd=phot.color.excess]
+#Column	(BP-RP)0	(D23.16)	? Extinction-corrected BP-RP (BPRP_0)	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	Gmag0	(D23.16)	? Extinction-corrected G (G_0)	[ucd=phot.mag;em.opt]
+#Column	Teff	(F21.15)	Predicted effective temperature (teff)	[ucd=phys.temperature.effective]
+#Column	[Fe/H]	(D22.15)	Predicted [Fe/H] (feh)	[ucd=phys.abund.Fe]
+#Column	[C/Fe]	(D22.15)	Predicted [C/Fe] (cfe)	[ucd=phys.abund]
+#Column	logg	(F20.16)	Predicted surface gravity (logg)	[ucd=phys.gravity]
+#Column	Ccor	(F22.19)	? Evolutionary carbon correction (Ccor)	[ucd=arith.factor]
+#Column	Energy	(F23.15)	Orbital energy (energy)	[ucd=src.orbital]
+#Column	Lz	(F25.18)	Angular momentum (Lz)	[ucd=phys.angMomentum]
+
+#RESOURCE=yCat_75372662
+#Name: J/MNRAS/537/2662
+#Title: Extremely X-ray luminous clusters at z>0.5 (Ebeling+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/537/2662	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/537/2662	    IVOID of underlying data collection
+#INFO	creator=Ebeling H.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.537.2662E	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/537/2662	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75372662	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-03-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_537_2662_emacs:
+#Name: J/MNRAS/537/2662/emacs
+#Title: EMACS clusters (ID and position)
+#Column	_r	(F5.2)	Distance from center (00 39 11.2+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Cluster	(A17)	Cluster name, eMACSJHHMM.m+DDMM or MACSJHHMM.m_DDMM	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A10)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F7.4)	Cluster redshift (z)	[ucd=src.redshift]
+#Column	Nzmemb	(I3)	? Number of spec. members	[ucd=meta.number]
+#Column	tCXO	(I3)	? Chandra exposure time	[ucd=time.duration;obs.exposure]
+#Column	Radio	(A4)	[3GHz 5GHz] Radio coverage frequency	[ucd=em.freq]
+#Column	Rdetect	(A1)	[D/N] BCG radio detected	[ucd=meta.code]
+#Column	FX-RASS	(F5.2)	0.1-2.4keV flux in units 10^-12^erg/s/cm^2^	[ucd=phot.flux;em.X-ray]
+#Column	t-RASS	(I4)	RASS exposure time	[ucd=time.duration;obs.exposure]
+#Column	LH-RASS	(I2)	Source likelihood	[ucd=stat.likelihood]
+#Column	Nph-RASS	(F5.1)	Number of photons detected in RASS	[ucd=meta.number]
+#Column	nH	(F5.2)	? HI column density	[ucd=phys.columnDensity]
+#Column	LX-RASS	(F4.1)	? 0.1-2.4keV X-ray luminosity in units 10^44^erg/s	[ucd=phys.luminosity;em.X-ray]
+#Column	tACIS-I	(F5.1)	? ACIS-I exposure time	[ucd=time.duration;obs.exposure]
+#Column	R1000	(I3)	? R1000 radius	[ucd=phys.size.radius]
+#Column	FX-CXO	(F9.6)	? 0.5-7keV flux in units 10^-13^erg/s/cm^2^	[ucd=phot.flux;em.X-ray]
+#Column	LX-CXO	(F9.6)	? 0.5-7keV X-ray luminosity in units 10^44^erg/s	[ucd=phys.luminosity;em.X-ray]
+#Column	kTX-CXO	(F4.1)	? X-ray temperature	[ucd=phys.temperature]
+#Column	MX-R1000	(F9.6)	? X-ray derived mass within R1000	[ucd=phys.mass]
+#Column	Morph	(A2)	Cluster morphological class	[ucd=src.morph.type]
+#Column	Re-PM	(I2)	? Parametric model Re	[ucd=phys.angSize;src]
+#Column	MRe-PM	(I3)	? Enclosed mass within Re_PM	[ucd=phys.mass]
+#Column	Nmult	(I2)	? Number of multiple systems	[ucd=meta.number]
+#Column	Nz	(I2)	? Number of spectroscopic redshifts	[ucd=meta.number]
+#Table	J_MNRAS_537_2662_emacs_z:
+#Name: J/MNRAS/537/2662/emacs_z
+#Title: Spectroscopic redshifts
+#Column	_r	(F4.1)	Distance from center (009.7967+00.2942)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A14)	Name (eMACSHHMM-NN)	[ucd=meta.id;meta.main]
+#Column	Type	(A3)	Type (1)	[ucd=meta.code]
+#Column	RAJ2000	(F8.4)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F8.4)	Delcination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F7.4)	Spectroscopic redshift	[ucd=src.redshift]
+
+#RESOURCE=yCat_75333771
+#Name: J/MNRAS/533/3771
+#Title: Dwarf galaxies. Structural properties (Lazar+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/533/3771	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/533/3771	    IVOID of underlying data collection
+#INFO	creator=Lazar I.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.533.3771L	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/533/3771	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75333771	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-27	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_533_3771_struct-p:
+#Name: J/MNRAS/533/3771/struct-p
+#Title: Structural properties of our dwarf sample
+#Column	_r	(F6.3)	Distance from center (009.7967200+00.294200000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(I3)	[1/1055] Sequential number	[ucd=meta.id]
+#Column	COSMOS2020	(I7)	COSMOS 2020 catalog ID	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F11.7)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F13.9)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Band	(A1)	[grizy] Band	[ucd=instr.bandpass]
+#Column	Reff-asec	(F19.16)	Effective radius in arcsec	[ucd=phys.angSize]
+#Column	Reff-kpc	(F19.16)	Effective radius in kpc	[ucd=phys.size.radius]
+#Column	e_Reff-kpc	(F20.17)	Lower 68 percent confidence level of the effective radius in kpc	[ucd=stat.error]
+#Column	E_Reff-kpc	(F20.17)	Upper 68 percent confidence level of the effective radius in kpc	[ucd=stat.error;stat.max]
+#Column	EffsurfB	(F18.15)	Effective surface brightness	[ucd=phot.mag.sb]
+
+#RESOURCE=yCat_75351586
+#Name: J/MNRAS/535/1586
+#Title: High polarization standard observations (Cotton+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/535/1586	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/535/1586	    IVOID of underlying data collection
+#INFO	creator=Cotton D.V.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.535.1586C	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/535/1586	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75351586	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-27	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_535_1586_stars:
+#Name: J/MNRAS/535/1586/stars
+#Title: List of studied stars
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Object	(A9)	HD catalogue number	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Simbad right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Simbad Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Nobs	(I3)	Number of observations on obs.dat table	[ucd=meta.number]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+
+#RESOURCE=yCat_75363611
+#Name: J/MNRAS/536/3611
+#Title: Broad-line AGN in 6dF Galaxy Survey (Hon+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/536/3611	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/536/3611	    IVOID of underlying data collection
+#INFO	creator=Hon WJ.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.536.3611H	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/536/3611	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75363611	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-27	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_536_3611_catalog:
+#Name: J/MNRAS/536/3611/catalog
+#Title: 6df BEL AGN catalog
+#Column	_r	(F6.3)	Distance from center (009.796720000+00.294200000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A15)	6dfgs unique source identifier (gHHMMSSs+DDMMSS)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F13.9)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F13.9)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F11.8)	Redshift	[ucd=src.redshift]
+#Column	type	(A6)	AGN classification (1)	[ucd=src.class]
+#Column	SMSS	(I10)	SkyMapper Southern Sky Survey (SMSS) object id	[ucd=meta.id]
+#Column	FHbBest	(E9.2)	? Flux estimate of Hbeta BEL	[ucd=phot.flux;em.line.Hbeta]
+#Column	FO3est	(E9.2)	? Flux estimate of OIII5007	[ucd=phot.flux]
+#Column	FMgest	(E9.2)	? Flux estimate of MgII	[ucd=phot.flux]
+#Column	FWHMHbB	(F8.2)	? FWHM of Hbeta BEL	[ucd=phys.angSize]
+#Column	FWHMHbN	(F6.2)	? FWHM of Hbeta NEL	[ucd=phys.angSize]
+#Column	FWHMHaB	(F8.2)	? FWHM of Halpha BEL	[ucd=phys.angSize]
+#Column	FWHMHaN	(F6.2)	? FWHM of Halpha NEL	[ucd=phys.angSize]
+#Column	FWHMMg	(F8.2)	? FWHM of MgII	[ucd=phys.angSize]
+#Column	2MASS	(A16)	2MASS unique source identifier	[ucd=meta.id]
+
+#RESOURCE=yCat_75331290
+#Name: J/MNRAS/533/1290
+#Title: Properties of late-type stars in Kelper field (See+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/533/1290	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/533/1290	    IVOID of underlying data collection
+#INFO	creator=See V.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.533.1290S	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/533/1290	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75331290	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-13	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_533_1290_table1:
+#Name: J/MNRAS/533/1290/table1
+#Title: Properties of 7752 late-type stars in the Kepler field
+#Column	_r	(F6.3)	Distance from center (009.79672+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	KIC	(I8)	Kepler Input Catalogue	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F9.5)	Right Ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Mass	(F5.2)	Stellar mass	[ucd=phys.mass]
+#Column	Per	(F5.2)	Rotation period	[ucd=time.period]
+#Column	r_Per	(A4)	Rotation period reference (1)	[ucd=meta.ref;pos.frame]
+#Column	[Fe/H]	(F5.2)	Metallicity	[ucd=phys.abund.Z]
+#Column	r_[Fe/H]	(A13)	Metallicity reference (2)	[ucd=meta.ref]
+#Column	Age	(F5.2)	Stellar age	[ucd=time.age]
+#Column	TOTime	(F6.2)	Convective turnover time	[ucd=time.epoch]
+#Column	Sph	(F7.1)	? Photometric activity index	[ucd=spect.index]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_75320563
+#Name: J/MNRAS/532/563
+#Title: Solar-type stars Halpha line (Souza dos Santos+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/532/563	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/532/563	    IVOID of underlying data collection
+#INFO	creator=Souza dos Santos P.V.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.532..563S	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/532/563	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75320563	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-02-13	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_532_563_table3:
+#Name: J/MNRAS/532/563/table3
+#Title: Atmospheric parameters collected from the literature and the final values used in this paper for the stars
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000], at Epoch=J2000.0	[ucd=pos.angDistance]
+#Column	Name	(A9)	Star name	[ucd=meta.id;meta.main]
+#Column	Tefflit	(I4)	? Effective temperature compiled from the literature	[ucd=phys.temperature.effective]
+#Column	[Fe/H]lit	(F5.2)	Iron to hydrogen abundance ratio compiled from the literature	[ucd=phys.abund.Fe]
+#Column	logglit	(F5.2)	? Surface gravity compiled from the literature	[ucd=phys.gravity]
+#Column	r_Tefflit	(A2)	Reference of the atmospheric parameters compiled, in refs.dat file	[ucd=meta.ref;pos.frame]
+#Column	Teff	(I4)	Effective temperature adopted in this work	[ucd=phys.temperature.effective]
+#Column	e_Teff	(I3)	? Effective temperature error	[ucd=stat.error;phys.temperature.effective]
+#Column	[Fe/H]	(F5.2)	Iron to hydrogen abundance ratio adopted in this work	[ucd=phys.abund.Fe;arith.ratio]
+#Column	logg	(F5.2)	Surface gravity adopted in this work	[ucd=phys.gravity]
+#Column	e_logg	(F5.2)	Surface gravity error	[ucd=stat.error]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75363803
+#Name: J/MNRAS/536/3803
+#Title: Line fluxes & abundances in M31 HII regions (Bosomworth+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/536/3803	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/536/3803	    IVOID of underlying data collection
+#INFO	creator=Bosomworth C.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.536.3803B	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/536/3803	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bg-gr-3pv	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_536_3803_table1:
+#Name: J/MNRAS/536/3803/table1
+#Title: Emission line flux ratios (relative to H{beta}=100) for M31 H_II_ regions
+#Column	_r	(F6.3)	Distance from center (00 39 11.21+00 17 39.12)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	IDt1	(I3)	Sequence number identifier from Table 1 (1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	OII-3727	(F6.1)	[84.5/2123.3] The [O II] 3727A line flux ratio (2)	[ucd=phot.flux;arith.ratio;spect.line]
+#Column	e_OII-3727	(F5.1)	[0.3/216.2] Uncertainty in [O II] 3727A (3)	[ucd=stat.error;phot.flux;spect.line]
+#Column	OIII-4959	(F5.1)	[3.3/148.9] The [O III] 4959A line flux ratio (2)	[ucd=phot.flux;arith.ratio;spect.line]
+#Column	e_OIII-4959	(F4.1)	[0.1/18.3] Uncertainty in [O III] 4959A (3)	[ucd=stat.error;phot.flux;spect.line]
+#Column	OIII-5007	(F5.1)	[9.4/452.1] The [O III] 5007A line flux ratio (2)	[ucd=phot.flux;arith.ratio;spect.line]
+#Column	e_OIII-5007	(F4.1)	[0.1/34.9] Uncertainty in [O III] 5007A (3)	[ucd=stat.error;phot.flux;spect.line]
+#Column	NII-6548	(F4.1)	[5.9/85.3] The [N II] 6548A line flux ratio (2)	[ucd=phot.flux;arith.ratio;spect.line]
+#Column	e_NII-6548	(F4.1)	[0.1/8.1] Uncertainty in [N II] 6548A (3)	[ucd=stat.error;phot.flux;spect.line]
+#Column	Ha	(F5.1)	[264.7/301.2] The H{alpha} line flux ratio (2)	[ucd=phot.flux;arith.ratio;spect.line]
+#Column	e_Ha	(F4.1)	[0.1/15.2] Uncertainty in H{alpha} (3)	[ucd=stat.error;phot.flux;spect.line]
+#Column	NII-6584	(F5.1)	[18.1/255.6] The [N II] 6584A line flux ratio (2)	[ucd=phot.flux;arith.ratio;spect.line]
+#Column	e_NII-6584	(F4.1)	[0.1/9.9] Uncertainty in [N II] 6584A (3)	[ucd=stat.error;phot.flux;spect.line]
+#Column	SII-6717	(F4.1)	[2.4/67.4] The [S II] 6717A line flux ratio (2)	[ucd=phot.flux;arith.ratio;spect.line]
+#Column	e_SII-6717	(F4.1)	[0.1/6.2] Uncertainty in [S II] 6717A (3)	[ucd=stat.error;phot.flux;spect.line]
+#Column	SII-6731	(F4.1)	[4.2/52.1] The [S II] 6731A line flux ratio (2)	[ucd=phot.flux;arith.ratio;spect.line]
+#Column	e_SII-6731	(F4.1)	[0/4.8] Uncertainty in [S II] 6731A (3)	[ucd=stat.error;phot.flux;spect.line]
+#Table	J_MNRAS_536_3803_table2:
+#Name: J/MNRAS/536/3803/table2
+#Title: Chemical abundances for M31 H_II_ regions
+#Column	_r	(F6.3)	Distance from center (00 39 11.21+00 17 39.12)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	IDt1	(I3)	Sequence number identifier from Table 1 (column added by CDS) (1)	[ucd=meta.id;meta.number]
+#Column	IDt2	(I3)	Sequence number identifier from Table 2	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Rad	(F5.2)	[4.07/20.71] Galactocentric Radius (2)	[ucd=phys.size.radius;pos.galactocentric]
+#Column	Av	(F5.2)	[0.01/4.7] The V band extinction (3)	[ucd=phys.absorption]
+#Column	e_Av	(F5.2)	[0.01/0.89] Uncertainty in Av (4)	[ucd=stat.error;phys.absorption]
+#Column	(O/H)Rcal	(F5.2)	[8.21/8.84] Pilyugin+2016 R-calibration calculation of log(O/H)+12 (5)	[ucd=phys.abund]
+#Column	e_(O/H)Rcal	(F5.2)	[0.01/0.07] Uncertainty in (O/H)Rcal (4)	[ucd=stat.error;phys.abund]
+#Column	(O/H)Scal	(F5.2)	[8.37/8.83] Pilyugin+2016 S-calibration calculation of log(O/H)+12 (5)	[ucd=phys.abund]
+#Column	e_(O/H)Scal	(F5.2)	[0.01/0.04] Uncertainty in (O/H)Scal (4)	[ucd=stat.error;phys.abund]
+#Column	(O/H)Z94	(F5.2)	[6.79/9.18] Zaritsky+1994 calculation of log(O/H)+12 (5)	[ucd=phys.abund]
+#Column	e_(O/H)Z94	(F5.2)	[0.01/0.29] Uncertainty in (O/H)Z94 (4)	[ucd=stat.error;phys.abund]
+#Column	(N/H)Rcal	(F5.2)	[6.64/8.61] Pilyugin+2016 R-calibration calculation of log(N/H)+12 (5)	[ucd=phys.abund]
+#Column	e_(N/H)Rcal	(F5.2)	[0.01/0.21] Uncertainty in (N/H)Rcal (4)	[ucd=stat.error;phys.abund]
+
+#RESOURCE=yCat_75393105
+#Name: J/MNRAS/539/3105
+#Title: OGHReS. Star formation in the outer Galaxy II (Urquhart+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/539/3105	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/539/3105	    IVOID of underlying data collection
+#INFO	creator=Urquhart J.S.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.539.3105U	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/539/3105	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bg-gv-311	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	G:	galactic
+#Table	J_MNRAS_539_3105_table1:
+#Name: J/MNRAS/539/3105/table1
+#Title: Summary of velocity allocation analysis
+#Column	_r	(F4.1)	Distance from center (116.3052-62.4198)[Galactic]	[ucd=pos.angDistance]
+#Column	update	(A1)	indicates updated clump parameters in table 2	[ucd=meta.ref.url]
+#Column	plot	(a5)	spectra	[ucd=meta.ref.url]
+#Column	HiGAL	(A22)	HiGAL clump name (HIGALBMLLL.llll+B.bbbb)	[ucd=meta.id;meta.main]
+#Column	GLON	(F8.4)	Galactic longitude of clump	[ucd=pos.galactic.lon]
+#Column	GLAT	(F8.4)	Galactic latitude of clump	[ucd=pos.galactic.lat]
+#Column	Rel	(A4)	HiGAL reliability flag	[ucd=meta.code]
+#Column	12cmrms	(F5.2)	Spectral noise of ^12^CO transition	[ucd=instr.det.noise;phys.atmol.transition]
+#Column	upVLSR	(F7.1)	OGHReS assigned velocity (-9999 = non-detection, -999 = detection but vlsr ambiguous)	[ucd=phys.veloc;pos.lsr]
+#Column	prevVLSR	(F6.1)	? HiGAL assigned velocity	[ucd=phys.veloc;pos.lsr]
+#Column	DVLSR	(F6.1)	? Difference between HiGAL and OGHReS assigned velocities	[ucd=phys.veloc;arith.diff]
+#Column	Method	(A10)	Method used to allocate the velocity to each clump	[ucd=meta.note]
+#Column	_RA.icrs	(F8.4)	Right ascension (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F8.4)	Declination (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_75390223
+#Name: J/MNRAS/539/223
+#Title: Late-type stars in the DFBS (Gigoyan+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/539/223	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/539/223	    IVOID of underlying data collection
+#INFO	creator=Gigoyan K.S.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.539..223G	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/539/223	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bg-gv-6z	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_539_223_catalog:
+#Name: J/MNRAS/539/223/catalog
+#Title: Third revision only red objects
+#Column	_r	(F6.3)	Distance from center (00 39 11.2128+00 17 39.120)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	RA_ICRS	(A13)	Right ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(A13)	Declination (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	DFBS	(A24)	Identification number of the DFBS catalog (DFBS JHHMMSS,ss+DDMMSS.s)	[ucd=meta.id;meta.main]
+#Column	GaiaDR3	(I19)	Gaia DR3 Name	[ucd=meta.id]
+#Column	plx	(F7.4)	? Gaia DR3 Parallax	[ucd=pos.parallax.trig]
+#Column	PM	(F9.4)	? Gaia DR3 Total proper motion	[ucd=pos.pm]
+#Column	pmRA	(F8.3)	? Proper motion in right ascension	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F9.3)	? Proper motion in declination	[ucd=pos.pm;pos.eq.dec]
+#Column	Gmag	(F9.6)	Gaia DR3 G band magnitude	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F9.6)	? Gaia DR3 BP band magnitude	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F9.6)	? Gaia_DR3 RP band magnitude	[ucd=phot.mag;em.opt.R]
+#Column	BP-RP	(F9.6)	? Gaia DR3 BP-RP color	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	BP-G	(F9.6)	? Gaia DR3 BP-G color	[ucd=phot.color;em.opt;em.opt]
+#Column	G-RP	(F9.6)	? Gaia DR3 G-RP color	[ucd=phot.color;em.opt;em.opt]
+#Column	RV	(F7.2)	? Gaia DR3 radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	CLum	(A8)	Luminosity class	[ucd=src.class.luminosity]
+#Column	rgeo	(F13.7)	? Median of the geometric distance posterior	[ucd=pos.distance]
+#Column	rpgeo	(F13.7)	? Median of the photogeometric distance posterior	[ucd=pos.distance]
+#Column	TIC	(I9)	? TIC identifier number	[ucd=meta.id]
+#Column	UCAC4	(A10)	UCAC4 identifier	[ucd=meta.id]
+#Column	Bmag	(F6.3)	? B magnitude	[ucd=phot.mag;em.opt.B]
+#Column	Vmag	(F6.3)	? V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	Tmag	(F6.3)	? TESS T magnitude	[ucd=phot.mag;em.opt]
+#Column	Teff	(I4)	? Effective temperature	[ucd=phys.temperature.effective]
+#Column	Rad	(F6.3)	? Radius	[ucd=phys.size.radius]
+#Column	Mass	(F6.3)	? Mass	[ucd=phys.mass]
+#Column	Lum	(F8.5)	? Luminosity	[ucd=phys.luminosity]
+#Column	ALLWISE	(A19)	ALLWISE identifier (JHHMMSS.ss+DDMMSS.s)	[ucd=meta.id]
+#Column	W1mag	(F6.3)	? WISE W1 magnitude	[ucd=phot.mag;em.IR.3-4um]
+#Column	W2mag	(F6.3)	? WISE W2 magnitude	[ucd=phot.mag;em.IR.4-8um]
+#Column	W3mag	(F6.3)	? WISE W3 magnitude	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	W4mag	(F6.3)	? WISE W4 magnitude	[ucd=phot.flux.density;em.IR.15-30um]
+#Column	2MASS	(A16)	2MASS identifier (HHMMSSss+DDMMSSs)	[ucd=meta.id]
+#Column	Jmag	(F6.3)	? 2MASS J magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	? 2MASS H magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Ksmag	(F6.3)	? 2MASS Ks magnitude	[ucd=phot.mag;em.IR.K]
+#Column	_RA.icrs	(A13)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(A13)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_75320322
+#Name: J/MNRAS/532/322
+#Title: U-SMAC I. UV catalog of SMC-Shell region (Hota+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/532/322	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/532/322	    IVOID of underlying data collection
+#INFO	creator=Hota S.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.532..322H	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/532/322	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bg-gm-a2	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H:	ICRS
+#Table	J_MNRAS_532_322_table2:
+#Name: J/MNRAS/532/322/table2
+#Title: UV catalogue of the SMC-Shell region
+#Column	_r	(F6.3)	Distance from center ( 9.79672000+0.29420000)[ICRS]	[ucd=pos.angDistance]
+#Column	Seq	(I5)	[0/14439] Running sequence number	[ucd=meta.id]
+#Column	GaiaEDR3	(I19)	Gaia EDR3 source identifier (Source_id)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F11.8)	[13.9/19.8] Right ascension (ICRS)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F11.8)	[-72/-70.2] Declination (ICRS)	[ucd=pos.eq.dec;meta.main]
+#Column	FUVmag	(F6.3)	[13.9/22.6]? FUV (148nm) AB magnitude	[ucd=phot.mag;em.UV.100-200nm]
+#Column	e_FUVmag	(F6.3)	[0.01/0.2] Uncertainty in FUVmag	[ucd=stat.error;phot.mag;em.UV.100-200nm]
+
+#RESOURCE=yCat_75334334
+#Name: J/MNRAS/533/4334
+#Title: SAMI Galaxy Survey: detailed classifications (Tuntipong+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/533/4334	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/533/4334	    IVOID of underlying data collection
+#INFO	creator=Tuntipong S.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.533.4334T	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/533/4334	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75334334	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-08-04	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_533_4334_samicat:
+#Name: J/MNRAS/533/4334/samicat
+#Title: SAMI detailed classifications
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	SAMI	(I10)	SAMI CATID (CATID_EXT)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F15.11)	Right Ascension (J2000) of object (RA_OBJ)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000) of object (DEC_OBJ)	[ucd=pos.eq.dec;meta.main]
+#Column	zsp	(F8.6)	Spectroscopic redshift (z_spec)	[ucd=src.redshift]
+#Column	fstrong-bar	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as having a strong bar (strong_bar_fract)	[ucd=meta.code]
+#Column	fweak-bar	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as having a weak bar (weak_bar_fract)	[ucd=meta.code]
+#Column	ftot-bar	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as having any type of bar (= strong_bar_fract + weak_bar_fract) (tot_bar_fract)	[ucd=meta.code]
+#Column	fBP-bulge	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as having a boxy-peanut bulge (BP_bulge_fract)	[ucd=meta.code]
+#Column	fLSB-comp	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as having a low surface- brightness companion (LSB_companion_fract)	[ucd=meta.code]
+#Column	fmerger	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as having a merger (two systems that are very close to one another such that they are basically one system now) (merger_fract)	[ucd=meta.code]
+#Column	finter	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as undergoing an interaction including tidal tails (galaxy shows signs of disturbance but is still considered a separate galaxy) (interaction_fract)	[ucd=meta.code]
+#Column	fshells-or-asym	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as having shells or asymmetry (incl merger remnants) (shells_or_asymmetry_fract)	[ucd=meta.code]
+#Column	fany-inter	(F4.2)	[0/1] Fraction of respondents that classified this galaxy as having any evidence for an interaction (incl merger, tidal tails, asymmetry, or shells). (= merger_fract + interaction_fract + shells_or_asymmetry_fract, Max=1]) (	[ucd=meta.code]
+#Column	Com	(a119)	Any comments left by classifiers (comments)	[ucd=meta.note]
+
+#RESOURCE=yCat_75361166
+#Name: J/MNRAS/536/1166
+#Title: Unveiling AGN outflows (Escott+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/536/1166	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/536/1166	    IVOID of underlying data collection
+#INFO	creator=Escott E.L.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.536.1166E	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/536/1166	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75361166	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-08-05	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_536_1166_target:
+#Name: J/MNRAS/536/1166/target
+#Title: Target Catalogue
+#Column	_r	(F6.3)	Distance from center (  9.79672000000 +0.29420000000)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	SDSS	(A18)	Unique object identifier for SDSS, HHMMSS.ss+DDMMSS.s (SDSS_NAME)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F15.11)	Right Ascension (J2000) for SDSS positions (RA_SDSS)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F15.11)	Declination (J2000) for SDSS positions (DEC_SDSS)	[ucd=pos.eq.dec;meta.main]
+#Column	z	(F9.7)	Redshift from SDSS (Z)	[ucd=src.redshift]
+#Column	Plate	(I5)	Unique spectroscopic plate number (PLATE)	[ucd=meta.id;instr.plate]
+#Column	MJD	(I5)	Julian date of spectroscopic observation (MJD)	[ucd=time.epoch]
+#Column	FiberID	(I3)	Fiber ID (FIBERID)	[ucd=meta.id]
+#Column	LoTSS	(A22)	Unique LoTSS source name (Source_Name)	[ucd=meta.id]
+#Column	RAOdeg	(F15.11)	? Optically defined Right Ascension (J2000) (optRA)	[ucd=pos.eq.ra]
+#Column	DEOdeg	(F15.11)	? Optically defined Declination (J2000) (optDec)	[ucd=pos.eq.dec]
+#Column	RALdeg	(F15.11)	? Right Ascension defined by LoTSS (J2000) (RA_LoTSS)	[ucd=pos.eq.ra]
+#Column	DELdeg	(F15.11)	? Declination defined by LoTSS (J2000) (DEC_LoTSS)	[ucd=pos.eq.dec]
+#Column	Ftot	(D22.15)	? The total, integrated Stokes I flux density of the source at the reference frequency (Total_flux)	[ucd=phot.flux.density;em.radio]
+#Column	Fpeak	(D22.15)	? The peak Stokes I flux density per beam of the source (Peak_flux)	[ucd=phot.flux.density;em.opt.I]
+#Column	Islrms	(D22.15)	? The average background rms value of the island (Isl_rms)	[ucd=instr.det.noise]
+#Column	FSDWFS1c	(F19.14)	? Recommended SDWFS Spitzer ch1 (3.6um) flux (aperture and extinction corrected from 4" aperture) (ch1_flux_corr)	[ucd=phot.mag;em.IR.3-4um]
+#Column	FSDWFS2c	(F19.14)	? Recommended SDWFS Spitzer ch2 (4.5um) flux (aperture and extinction corrected from 4" aperture) (ch2_flux_corr)	[ucd=phot.mag;em.IR.4-8um]
+#Column	FSDWFS3c	(F19.14)	? Recommended SDWFS Spitzer ch3 (5.8um) flux (aperture and extinction corrected from 4" aperture) (ch3_flux_corr)	[ucd=phot.flux.density;em.IR.4-8um]
+#Column	FSDWFS4c	(F19.14)	? Recommended SDWFS Spitzer ch4 (8.0um) flux (aperture and extinction corrected from 4" aperture) (ch4_flux_corr)	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	Field	(A8)	Which LoTSS Deep Field the source is located in (Field)	[ucd=meta.id;obs.field]
+#Column	FSWIRE1c	(F20.15)	? Recommended SWIRE ch1 (3.6um) flux (aperture and extinction corrected from 4" aperture) (ch1_swire_flux_corr)	[ucd=phot.mag;em.IR.3-4um]
+#Column	FSWIRE2c	(F20.15)	? Recommended SWIRE ch2 (4.5um) flux (aperture and extinction corrected from 4" aperture) (ch2_swire_flux_corr)	[ucd=phot.mag;em.IR.4-8um]
+#Column	FSWIRE3c	(F19.14)	? Recommended SWIRE ch3 (5.8um) flux (aperture and extinction corrected from 4" aperture) (ch3_swire_flux_corr)	[ucd=phot.flux.density;em.IR.4-8um]
+#Column	FSWIRE4c	(F21.15)	? Recommended SWIRE ch4 (8.0um) flux (aperture and extinction corrected from 4" aperture) (ch4_swire_flux_corr)	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	Det	(a9)	Whether a source has a detection in LoTSS (Radio) or noT (Non-Radio) (Detection)	[ucd=meta.code]
+#Column	L6um	(D22.15)	Six-micron Luminosity calculated using either swire or SDWFS Spitzer (L6um)	[ucd=phys.luminosity]
+#Column	Lradio	(D22.15)	? 144 MHz luminosity using Total_Flux (radio_lum)	[ucd=phot.flux.density;em.radio]
+#Column	LOIII	(D22.15)	OIII luminosity (OIII_lum)	[ucd=phys.luminosity]
+#Column	zbest	(F8.4)	? Source redshift (Best et al., 2023MNRAS.523.1729B) (z_best)	[ucd=src.redshift;pos.heliocentric]
+#Column	SFRcons	(F6.2)	? Consensus star formation rates from SEDs (Best et al., 2023MNRAS.523.1729B) (SFR_cons)	[ucd=meta.id]
+#Column	Masscons	(F6.2)	? Consensus stellar mass from SEDs (Best et al., 2023MNRAS.523.1729B) (Mass_cons)	[ucd=phys.mass]
+#Column	Sp	(A2)	Interactive spectrum from SDSS-DR14	[ucd=meta.ref.url]
+#Column	SimbadName	(f)	Simbad column added by the CDS	[ucd=meta.id]
+
+#RESOURCE=yCat_75390307
+#Name: J/MNRAS/539/307
+#Title: Eccentricity distribution of giant planets (Alqasim+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/539/307	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/539/307	    IVOID of underlying data collection
+#INFO	creator=Alqasim A.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.539..307A	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/539/307	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75390307	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-08-05	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_539_307_nexa_st:
+#Name: J/MNRAS/539/307/nexa_st
+#Title: Stellar parameters of our sample, extracted from the NASA Exoplanet Archive
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	TIC	(I9)	Name of the star as given by the TESS Input Catalog (TIC) (tic_id)	[ucd=meta.id;meta.main]
+#Column	Hostname	(a14)	Host star name most commonly used in the literature (hostname)	[ucd=meta.id]
+#Column	Age	(A5)	Host star age (nexa_age)	[ucd=meta.id]
+#Column	e_Age	(A5)	Host star age error (nexa_age_err)	[ucd=stat.error;time.age]
+#Column	[Fe/H]	(F6.3)	Host star metallicity [Fe/H] (metallicity)	[ucd=meta.id]
+#Column	e_[Fe/H]	(F6.3)	Host star metallicity [Fe/H] error (metallicity_err)	[ucd=stat.error;phys.abund.Fe]
+#Column	Teff	(I4)	Host star effective temperature (teff_star)	[ucd=meta.id]
+#Column	e_Teff	(I3)	Host star effective temperature error (teff_star_err)	[ucd=stat.error;phys.temperature.effective]
+#Column	Kmag	(F5.2)	Brightness of the host star as measured using the K (2MASS) band (Kmag)	[ucd=phot.mag;em.IR.K]
+#Column	e_Kmag	(F5.2)	Error of the brightness of the host star as measured using the K (2MASS) band (Kmag_err)	[ucd=stat.error;phot.mag]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75383144
+#Name: J/MNRAS/538/3144
+#Title: GUCDS VI. 51 Gaia UCDs (Cheng+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/538/3144	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/538/3144	    IVOID of underlying data collection
+#INFO	creator=Cheng G.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.538.3144C	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/538/3144	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bg-gt-328	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_538_3144_tabled1:
+#Name: J/MNRAS/538/3144/tabled1
+#Title: Collated data for the UCDs in the sample
+#Column	_r	(F6.3)	Distance from center (009.7967200+00.2942000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	sp	(A2)	Show the spectrum	[ucd=meta.ref.url]
+#Column	SName	(A11)	Object short name (JHHMM+DDMMA)	[ucd=meta.id]
+#Column	GaiaDR3	(I19)	? Gaia DR3 source ID	[ucd=meta.id]
+#Column	RA_ICRS	(F11.7)	Right ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F11.7)	Declination (ICRS) at Ep=2016.0)	[ucd=pos.eq.dec;meta.main]
+#Column	Simbad	(a28)	SIMBAD object name	[ucd=meta.id;meta.main]
+#Column	plx	(F13.9)	? Gaia DR3 parallax	[ucd=pos.parallax.trig]
+#Column	Dist	(F5.1)	? Parallactic distance from Gaia DR3 parallax	[ucd=pos.distance]
+#Column	SpecDist	(F4.1)	Spectrophotometric distance	[ucd=pos.distance]
+#Column	pmRA	(F14.9)	? Gaia proper motion in RA	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F14.9)	? Gaia proper motion in DE	[ucd=pos.pm;pos.eq.dec]
+#Column	SpType	(A4)	Spectroscopic spectral classification	[ucd=src.spType]
+#Column	SpTypeL	(A4)	Spectroscopic spectral classification from literature	[ucd=src.spType]
+#Column	PhType	(A4)	Photometric spectral type classification	[ucd=src.spType]
+#Column	PhTypeL	(A4)	Photometric spectral classification from literature	[ucd=src.spType]
+#Column	vtan	(F8.4)	? Tangential velocity	[ucd=phys.veloc.transverse]
+#Column	RV	(F5.1)	? Radial velocity	[ucd=phys.veloc;pos.heliocentric]
+#Column	RVL	(F5.1)	? Radial velocity from literature	[ucd=phys.veloc;pos.heliocentric]
+#Column	Uvel	(F5.1)	? Space velocity U-component	[ucd=phys.veloc]
+#Column	Vvel	(F5.1)	? Space velocity V-component	[ucd=phys.veloc]
+#Column	Wvel	(F5.1)	? Space velocity W-component	[ucd=phys.veloc]
+#Column	Teff	(I4)	Effective temperature	[ucd=phys.temperature.effective]
+#Column	RUWE	(F7.4)	? Gaia DR3 re-normalized unit weight error value	[ucd=stat.error]
+#Column	Companion	(a40)	Gaia DR3 source ID of wide companion object	[ucd=meta.id.assoc]
+#Column	Banyan	(A17)	BANYAN sigma young moving group	[ucd=meta.id.parent]
+#Column	PBanyan	(F6.3)	Probability of group membership	[ucd=stat.probability;pos.lg]
+#Column	gravity	(A5)	Surface gravity classification	[ucd=meta.code.class;phys.gravity]
+#Column	Notes	(a18)	Young, thick disc, binary	[ucd=meta.note]
+#Column	Jmag	(F6.3)	2MASS J-band magnitude	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F6.3)	? 2MASS H-band magnitude	[ucd=phot.mag;em.IR.H]
+#Column	Kmag	(F6.3)	? 2MASS K-band magnitude	[ucd=phot.mag;em.IR.K]
+#Column	W1mag	(F6.3)	? CatWISE2020 W1-band magnitude	[ucd=phot.mag;em.IR.3-4um]
+#Column	W2mag	(F6.3)	? CatWISE2020 W2-band magnitude	[ucd=phot.mag;em.IR.4-8um]
+#Column	l_Gmag	(A1)	Limit flag on Gmag for J1243+6001	[ucd=meta.code.error]
+#Column	Gmag	(F6.3)	Gaia DR3 G-band magnitude	[ucd=phot.mag;em.opt]
+#Column	GMAG	(F6.3)	? Gaia DR3 G-band absolute magnitude	[ucd=phys.magAbs]
+#Column	FileName	(A21)	Name of the fits spectrum file in subdirectory fits	[ucd=meta.id;meta.fits]
+#Column	_RA.icrs	(F11.7)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F11.7)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_75312976
+#Name: J/MNRAS/531/2976
+#Title: RR Lyrae variables in M3 (Kumar+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/531/2976	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/531/2976	    IVOID of underlying data collection
+#INFO	creator=Kumar N.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.531.2976K	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/531/2976	    Dataset landing page
+#INFO	publication_date=2026-10-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_531_2976_table3:
+#Name: J/MNRAS/531/2976/table3
+#Title: Properties of RR Lyrae variables
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	LC	(A2)	Show the light curves	[ucd=meta.ref.url]
+#Column	ID	(A5)	Variable-star identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000), hours	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000), degrees	[ucd=pos.eq.dec;meta.main]
+#Column	Type	(A4)	Type	[ucd=src.class]
+#Column	Blazhko	(a7)	Blazhko flag; Bl denotes a Blazhko variable	[ucd=meta.code]
+#Column	Period	(F9.6)	Pulsation period	[ucd=time.period]
+#Column	r_Period	(A1)	[abcd] Period reference flag (1)	[ucd=meta.ref]
+#Column	OoType	(A5)	Oo type	[ucd=src.class]
+#Column	Umean	(F5.2)	Mean U magnitude	[ucd=phot.mag;em.opt.U]
+#Column	n_Umean	(A1)	[*] Note on Umean (2)	[ucd=meta.note]
+#Column	AU	(F5.2)	? Absorption in U band	[ucd=phys.absorption]
+#Column	n_AU	(A1)	[*] Note on AU (2)	[ucd=meta.note]
+#Column	Bmean	(F5.2)	Mean B magnitude	[ucd=phot.mag;em.opt.B]
+#Column	n_Bmean	(A1)	[*] Note on Bmean (2)	[ucd=meta.note]
+#Column	AB	(F5.2)	? Absorption in B band	[ucd=phys.absorption]
+#Column	n_AB	(A1)	[*] Note on AB (2)	[ucd=meta.note]
+#Column	Vmean	(F5.2)	Mean V magnitude	[ucd=phot.mag;em.opt.V]
+#Column	n_Vmean	(A1)	[*] Note on Vmean (2)	[ucd=meta.note]
+#Column	AV	(F5.2)	? Absorption in V band	[ucd=phys.absorption]
+#Column	Rmean	(F5.2)	? Mean R magnitude	[ucd=phot.mag;em.opt.R]
+#Column	n_Rmean	(A1)	[*] Note on Rmean (2)	[ucd=meta.note]
+#Column	AR	(F5.2)	? Absorption in R band	[ucd=phys.absorption]
+#Column	n_AR	(A1)	[*] Note on AR (2)	[ucd=meta.note]
+#Column	Imean	(F5.2)	Mean I magnitude	[ucd=phot.mag;em.opt.I]
+#Column	n_Imean	(A1)	[*] Note on Imean (2)	[ucd=meta.note]
+#Column	AI	(F5.2)	? Absorption in I band	[ucd=phys.absorption]
+#Column	n_AI	(A1)	[*] Note on AI (2)	[ucd=meta.note]
+#Column	QF	(A5)	UBVRI quality flags (3)	[ucd=meta.code.qual]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	J_MNRAS_531_2976_table9:
+#Name: J/MNRAS/531/2976/table9
+#Title: RRab-Net physical parameters
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(A5)	Variable-star identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Mass	(F6.3)	Predicted stellar mass	[ucd=phys.mass]
+#Column	Teff	(I4)	Predicted effective temperature	[ucd=phys.temperature.effective]
+#Column	logL	(F6.3)	Predicted logarithmic luminosity	[ucd=phys.luminosity]
+#Column	sigma	(F6.3)	Mean squared error (MSE) (7)	[ucd=stat.error]
+#Column	R2	(F6.3)	Correlation coefficient (7)	[ucd=stat.correlation]
+#Table	J_MNRAS_531_2976_table2:
+#Name: J/MNRAS/531/2976/table2
+#Title: Optical time-series photometry
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	ID	(A5)	Variable-star identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(A11)	Right ascension (J2000) (1)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Run	(A8)	Observing-run identifier	[ucd=meta.id;obs]
+#Column	Image	(a20)	Image	[ucd=obs.image]
+#Column	Band	(A1)	[UBVRI] Band	[ucd=instr.bandpass]
+#Column	FiltFlag	(A1)	[abc] Filter-system flag (2)	[ucd=meta.code]
+#Column	HJD	(F12.4)	Heliocentric Julian date	[ucd=time.epoch]
+#Column	mag	(F6.3)	Calibrated magnitude in Band	[ucd=phot.mag]
+#Column	e_mag	(F7.4)	Uncertainty on mag	[ucd=stat.error;phot.mag]
+#Column	chi	(F5.2)	PSF-fit chi index	[ucd=stat.fit.chi2]
+#Column	Sharp	(F7.3)	PSF sharpness index	[ucd=stat.fit.param]
+
+#RESOURCE=yCat_75302972
+#Name: J/MNRAS/530/2972
+#Title: Mira variable cand. in Milky Way NSD region (Sanders+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/530/2972	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/530/2972	    IVOID of underlying data collection
+#INFO	creator=Sanders J.L.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.530.2972S	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/530/2972	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75302972	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2014.000:	ICRS
+#Table	J_MNRAS_530_2972_catalog:
+#Name: J/MNRAS/530/2972/catalog
+#Title: Mira variable data set
+#Column	_r	(F6.3)	Distance from center (009.79672000+00.29420000)[ICRS], at Epoch=J2014.0	[ucd=pos.angDistance]
+#Column	VIRAC2Mira	(I4)	[0/1823] Unique VIRAC2 Mira source ID (virac_mira_id)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F12.8)	VIRAC-2 right ascension (ICRS) at Ep=2014.0 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F12.8)	VIRAC-2 declination (ICRS) at Ep=2014.0 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	M09Id	(I4)	? ID from Matsunaga et al. (2009MNRAS.399.1709M, Cat. J/MNRAS/399/1709) (M09_id)	[ucd=meta.id]
+#Column	unreliable	(I1)	[0/1] Binary flag if Mira variable classification is unreliable (=1) based on a visual classification of the light curve (unreliable)	[ucd=meta.code]
+#Column	Per	(F10.6)	Recommended period - either from multi- band or single band depending on reliability from visual inspection (period)	[ucd=time.period]
+#Column	Amp	(F12.9)	Ks amplitude (95th-5th Ks percentile) averaged over a period around each data point (amplitude)	[ucd=src.var.amplitude]
+#Column	Zmag	(F10.6)	? Mean Z magnitude from VIRAC2 (Z_mean_data)	[ucd=phot.mag;em.opt.I]
+#Column	Ymag	(F10.6)	? Mean Y magnitude from VIRAC2 (Y_mean_data)	[ucd=phot.mag;em.IR.J]
+#Column	Jmag	(F11.7)	? Mean J magnitude from VIRAC2 (J_mean_data)	[ucd=phot.mag;em.IR.J]
+#Column	Hmag	(F11.7)	? Mean H magnitude from VIRAC2 (H_mean_data)	[ucd=phot.mag;em.IR.H]
+#Column	Ksmag	(F11.7)	? Mean Ks magnitude from VIRAC2 (Ks_mean_data)	[ucd=phot.mag;em.IR.K]
+#Column	tau10um	(F13.10)	Optical depth at 10 microns from radiatively- driven wind model (optical_depth_10micron)	[ucd=phys.absorption.opticalDepth]
+#Column	Vexp	(F10.7)	Expansion velocity from radiatively-driven wind model (expansion_velocity)	[ucd=phys.veloc.expansion]
+#Column	dM/dt	(F12.8)	Mass loss rate from radiatively-driven wind model (mass_loss_rate)	[ucd=phys.mass.loss]
+#Column	pmRA	(F20.16)	VIRAC-2 right ascension proper motion with cos(DE) factor (pmRA*cosDE) (pmra)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F20.16)	VIRAC-2 declination proper motion (pmdec)	[ucd=pos.pm;pos.eq.dec]
+#Column	plx	(F21.16)	VIRAC-2 parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	_RA.icrs	(F12.8)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F12.8)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_75391458
+#Name: J/MNRAS/539/1458
+#Title: First Cosmic Gamma-Ray Horizon Catalogue, 1CGH (Arsioli+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/539/1458	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/539/1458	    IVOID of underlying data collection
+#INFO	creator=Arsioli B.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.539.1458A	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/539/1458	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bg-gv-1dj	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_539_1458_1cgh_v1:
+#Name: J/MNRAS/539/1458/1cgh_v1
+#Title: First Cosmic Gamma-ray Horizon (1CGH) catalogue
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	1CGH	(A14)	Source identifier, formatted as 1CGHJHHMM+DDMM, based on J2000 coordinates (1CGH_name) (1)	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F9.5)	Right Ascension (J2000) (RA_1CGH)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F9.5)	Declination (J2000) (DEC_1CGH)	[ucd=pos.eq.dec;meta.main]
+#Column	CtpName	(a46)	Name of the source from catalogs such as 5BZcat, 3HSP, 4FGL-DR4, or others (Counterpart_name)	[ucd=meta.id.assoc]
+#Column	N0	(F8.3)	Normalization constant of the power-law fit at the pivot energy (N0[1E-16])	[ucd=stat.fit.param]
+#Column	Index	(F5.2)	Photon spectral index of the power-law model (Index)	[ucd=stat.fit.param]
+#Column	Flux	(F8.3)	Integrated photon flux (10-800GeV), estimated with a power-law fit (Flux[1E-12])	[ucd=phot.flux.density;em.gamma.hard]
+#Column	z	(F7.4)	? Redshift of the source (z)	[ucd=src.redshift]
+#Column	f_z	(I1)	[1/3]? Redshift reliability flag (zflag) (2)	[ucd=meta.code]
+#Column	Nph128	(I4)	Number of photons associated (Source_type events, evclass=128) (Nph_128)	[ucd=phot.count;em.X-ray]
+#Column	Emax128	(F8.3)	Maximum photon energy detected (evclass=128) (Emax_128[GeV])	[ucd=em.energy;stat.max]
+#Column	Nph512	(I4)	Number of photons associated (UltraClean_type events, evclass=512) (Nph_512)	[ucd=phot.count;em.X-ray]
+#Column	Emax512	(F7.3)	Maximum photon energy detected (evclass=512) (Emax_512[GeV])	[ucd=em.energy;stat.max]
+#Column	BZcat	(A14)	Identifier in the 5BZcat catalogue, if available. (BZcat)	[ucd=meta.id.assoc]
+#Column	z3HSP	(F7.4)	? Redshift from the 3HSP catalogue, if available (z_3HSP)	[ucd=src.redshift;pos.heliocentric]
+#Column	f_z3HSP	(I1)	[1/5]? Redshift flag from the 3HSP catalogue (zflag_3HSP) (5)	[ucd=meta.code]
+#Column	4FGL	(A18)	Counterpart name in 4FGL-DR4 (4FGL_counter_name)	[ucd=meta.id]
+#Column	4LACdr3	(A17)	Counterpart name in 4LAC-DR3 (Name_4LACdr3)	[ucd=meta.id]
+#Column	z4LACdr3	(F9.6)	? Redshift as reported in 4LAC-DR3. (z_4LACdr3_1)	[ucd=src.redshift;pos.heliocentric]
+#Column	3FHL	(A17)	Counterpart name in 3FHL (Name_3FHL)	[ucd=meta.id]
+#Column	z3FHL	(F9.6)	? Redshift as reported in 3FHL (z_3FHL)	[ucd=src.redshift;pos.heliocentric]
+
+#RESOURCE=yCat_75381367
+#Name: J/MNRAS/538/1367
+#Title: A census of OB stars within 1 kpc (Quintana+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/538/1367	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/538/1367	    IVOID of underlying data collection
+#INFO	creator=Quintana A.L.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.538.1367Q	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/538/1367	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bg-gt-1aq	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_538_1367_catalog:
+#Name: J/MNRAS/538/1367/catalog
+#Title: Catalogue of OB stars within 1 kpc
+#Column	_r	(F6.3)	Distance from center (009.79672000+00.29420000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	Gaia	(I19)	? Gaia source identifier (0 if not in Gaia)	[ucd=meta.id;meta.main]
+#Column	HD	(A9)	Henry Draper Catalogue Number for sources from the Bright Stars Catalogue	[ucd=meta.id]
+#Column	Astrom	(A1)	[0123] Number indicating which astrometric data was used (1)	[ucd=meta.code]
+#Column	Photom	(A1)	[0123] Number indicating which photometric data was used (1)	[ucd=meta.code]
+#Column	RA_ICRS	(F12.8)	Barycentric right ascension (ICRS) at Ep=2016.0	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F12.8)	Barycentric declination (ICRS) at Ep=2016.0	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F12.8)	Galactic longitude	[ucd=pos.galactic.lon]
+#Column	GLAT	(F12.8)	Galactic latitude	[ucd=pos.galactic.lat]
+#Column	X	(F13.8)	X coordinate in heliocentric Cartesian Galactic coordinates	[ucd=pos.cartesian.x;pos.galactic;pos.heliocentric]
+#Column	Y	(F13.8)	Y coordinate in heliocentric Cartesian Galactic coordinates	[ucd=pos.cartesian.y;pos.galactic;pos.heliocentric]
+#Column	Z	(F14.8)	Z coordinate in heliocentric Cartesian Galactic coordinates	[ucd=pos.cartesian.z;pos.heliocentric;pos.galactic]
+#Column	plx	(F11.8)	Corrected parallax	[ucd=pos.parallax.trig]
+#Column	logTeff	(F6.3)	Median logarithm of the SED-fitted effective temperature (logTeffMed)	[ucd=phys.temperature.effective;stat.median]
+#Column	logLum	(F6.3)	Median logarithm of the SED-fitted luminosity (logLumMed)	[ucd=phys.luminosity]
+#Column	logMass	(F6.3)	Median logarithm of the SED-fitted stellar mass (logMassMed)	[ucd=phys.mass]
+#Column	AV	(F11.8)	Median extinction in the V-band	[ucd=phys.absorption]
+#Column	Dist	(F8.3)	Median SED-fitted distance (DistMed)	[ucd=pos.distance]
+
+#RESOURCE=yCat_75390265
+#Name: J/MNRAS/539/265
+#Title: Age calibration from star clusters (Ferreira+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/539/265	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/539/265	    IVOID of underlying data collection
+#INFO	creator=Ferreira F.A.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.539..265F	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/539/265	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75390265	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-09-22	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_539_265_param:
+#Name: J/MNRAS/539/265/param
+#Title: OCS astrometric astrophysical parameters RCs and TO
+#Column	_r	(F6.3)	Distance from center (009.796720+00.2942000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	ClusterID	(I2)	Internal cluster ID (clu_id)	[ucd=meta.id]
+#Column	Cluster	(a13)	Cluster name (CLUSTER)	[ucd=meta.id;meta.main]
+#Column	RA_ICRS	(F10.6)	Cluster center right ascension (ICRS) at Ep=2016.0 (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F11.7)	Cluster center declination (ICRS) at Ep=2016.0 (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	Rlim	(F9.6)	Limiting Radius in arcmin (RLIM)	[ucd=phys.angSize]
+#Column	R50	(F12.9)	Radius in which half of the identified members are located (R50)	[ucd=phys.angSize;src]
+#Column	pmRA	(F12.8)	Cluster proper motion along RA, pmRA*cosDE (PMRA)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F12.8)	Cluster proper motion along DE (PMDE)	[ucd=pos.pm;pos.eq.dec]
+#Column	plx	(F11.8)	Cluster mean parallax (PLX)	[ucd=pos.parallax.trig]
+#Column	N	(I4)	Number of cluster stars (N)	[ucd=meta.number]
+#Column	GmagC	(F9.6)	Apparent magnitude G of the RC (G_CLUMP)	[ucd=phot.mag;em.opt]
+#Column	B-RC	(F10.7)	Apparent colour Gbp-Grp of the RC (BR_CLUMP)	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	GmagTO	(F10.7)	Apparent magnitude G of the turnoff (G_CLUMP) (G_TO)	[ucd=phot.mag;em.opt]
+#Column	B-RTO	(F11.8)	Apparent colour Gbp-Grp of the turnoff (BR_TO)	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	dGmag	(F11.8)	Difference in magnitude G between the RC and the turnoff (DELTA_G)	[ucd=phot.mag;arith.diff]
+#Column	dB_R	(F11.8)	Difference in colour Gbp-Grp between the RC and the turnoff (DELTA_BR)	[ucd=phot.mag]
+#Column	KmagC	(F10.7)	Apparent magnitude K of the RC (K_CLUMP)	[ucd=phot.mag;em.IR.K]
+#Column	J-KC	(F11.8)	Apparent colour J-K of the RC (JK_CLUMP)	[ucd=phot.color;em.IR.J;em.IR.K]
+#Column	KmagTO	(F6.3)	Apparent magnitude K of the turnoff (K_TO)	[ucd=phot.mag;em.IR.K]
+#Column	J-KTO	(F12.9)	Apparent colour J-K of the turnoff (JK_TO)	[ucd=phot.color;em.IR.J;em.IR.K]
+#Column	dKmag	(F10.7)	Difference in magnitude K between the RC and the turnoff (DELTA_K)	[ucd=phot.mag;arith.diff]
+#Column	dJ-K	(F11.8)	Difference in colour J-K between the RC and the turnoff (DELTA_JK)	[ucd=phot.color;arith.diff]
+#Column	NClumpG	(F5.1)	Number of stars in the RC for Gaia photometry (N_CLUMP_G)	[ucd=meta.number]
+#Column	NClumpK	(F5.1)	Number of stars in the RC for 2MASS photometry (N_CLUMP_K)	[ucd=meta.number]
+#Column	[Fe/H]	(F5.2)	Metallicity according to N2016 (Fe_H_1)	[ucd=phys.abund.Z]
+#Column	logt	(F18.15)	Age according to N2016 (logt)	[ucd=time.age]
+#Column	DistDias	(I4)	Cluster distance according to Dias et al., 2021MNRAS.504..356D, Cat. J/MNRAS/504/356 (Dist_dias)	[ucd=pos.distance]
+#Column	moddist	(F18.15)	Distance modulus according to Dias et al., 2021MNRAS.504..356D, Cat. J/MNRAS/504/356 (moddist)	[ucd=phot.mag.distMod]
+#Column	AV	(F6.3)	Absorption in V band according to Dias et al., 2021MNRAS.504..356D, Cat. J/MNRAS/504/356 (Av)	[ucd=phot.mag]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Column	_RA.icrs	(F10.6)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F11.7)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+#Table	J_MNRAS_539_265_members:
+#Name: J/MNRAS/539/265/members
+#Title: Member lists of the OCs
+#Column	_r	(F5.2)	Distance from center (009.796720+00.29420)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	ClusterID	(I2)	internal cluster ID (clu_id)	[ucd=meta.id.parent]
+#Column	Name	(a12)	Cluster name (name)	[ucd=meta.id.parent]
+#Column	RA_ICRS	(F10.6)	right ascension (ICRS) at Ep=2016.0 (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F9.5)	Declination (ICRS) at Ep=2016.0 (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	pmRA	(F10.6)	Proper motion in right ascension direction, pmRA*cosDE (PMRA)	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F9.6)	Standard error of proper motion in right ascension direction (E_PMRA)	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F10.6)	Proper motion in declination direction (PMDE)	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F9.6)	Standard error of proper motion in declination direction (E_PMDE)	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	plx	(F9.6)	Parallax (PLX)	[ucd=pos.parallax.trig]
+#Column	e_plx	(F9.6)	Standard error of parallax (E_PLX)	[ucd=stat.error;pos.parallax]
+#Column	BPmag	(F8.5)	Integrated BP mean magnitude (BPMAG)	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F8.5)	Integrated RP mean magnitude (RPMAG)	[ucd=phot.mag;em.opt.R]
+#Column	Gmag	(F8.5)	G-band mean magnitude (GMAG)	[ucd=phot.mag;em.opt]
+#Column	GaiaDR3	(I19)	Gaia DR3 source_id (SOURCE)	[ucd=meta.id;meta.main]
+#Column	_RA.icrs	(F10.6)	Right ascension (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(F9.5)	Declination (ICRS) at Epoch=J2000, proper motions taken into account	[ucd=pos.eq.dec]
+
+#RESOURCE=yCat_75383284
+#Name: J/MNRAS/538/3284
+#Title: 3D NLTE abundances of metals (Storm+, 2025)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/538/3284	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/538/3284	    IVOID of underlying data collection
+#INFO	creator=Storm N.	    First author or institution
+#INFO	cites=bibcode:2025MNRAS.538.3284S	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2025	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/538/3284	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/bg-gt-36m	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-08-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_538_3284_all_data:
+#Name: J/MNRAS/538/3284/all_data
+#Title: Stellar parameters and abundances of the stars taken from the literature
+#Column	_r	(F5.2)	Distance from center (009.79672+00.29420)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A12)	Stellar name, as in the original source	[ucd=meta.id;meta.main]
+#Column	Teff	(F6.1)	Effective temperature	[ucd=phys.temperature.effective]
+#Column	logg	(F5.2)	Surface gravity	[ucd=phys.gravity]
+#Column	[Fe/H]	(F6.3)	Abundance ratio Fe/H 3D LTE/1D NLTE (1)	[ucd=phys.abund.Fe;arith.ratio]
+#Column	vmic	(F5.2)	Microturbulence velocity {xi}	[ucd=phys.veloc.microTurb]
+#Column	[Mn/Fe]1D-LTE	(F6.3)	? Abundance ratio Mn/Fe in 1D LTE	[ucd=phys.abund]
+#Column	[Mn/Fe]3D-NLTE	(F6.3)	? Abundance ratio Mn/Fe in 3D NLTE	[ucd=phys.abund]
+#Column	[Co/Fe]1D-LTE	(F6.3)	? Abundance ratio Co/Fe in 1D LTE	[ucd=phys.abund]
+#Column	[Co/Fe]3D-NLTE	(F6.3)	? Abundance ratio Co/Fe in 3D NLTE	[ucd=phys.abund]
+#Column	[Ni/Fe]1D-LTE	(F6.3)	? Abundance ratio Ni/Fe in 1D LTE	[ucd=phys.abund]
+#Column	[Ni/Fe]3D-NLTE	(F6.3)	? Abundance ratio Ni/Fe in 3D NLTE	[ucd=phys.abund]
+#Column	[Sr/Fe]1D-LTE	(F6.3)	? Abundance ratio Sr/Fe in 1D LTE	[ucd=phys.abund]
+#Column	[Sr/Fe]3D-NLTE	(F6.3)	? Abundance ratio Sr/Fe in 3D NLTE	[ucd=phys.abund]
+#Column	[Y/Fe]1D-LTE	(F5.2)	? Abundance ratio Y/Fe in 1D LTE	[ucd=phys.abund]
+#Column	[Y/Fe]3D-NLTE	(F6.3)	? Abundance ratio Y/Fe in 3D NLTE	[ucd=phys.abund]
+#Column	[Ba/Fe]1D-LTE	(F6.3)	? Abundance ratio Ba/Fe in 1D LTE	[ucd=phys.abund]
+#Column	[Ba/Fe]3D-NLTE	(F6.3)	? Abundance ratio Ba/Fe in 3D NLTE	[ucd=phys.abund]
+#Column	[Eu/Fe]1D-LTE	(F5.2)	? Abundance ratio Eu/Fe in 1D LTE	[ucd=phys.abund]
+#Column	[Eu/Fe]3D-NLTE	(F6.3)	? Abundance ratio Eu/Fe in 3D NLTE	[ucd=phys.abund]
+#Column	[C/Fe]1D-LTE	(F6.3)	? Abundance ratio C/Fe in 1D LTE	[ucd=phys.abund]
+#Column	[C/Fe]1D-NLTE	(F6.3)	? Abundance ratio C/Fe in 1D NLTE	[ucd=phys.abund]
+#Column	Ref	(A1)	Literature source of the data (2)	[ucd=meta.bib]
+#Column	SimbadName	(a23)	Simbad column added by the CDS	[ucd=meta.id]
+#Column	_RA	(F9.5)	Right Ascension (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.ra;meta.main]
+#Column	_DE	(F9.5)	Declination (J2000) from SIMBAD (not part of the original data)	[ucd=pos.eq.dec;meta.main]
+
+#RESOURCE=yCat_75324661
+#Name: J/MNRAS/532/4661
+#Title: 178 dense cores study with HGBS of TMC1 -II (Kirk+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/532/4661	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/532/4661	    IVOID of underlying data collection
+#INFO	creator=Kirk J.M.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.532.4661K	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/532/4661	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75324661	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-10-01	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_532_4661_tableb1:
+#Name: J/MNRAS/532/4661/tableb1
+#Title: Dense cores identified in the HGBS maps of the TMC1 Region of the TMC
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Core	(I3)	Core source raw number (C.No.)	[ucd=meta.id;meta.main]
+#Column	HGBS	(A15)	Source name prefix as HGBS_J followed by the label derived from J2000 sexagesimal coordinates (Source_name)	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	S70pk	(E9.2)	Peak flux density at 70{mu}m PACS filter estimated by getsources (S^{peak}^_70_)	[ucd=phot.flux.density;em.IR.60-100um;stat.max]
+#Column	e_S70pk	(E8.1)	Mean uncertainty of S70peak (errS^{peak}^_70_)	[ucd=stat.error]
+#Column	F70	(E9.2)	Integrated flux density at 70{mu}m PACS filter as estimated by getsources (S^tot^_70_)	[ucd=phot.flux.density;em.IR.60-100um]
+#Column	e_F70	(E8.1)	[] Mean uncertainty of F70 (errS^tot^_70_)	[ucd=stat.error]
+#Column	FWHMmaj70	(I3)	Major FWHM diameter of the core at 70{mu}m PACS filter as estimated by getsources (a_70_)	[ucd=phys.size.smajAxis;em.IR.60-100um]
+#Column	S160pk	(E9.2)	Peak flux density at 160{mu}m PACS filter estimated by getsources (S^peak^_160_)	[ucd=phot.flux.density;em.mm.1500-3000GHz;stat.max]
+#Column	e_S160pk	(E8.1)	Mean uncertainty of S160peak (errS^peak^_160_)	[ucd=stat.error]
+#Column	F160	(E9.2)	Integrated flux density at 160{mu}m PACS filter as estimated by getsources (S^tot^_160_)	[ucd=phot.flux.density;em.mm.1500-3000GHz]
+#Column	e_F160	(E8.1)	[] Mean uncertainty of F160 (errS^tot^_160_)	[ucd=stat.error]
+#Column	FWHMmaj160	(I3)	Major FWHM diameter of the core at 160{mu}m PACS filter as estimated by getsources (a_160_)	[ucd=phys.size.smajAxis;em.mm.1500-3000GHz]
+#Column	S250pk	(E9.2)	Peak flux density at 250{mu}m SPIRE filter estimated by getsources (S^peak^_250_)	[ucd=phot.flux.density;em.mm.750-1500GHz;stat.max]
+#Column	e_S250pk	(E8.1)	Mean uncertainty of S350peak (errS^peak^_350_)	[ucd=stat.error]
+#Column	F250	(E9.2)	Integrated flux density at 250{mu}m SPIRE filter as estimated by getsources (S^tot^_250_)	[ucd=phot.flux.density;em.mm.750-1500GHz]
+#Column	e_F250	(E8.1)	Mean uncertainty of F250 (errS^tot^_250_)	[ucd=stat.error]
+#Column	FWHMmaj250	(I3)	Major FWHM diameter of the core at 250{mu}m SPIRE filter as estimated by getsources (a_250_)	[ucd=phys.size.smajAxis;em.mm.750-1500GHz]
+#Column	NH2pk	(E9.2)	Peak H_2_ column density as estimated by getsources in the high-resolution column density image (N^peak^_H2_)	[ucd=phys.columnDensity;stat.max]
+#Column	NH2bg	(E9.2)	Local background H_2_ column density by getsources in the high-resolution column density image (N^bg^_H2_)	[ucd=phys.columnDensity]
+#Column	FWHMH2maj	(I3)	Major FWHM diameters of the core in the high-resolution column density map as estimated by getsources (a_NH2_)	[ucd=phys.size.smajAxis;phys.columnDensity]
+#Column	Nband	(I1)	Number of Herschel bands (N_SED_) (4)	[ucd=meta.number]
+#Column	Type	(a20)	Core type (Type) (G1)	[ucd=src.class]
+#Table	J_MNRAS_532_4661_tableb2:
+#Name: J/MNRAS/532/4661/tableb2
+#Title: Derived properties of the dense cores identified in the HGBS maps of the TMC1 Region of the TMC
+#Column	_r	(F5.2)	Distance from center (00 39 11.21+00 17 39.1)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Core	(I3)	Core source raw number (C.No.)	[ucd=meta.id;meta.main]
+#Column	HGBS	(A15)	Source name prefix as HGBS_J followed by the label derived from J2000 sexagesimal coordinates (Source_name)	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	RcoreA	(F6.3)	Geometrical average between the major and minor FWHM sizes of the core after deconvolution (R_core_after) (1)	[ucd=phys.angSize;stat.mean]
+#Column	Mcore	(F6.3)	Estimated core mass assuming the dust opacity law advocated by Roy et al. 2014A&A...562A.138R (M_core_)	[ucd=phys.mass;meta.modelled;arith]
+#Column	e_Mcore	(F6.3)	Mean uncertainty of Mcore (errM_core_) (2)	[ucd=stat.error]
+#Column	Tcore	(F4.1)	The SED dust temperature (T_core_)	[ucd=phys.temperature;meta.modelled;arith]
+#Column	e_Tcore	(F4.1)	Mean uncertainty of Tcore (errT_core_) (2)	[ucd=stat.error]
+#Column	NH2pk	(E9.2)	Peak H_2_ column density at the resolution of the 500{mu}m data (N^peak^_H2_) (3)	[ucd=phys.columnDensity;stat.max;em.mm.400-750GHz]
+#Column	NH2avA	(E8.1)	? Average column density calculated with radius RcoreA (N^ave^_H2_after) (4)	[ucd=phys.columnDensity;stat.mean;meta.modelled]
+#Column	nH2avA	(E8.1)	? Average volume density calculated with radius RcoreA (n^ave^_H2_after) (5)	[ucd=phys.density;phys.volume;stat.mean]
+#Column	alpha	(F5.1)	Bonnor-Ebert mass ratio ({alpha}_BE_) (6)	[ucd=phys.mass;arith.ratio;meta.modelled]
+#Column	Type	(a20)	Core type (Type) (G1)	[ucd=src.class]
+
+#RESOURCE=yCat_75330395
+#Name: J/MNRAS/533/395
+#Title: Nearby main-sequence stars abundances (Lopez-Valdivia+, 2024)
+#INFO	ivoid=ivo://cds.vizier/j/mnras/533/395	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/mnras/533/395	    IVOID of underlying data collection
+#INFO	creator=Lopez-Valdivia R.	    First author or institution
+#INFO	cites=bibcode:2024MNRAS.533..395L	    Article or Data origin sources
+#INFO	journal=MNRA	    Journal name
+#INFO	original_date=2024	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/MNRAS/533/395	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.75330395	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-03-03	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_MNRAS_533_395_table5:
+#Name: J/MNRAS/533/395/table5
+#Title: Stellar parameters and chemical abundances determined in this work
+#Column	_r	(F6.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	Name	(A18)	2MASS identification number	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Teff25	(I4)	Effective temperature at 25 percentile	[ucd=phys.temperature.effective]
+#Column	Teff50	(I4)	Effective temperature at 50 percentile	[ucd=phys.temperature.effective]
+#Column	Teff75	(I4)	Effective temperature at 75 percentile	[ucd=phys.temperature.effective]
+#Column	logg25	(F5.2)	Surface gravity at 25 percentile	[ucd=phys.gravity]
+#Column	logg50	(F5.2)	Surface gravity at 50 percentile	[ucd=phys.gravity]
+#Column	logg75	(F5.2)	Surface gravity at 75 percentile	[ucd=phys.gravity]
+#Column	[M/H]25	(F5.2)	Overall metallicity at 25 percentile	[ucd=phys.abund.Fe]
+#Column	[M/H]50	(F5.2)	Overall metallicity at 50 percentile	[ucd=phys.abund.Fe]
+#Column	[M/H]75	(F5.2)	Overall metallicity at 75 percentile	[ucd=phys.abund.Fe]
+#Column	a25	(F5.2)	alpha elements enhancement at 25 percentile	[ucd=phys.abund]
+#Column	a50	(F5.2)	alpha elements enhancement at 50 percentile	[ucd=phys.abund]
+#Column	a75	(F5.2)	alpha elements enhancement at 75 percentile	[ucd=phys.abund]
+#Column	v25	(F4.1)	Projected rotational velocity at 25 percentile	[ucd=phys.veloc.rotat]
+#Column	v50	(F4.1)	Projected rotational velocity at 50 percentile	[ucd=phys.veloc.rotat]
+#Column	v75	(F4.1)	Projected rotational velocity at 75 percentile	[ucd=phys.veloc.rotat]
+#Column	Mg	(F5.2)	? Mg abundance	[ucd=phys.abund]
+#Column	e_Mg	(F5.2)	? Error on Mg abundance	[ucd=stat.error]
+#Column	o_Mg	(F4.1)	? Number of lines used in abundance determination	[ucd=meta.number]
+#Column	Al	(F5.2)	? Al abundance	[ucd=phys.abund]
+#Column	e_Al	(F5.2)	? Error on Al abundance	[ucd=stat.error]
+#Column	o_Al	(F4.1)	? Number of lines used in abundance determination	[ucd=meta.number]
+#Column	Si	(F5.2)	? Si abundance	[ucd=phys.abund]
+#Column	e_Si	(F5.2)	? Error on Si abundance	[ucd=stat.error]
+#Column	o_Si	(F5.1)	? Number of lines used in abundance determination	[ucd=meta.number]
+#Column	Ca	(F5.2)	? Ca abundance	[ucd=phys.abund]
+#Column	e_Ca	(F5.2)	? Error on Ca abundance	[ucd=stat.error]
+#Column	o_Ca	(F4.1)	? Number of lines used in abundance determination	[ucd=meta.number]
+#Column	Fe	(F5.2)	? Fe abundance	[ucd=phys.abund.Fe]
+#Column	e_Fe	(F5.2)	? Error on Fe abundance	[ucd=stat.error;phys.abund.Fe]
+#Column	o_Fe	(F5.1)	? Number of lines used in abundance determination	[ucd=meta.number]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]

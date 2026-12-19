@@ -1,0 +1,98 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-19T13:24:53 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-19T13:24:53	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II%2f246%2fout&-c=9.79672+%2b0.29420&-c.rs=5&-out.max=50&-out.all	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=009.796720+00.294200,rs=5.	
+#Constraint -out.all
+
+#RESOURCE=yCat_2246
+#Name: II/246
+#Title: 2MASS All-Sky Catalog of Point Sources (Cutri+ 2003)
+#INFO	ivoid=ivo://cds.vizier/ii/246	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/ii/246	    IVOID of underlying data collection
+#INFO	creator=Cutri R.M.	    First author or institution
+#INFO	cites=bibcode:2003yCat.2246....0C	    Bibcode of the dataset
+#INFO	journal=yCat	    Journal name
+#INFO	original_date=2003	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/II/246	    Dataset landing page
+#INFO	publication_date=2025-03-11	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	II_246_out:
+#Name: II/246/out
+#Title: 2MASS Point Source Catalogue, output (on a total of 470,992,970 sources)
+#Column	_r	(F5.3)	Distance from center (009.796720+00.294200)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	RAJ2000	(F10.6)	(ra) Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	(dec) Declination (J2000) (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	errMaj	(F5.2)	(err_maj) Semi-major axis of position error ellipse	[ucd=stat.error]
+#Column	errMin	(F5.2)	(err_min) Semi-minor axis of position error ellipse	[ucd=stat.error]
+#Column	errPA	(I3)	[0,180] (err_ang) Position angle of error ellipse major axis (E of N)	[ucd=stat.error]
+#Column	2MASS	(a17)	(designation) Source designation (1)	[ucd=meta.id;meta.main]
+#Column	Jmag	(F6.3)	?(j_m) J selected default magnitude (2)	[ucd=phot.mag;em.IR.J]
+#Column	Jcmsig	(F6.3)	?(j_cmsig) J default magnitude uncertainty (3)	[ucd=stat.error;phot.mag]
+#Column	e_Jmag	(F6.3)	?(j_msigcom) J total magnitude uncertainty (4)	[ucd=stat.error;phot.mag]
+#Column	Jsnr	(F9.1)	?(j_snr) J Signal-to-noise ratio	[ucd=stat.snr]
+#Column	Hmag	(F6.3)	?(h_m) H selected default magnitude (2)	[ucd=phot.mag;em.IR.H]
+#Column	Hcmsig	(F6.3)	?(h_cmsig) H default magnitude uncertainty (3)	[ucd=stat.error;phot.mag]
+#Column	e_Hmag	(F6.3)	?(h_msigcom) H total magnitude uncertainty (4)	[ucd=stat.error;phot.mag]
+#Column	Hsnr	(F9.1)	?(h_snr) H Signal-to-noise ratio	[ucd=stat.snr]
+#Column	Kmag	(F6.3)	?(k_m) K selected default magnitude (2)	[ucd=phot.mag;em.IR.K]
+#Column	Kcmsig	(F6.3)	?(k_cmsig) K default magnitude uncertainty (3)	[ucd=stat.error;phot.mag]
+#Column	e_Kmag	(F6.3)	?(k_msigcom) K total magnitude uncertainty (4)	[ucd=stat.error;phot.mag]
+#Column	Ksnr	(F9.1)	?(k_snr) K Signal-to-noise ratio	[ucd=stat.snr]
+#Column	Qflg	(A3)	(ph_qual) JHK Photometric quality flag (5)	[ucd=meta.code.qual;phot]
+#Column	Rflg	(A3)	(rd_flg) Source of JHK default mag (6)	[ucd=meta.ref]
+#Column	Bflg	(A3)	(bl_flg) JHK components fit to source (7)	[ucd=meta.code]
+#Column	Cflg	(A3)	(cc_flg) Artifact contamination, confusion (8)	[ucd=meta.code]
+#Column	Ndet	(a6)	(ndet) Number of aperture measurements (jjhhkk) (9)	[ucd=meta.number]
+#Column	prox	(F5.1)	Distance between source and nearest neighbour	[ucd=pos.angDistance]
+#Column	pxPA	(I3)	? (pxpa) Position angle of vector from source to nearest neighbour (E of N)	[ucd=pos.posAng]
+#Column	pxCntr	(I10)	(pxcntr) Sequence number of nearest neighbour	[ucd=meta.number]
+#Column	Xflg	(I1)	[0,2] (gal_contam) Extended source contamination (10)	[ucd=meta.code]
+#Column	Aflg	(I1)	[0,1] (mp_flg) Association with asteroid or comet (11)	[ucd=meta.code]
+#Column	Cntr	(I10)	(pts_key) Unique source identifier in catalogue	[ucd=meta.id;meta.table]
+#Column	Hemis	(A1)	[ns] (hemis) Hemisphere of observation	[ucd=obs.param;obs]
+#Column	Date	(a10)	(date) Observation date	[ucd=time.epoch;obs]
+#Column	Scan	(I3)	(scan) Scan number (within date)	[ucd=obs.field]
+#Column	GLON	(F7.3)	(glon) Galactic longitude (12)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F7.3)	(glat) Galactic latitude (12)	[ucd=pos.galactic.lat]
+#Column	Xscan	(F6.1)	(x_scan) Distance of source from focal plane centerline	[ucd=pos.cartesian;instr.det]
+#Column	JD	(F12.4)	(jdate) Julian date of source measurement (13)	[ucd=time.epoch]
+#Column	Jpsfchi	(F6.2)	?(j_psfchi) J band reduced chi2 value of fit	[ucd=stat.fit.chi2;stat.value]
+#Column	Hpsfchi	(F6.2)	?(h_psfchi) H band reduced chi2 value of fit	[ucd=stat.fit.chi2;stat.value]
+#Column	Kpsfchi	(F6.2)	?(k_psfchi) K band reduced chi2 value of fit	[ucd=stat.fit.chi2;stat.value]
+#Column	Jstdap	(F6.3)	?(j_m_stdap) J standard aperture magnitude (18)	[ucd=phot.mag;em.IR.J]
+#Column	e_Jstdap	(F6.3)	?(j_msig_stdap) error on Jstdap	[ucd=stat.error]
+#Column	Hstdap	(F6.3)	?(h_m_stdap) H standard aperture magnitude (18)	[ucd=phot.mag;em.IR.H]
+#Column	e_Hstdap	(F6.3)	?(h_msig_stdap) error on Hstdap	[ucd=stat.error]
+#Column	Kstdap	(F6.3)	?(k_m_stdap) K standard aperture magnitude (18)	[ucd=phot.mag;em.IR.K]
+#Column	e_Kstdap	(F6.3)	?(k_msig_stdap) error on Kstdap	[ucd=stat.error]
+#Column	edgeNS	(I5)	(dist_edge_ns) Distance from the source to the nearest North or South scan edge	[ucd=pos;arith.diff]
+#Column	edgeEW	(I3)	(dist_edge_ew) Distance from the source to the nearest East or West scan edge	[ucd=pos;arith.diff]
+#Column	edge	(A2)	[nsew] (dist_edge_flg) flag indicating to which edges the edgeNS and edgeEW values refer	[ucd=pos.cartesian;instr.det]
+#Column	dup	(I1)	(dup_src) Flag indicating duplicate source (14)	[ucd=meta.code]
+#Column	use	(I1)	(use_src) Use source flag (15)	[ucd=meta.code]
+#Column	opt	(A1)	[0UT] (a) Associated optical source (16)	[ucd=meta.id;meta.dataset]
+#Column	Dopt	(F4.1)	?(dist_opt) Distance to associated optical source	[ucd=pos.angDistance]
+#Column	PAopt	(I3)	[0,360]? (phi_opt) position angle from optical source to the 2MASS source position	[ucd=pos.posAng]
+#Column	Bmag	(F5.2)	?(b_m_opt) Blue magnitude of associated optical source	[ucd=phot.mag;em.opt.B]
+#Column	Rmag	(F5.2)	?(vr_m_opt) Visual or red mag of associated optical source	[ucd=phot.mag;em.opt.R]
+#Column	Nopt	(I1)	(nopt_mchs) Number of optical sources within 5arcsec (17)	[ucd=meta.number]
+#Column	extKey	(I7)	?(ext_key) Record Identifier in XSC	[ucd=meta.id.cross]
+#Column	scanKey	(I5)	(scan_key) Record Identifier in the Scan Information Table	[ucd=meta.id]
+#Column	coaddKey	(I7)	(coadd_key) Record Identifier in the Atlas Image Data Table	[ucd=meta.id;meta.dataset]
+#Column	coadd	(I3)	(coadd) Sequence number of the Atlas Image	[ucd=meta.number]
+#Column	Opt	(A3)	Show the nearby Optical Sources from USNO and GSC Catalogues	[ucd=meta.ref.url]
+_r	RAJ2000	DEJ2000	errMaj	errMin	errPA	2MASS	Jmag	Jcmsig	e_Jmag	Jsnr	Hmag	Hcmsig	e_Hmag	Hsnr	Kmag	Kcmsig	e_Kmag	Ksnr	Qflg	Rflg	Bflg	Cflg	Ndet	prox	pxPA	pxCntr	Xflg	Aflg	Cntr	Hemis	Date	Scan	GLON	GLAT	Xscan	JD	Jpsfchi	Hpsfchi	Kpsfchi	Jstdap	e_Jstdap	Hstdap	e_Hstdap	Kstdap	e_Kstdap	edgeNS	edgeEW	edge	dup	use	opt	Dopt	PAopt	Bmag	Rmag	Nopt	extKey	scanKey	coaddKey	coadd	Opt
+arcsec	deg	deg	arcsec	arcsec	deg	 	mag	mag	mag	 	mag	mag	mag	 	mag	mag	mag	 	 	 	 	 	 	arcsec	deg	 	 	 	 	 	 	 	deg	deg	arcsec	d	 	 	 	mag	mag	mag	mag	mag	mag	arcsec	arcsec	 	 	 	 	arcsec	deg	mag	mag	 	 	 	 	 	
+-----	----------	----------	-----	-----	---	-----------------	------	------	------	---------	------	------	------	---------	------	------	------	---------	---	---	---	---	------	-----	---	----------	-	-	----------	-	----------	---	-------	-------	------	------------	------	------	------	------	------	------	------	------	------	-----	---	--	-	-	-	----	---	-----	-----	-	-------	-----	-------	---	---
+1.555	009.796293	+00.294134	 0.09	 0.07	 90	00391111+0017388 	11.993	 0.021	 0.024	    708.3	11.454	 0.026	 0.027	    498.1	11.160	 0.019	 0.021	    333.0	AAA	222	111	000	666666	 26.0	156	1229246565	0	0	1229246552	s	2000-09-02	 82	116.304	-62.420	 -82.6	2451789.7144	  0.70	  1.05	  0.86	11.998	 0.026	11.433	 0.028	11.173	 0.030	 1080	169	se	0	1	U	 4.2	 87	17.60	15.60	1	       	66107	1520460	256	Opt
+
