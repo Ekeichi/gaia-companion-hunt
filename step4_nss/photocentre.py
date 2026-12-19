@@ -12,7 +12,10 @@ Contrôles positifs : Gaia BH2 (Orbital + SB1) et BH3 (AstroSpectroSB1) doivent 
 Étape 2, le test de l'étoile cachée : pour les compagnons sombres de fonction de masse f > 0,6 M☉,
 M1 = masse FLAME de Gaia (archive TAP), M2 depuis f, puis rho attendu si le compagnon était une PAIRE
 d'étoiles de séquence principale de M2/2 (le cas le plus discret). tension = (rho - rho_paire) / σ_rho,
-recalculée avec la parallaxe corrigée de +0,05 mas, M1 x 0,5 et la relation masse-luminosité +0,5 mag.
+v3 (leçons des agents) : parallaxe corrigée de tentative_parallax_bias (gaia_source DR4) ; M1 = masse
+FLAME seulement si sa luminosité colle à 30 % près avec celle de la parallaxe, sinon m1 de nss_masses
+(isochrone calée sur la luminosité) ; f > 0,3 M☉ ; tension aussi sous M1 x 0,7, relation +0,5 mag et
+parallaxe +0,02 mas (les trois sens prudents), puis les trois cumulées.
 
   photocentre.py   -> data/nss/photocentre.csv, dark.csv, dark_tested.csv ; affiche les survivants
 """
@@ -75,12 +78,13 @@ def rho(q):
 
 def astro_params(ids):
     """Photométrie et paramètres FLAME / GSP de l'archive Gaia (mis en cache)."""
-    cache = NSS / 'ap_cache.csv'
+    cache = NSS / 'ap_cache_v3.csv'
     have = pd.read_csv(cache) if cache.exists() else pd.DataFrame(columns=['source_id'])
     todo = sorted(set(ids) - set(have.source_id))
     for k in range(0, len(todo), 300):
-        q = ('SELECT g.source_id, g.phot_g_mean_mag, g.bp_rp, g.ruwe, x.logg_gspphot, x.ag_gspphot, x.mass_flame, '
-             'r.logg_gspspec, r.mass_flame_spec FROM gaiadr4.gaia_source AS g '
+        q = ('SELECT g.source_id, g.phot_g_mean_mag, g.bp_rp, g.ruwe, g.tentative_parallax_bias, x.logg_gspphot, '
+             'x.teff_gspphot, x.ag_gspphot, x.mass_flame, x.lum_flame, r.logg_gspspec, r.teff_gspspec, '
+             'r.mass_flame_spec, r.lum_flame_spec FROM gaiadr4.gaia_source AS g '
              'LEFT OUTER JOIN gaiadr4.ap_xp AS x ON x.source_id = g.source_id '
              'LEFT OUTER JOIN gaiadr4.ap_rvs AS r ON r.source_id = g.source_id '
              f'WHERE g.source_id IN ({",".join(map(str, todo[k:k + 300]))})')
@@ -107,15 +111,35 @@ def m2_from_f(f, m1):
     return mid
 
 
+def bc_g(teff):
+    """Correction bolométrique en G (Andrae et al. 2018), 3300-8000 K."""
+    x = np.clip(teff, 3300, 8000) - 5772
+    hot = [6.000e-02, 6.731e-05, -6.647e-08, 2.859e-11, -7.197e-15]
+    cool = [1.749, 1.977e-03, 3.737e-07, -8.966e-11, -4.183e-14]
+    return np.where(teff >= 4000, sum(a * x ** k for k, a in enumerate(hot)), sum(a * x ** k for k, a in enumerate(cool)))
+
+
+def choose_m1(c):
+    """Masse FLAME si sa luminosité colle à 30 % avec celle de la parallaxe, sinon m1 de nss_masses."""
+    teff = c.teff_gspspec.fillna(c.teff_gspphot)
+    mg0 = c.phot_g_mean_mag + 5 * np.log10(c.plx_c) - 10 - c.ag_gspphot.fillna(0)
+    lum = 10 ** (-0.4 * (mg0 + bc_g(teff) - 4.74))
+    ok_spec = np.abs(np.log10(c.lum_flame_spec / lum)) < np.log10(1.3)
+    ok_xp = np.abs(np.log10(c.lum_flame / lum)) < np.log10(1.3)
+    m1 = np.where(ok_spec, c.mass_flame_spec, np.where(ok_xp, c.mass_flame, c.m1_nss))
+    src = np.where(ok_spec, 'FLAME-RVS', np.where(ok_xp, 'FLAME-XP', 'nss_masses'))
+    return c.assign(L_plx=lum, M1=m1, M1_src=src)
+
+
 def tension(c, k_m1=1.0, dplx=0.0, dmag=0.0):
     """Écart (σ) entre rho mesuré et rho attendu si le compagnon était une paire d'étoiles de M2/2."""
     m1 = c.M1 * k_m1
     m2 = m2_from_f(c.f.to_numpy(), m1.to_numpy())
-    plx = c.parallax + dplx
+    plx = c.plx_c + dplx
     mg0 = c.phot_g_mean_mag + 5 * np.log10(plx) - 10 - c.ag_gspphot.fillna(0)
     mg_pair = np.interp(np.log10(m2 / 2), np.log10(MS_M), MS_G) - 2.5 * np.log10(2) + dmag
     beta = 1 / (1 + 10 ** (-0.4 * (mg0 - mg_pair)))
-    return (c.rho * c.parallax / plx - (1 - beta * (m1 + m2) / m2)) / c.rho_err
+    return (c.rho * c.parallax / plx - (1 - beta * (m1 + m2) / m2)) / c.rho_err   # rho recalculé à cette parallaxe
 
 
 if __name__ == '__main__':
@@ -139,19 +163,25 @@ if __name__ == '__main__':
                      + (np.radians(d.inclination_error) / np.tan(np.radians(d.inclination))) ** 2
                      + (d.eccentricity * d.eccentricity_error / (1 - d.eccentricity ** 2)) ** 2)
     d = d.assign(f_err=d.f * np.sqrt((3 * a1_rel) ** 2 + (2 * d.period_error / d.period) ** 2))
-    d = d[d.f - 2 * d.f_err > 0.6]
+    d = d[d.f - 2 * d.f_err > 0.3]           # sélection brute = sur-ensemble : la correction de parallaxe baisse rho
     d = d.merge(astro_params(list(d.source_id)), on='source_id', how='left')
-    d['M1'] = d.mass_flame_spec.fillna(d.mass_flame)
-    d = d[d.M1.notna()]
-    variants = {'nominal': {}, 'plx+0.05': {'dplx': 0.05}, 'M1x0.5': {'k_m1': 0.5}, 'MS+0.5mag': {'dmag': 0.5},
-                'pire_cas': {'dplx': 0.05, 'k_m1': 0.5, 'dmag': 0.5}}
+    m1_nss = ds.dataset(NSS / 'NssMasses', format='parquet', partitioning='hive').to_table(
+        columns=['source_id', 'm1'], filter=ds.field('source_id').isin(list(d.source_id))).to_pandas()
+    d = d.merge(m1_nss.drop_duplicates('source_id').rename(columns={'m1': 'm1_nss'}), on='source_id', how='left')
+    d['plx_c'] = d.parallax - d.tentative_parallax_bias.fillna(-0.06)
+    d['rho_c'] = d.rho * d.parallax / d.plx_c
+    d = choose_m1(d)
+    d = d[d.M1.notna() & (d.rho_c > 1 - 2 * d.rho_err)]
+    variants = {'nominal': {}, 'plx+0.02': {'dplx': 0.02}, 'M1x0.7': {'k_m1': 0.7}, 'MS+0.5mag': {'dmag': 0.5},
+                'pire_cas': {'dplx': 0.02, 'k_m1': 0.7, 'dmag': 0.5}}
     for k, v in variants.items():
         d[f't_{k}'] = tension(d, **v)
     d.sort_values('t_nominal', ascending=False).to_csv(NSS / 'dark_tested.csv', index=False)
-    single = d[(d[['t_plx+0.05', 't_M1x0.5', 't_MS+0.5mag']] > 3).all(axis=1)]
-    print(f'test de l\'étoile cachée sur {len(d)} compagnons sombres (f > 0,6 M☉ à 2σ) : '
+    single = d[(d[['t_plx+0.02', 't_M1x0.7', 't_MS+0.5mag']] > 3).all(axis=1)]
+    print('M1 :', d.M1_src.value_counts().to_dict())
+    print(f'test de l\'étoile cachée sur {len(d)} compagnons sombres après correction (f > 0,3 M☉ à 2σ) : '
           f'{(d.t_nominal > 5).sum()} à plus de 5σ ; {len(single)} > 3σ pour chaque systématique prise seule ; '
           f'{(d.t_pire_cas > 3).sum()} > 3σ dans le pire cas')
-    print(single[['source_id', 'period', 'parallax', 'M1', 'f', 'rho', 'rho_err', 't_nominal', 't_pire_cas']]
+    print(single[['source_id', 'period', 'plx_c', 'M1', 'M1_src', 'f', 'rho_c', 'rho_err', 't_nominal', 't_pire_cas']]
           .round(2).to_string(index=False))
     assert CONTROLS['BH2'] in set(d[d.t_pire_cas > 3].source_id), 'contrôle positif raté : BH2 ne survit pas'
