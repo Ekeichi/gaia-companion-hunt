@@ -53,6 +53,19 @@ def select():
     out = o[o.solution_type.isin(OUTER)].sort_values('significance', ascending=False).drop_duplicates('source_id')
     c = eb.drop_duplicates('source_id').merge(out, on='source_id')
     c = with_delay(c[c.period / c.P_in > 5].copy())
+    pos = o.dropna(subset=['ra']).drop_duplicates('source_id').set_index('source_id')[['ra', 'dec']]
+    c[['ra', 'dec']] = pos.reindex(c.source_id).values           # SB1 and EB rows carry no position
+    miss = c.source_id[c.ra.isna()].tolist()
+    if miss:                                                     # positions from gaia_source, by POST
+        import io
+        import subprocess
+        q = 'SELECT source_id, ra, dec FROM gaiadr4.gaia_source WHERE source_id IN (' + ','.join(map(str, miss)) + ')'
+        txt = subprocess.run(['curl', '-sS', '-m', '600', 'https://gea.esac.esa.int/tap-server/tap/sync', '--data-urlencode',
+                              'REQUEST=doQuery', '--data-urlencode', 'LANG=ADQL', '--data-urlencode', 'FORMAT=csv',
+                              '--data-urlencode', 'QUERY=' + q], capture_output=True, text=True).stdout
+        g = pd.read_csv(io.StringIO(txt)).set_index('source_id')
+        m = c.source_id.isin(g.index)
+        c.loc[m, ['ra', 'dec']] = g.loc[c.source_id[m], ['ra', 'dec']].values
     OUT.mkdir(parents=True, exist_ok=True)
     c.sort_values('ltte_min', ascending=False).to_csv(OUT / 'candidates.csv', index=False)
     print(f'{len(c)} candidates; delay semi-amplitude > 1 min: {(c.ltte_min > 1).sum()}, > 5 min: {(c.ltte_min > 5).sum()}')
@@ -96,10 +109,16 @@ def lightcurves(sid, ra, dec):
     d = OUT / 'lc' / str(sid)
     if not (d / 'done').exists():
         d.mkdir(parents=True, exist_ok=True)
-        txt = _get(f'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=IV/39/tic82&-c={ra}+{dec}&-c.rs=5'
-                   '&-out=TIC&-out.add=_r&-sort=_r') or b''
-        rows = [l.split('\t') for l in txt.decode().splitlines() if l and not l.startswith(('#', '-', '_', 'arcsec'))]
-        js = _get(f'https://mast.stsci.edu/tesscut/api/v0.1/sector?ra={ra}&dec={dec}&radius=0.1m')
+        import time
+        rows, js = [], None
+        for k in range(4):                     # both services are shared and sometimes refuse bursts
+            txt = _get(f'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=IV/39/tic82&-c={ra}+{dec}&-c.rs=10'
+                       '&-out=TIC&-out.add=_r&-sort=_r') or b''
+            rows = rows or [l.split('\t') for l in txt.decode().splitlines() if l and not l.startswith(('#', '-', '_', 'arcsec'))]
+            js = js or _get(f'https://mast.stsci.edu/tesscut/api/v0.1/sector?ra={ra}&dec={dec}&radius=0.1m')
+            if rows and js:
+                break
+            time.sleep(20 * (k + 1))
         if not rows or js is None:
             raise RuntimeError('TIC or sector lookup failed')
         tic = f'{int(rows[0][1]):016d}'
@@ -198,6 +217,8 @@ def one(sid, P_in=None):
     if not segs:
         return dict(source_id=sid, n_chunks=0)
     tm, depth = timing(segs, P)
+    if tm.empty:
+        return dict(source_id=sid, n_chunks=0, error='no usable TESS chunk')
     res = dict(source_id=sid, P_in=P, P_out=r.period, solution_type=r.solution_type, ltte_min=r.ltte_min,
                n_chunks=len(tm), depth=depth, span_d=np.ptp(tm.t) if len(tm) else 0)
     tm = tm[np.isfinite(tm.err)]
@@ -208,12 +229,38 @@ def one(sid, P_in=None):
     return res
 
 
+def plot(ids, path):
+    """One panel per source: eclipse delays (min) and the fitted light-travel curve of the Gaia orbit."""
+    import json
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    c = pd.read_csv(OUT / 'candidates.csv').set_index('source_id')
+    res = {json.loads(l)['source_id']: json.loads(l) for l in open(OUT / 'ltte.jsonl')}
+    n = len(ids); cols = 3; rows = -(-n // cols)
+    fig, axs = plt.subplots(rows, cols, figsize=(15, 3.2 * rows), squeeze=False)
+    for ax, sid in zip(axs.flat, ids):
+        r, tm = c.loc[sid], pd.read_csv(OUT / 'timing' / f'{sid}.csv').dropna()
+        t, y, w = tm.t.values, tm.dt.values, 1 / tm.err.values ** 2
+        X = np.c_[np.ones_like(t), t - t.mean(), z_days(t, r)]
+        p = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * y))
+        tt = np.linspace(t.min() - 30, t.max() + 30, 3000)
+        base = p[0] + p[1] * (t - t.mean())
+        ax.errorbar(t, (y - base) * 1440, tm.err * 1440, fmt='o', ms=4, color='k')
+        ax.plot(tt, p[2] * z_days(tt, r) * 1440, color='tab:blue')
+        ax.set_title(f"{sid}  P_in={r.P_in:.3f} d  P_out={r.period:.0f} d  A={res[sid]['A']:.2f}", fontsize=9)
+        ax.set_ylabel('O-C (min)')
+    for ax in axs.flat[n:]:
+        ax.axis('off')
+    plt.tight_layout(); plt.savefig(path, dpi=80)
+
+
 def run(n, workers, kinds=('AstroSpectroSB1', 'SB1')):
     """The n candidates with a spectroscopic outer orbit and the largest predicted delay, in parallel."""
     from concurrent.futures import ThreadPoolExecutor
     c = pd.read_csv(OUT / 'candidates.csv')
-    c = c[c.solution_type.isin(kinds) & c.ltte_min.between(0.5, 120)].head(n)
-    done = set(pd.read_csv(OUT / 'ltte.csv').source_id) if (OUT / 'ltte.csv').exists() else set()
+    c = c[c.solution_type.isin(kinds) & c.ltte_min.between(2 if 'Orbital' in kinds else 0.5, 60 if 'Orbital' in kinds else 120)].head(n)
+    import json
+    res_file = OUT / 'ltte.jsonl'
+    done = {json.loads(l)['source_id'] for l in open(res_file) if '"error"' not in l} if res_file.exists() else set()
 
     def job(sid):
         try:
@@ -222,7 +269,8 @@ def run(n, workers, kinds=('AstroSpectroSB1', 'SB1')):
             return dict(source_id=sid, error=f'{type(exc).__name__}: {exc}'[:200])
     with ThreadPoolExecutor(workers) as ex:
         for k, res in enumerate(ex.map(job, [s for s in c.source_id if s not in done]), 1):
-            pd.DataFrame([res]).to_csv(OUT / 'ltte.csv', mode='a', header=not (OUT / 'ltte.csv').exists(), index=False)
+            with open(res_file, 'a') as fh:
+                fh.write(json.dumps({k: (v.item() if hasattr(v, 'item') else v) for k, v in res.items()}) + '\n')
             print(k, res.get('source_id'), res.get('A'), res.get('error', ''), flush=True)
 
 
@@ -232,5 +280,6 @@ if __name__ == '__main__':
         select()
     elif cmd == 'tess':
         print(one(int(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else None))
-    elif cmd == 'run':
-        run(int(sys.argv[2]) if len(sys.argv) > 2 else 300, int(sys.argv[3]) if len(sys.argv) > 3 else 6)
+    elif cmd == 'run':                       # run [N] [W] [kinds,comma-separated]
+        run(int(sys.argv[2]) if len(sys.argv) > 2 else 300, int(sys.argv[3]) if len(sys.argv) > 3 else 6,
+            tuple(sys.argv[4].split(',')) if len(sys.argv) > 4 else ('AstroSpectroSB1', 'SB1'))
