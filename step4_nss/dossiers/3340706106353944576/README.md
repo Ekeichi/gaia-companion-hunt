@@ -49,7 +49,8 @@ catalogues), then audited separately (`skeptic/`).
   (`full:` on the 5 names) returns 0 results, whereas the control `full:"HD 209458"` returns
   many. SIMBAD (Harvard mirror, data as of 14 October 2026) knows the star as TYC 709-757-1,
   classified as a spectroscopic binary, with a single reference: Gaia Collaboration, Arenou et al. 2023
-  (the DR3 SB1 orbit). It mentions neither the eclipses nor the triple, and does not link the name
+  (the DR3 SB1 orbit); its only variability entry is that orbit (type SB1, P = 857.107 d, from the
+  Gaia DR3 NSS catalogue). It mentions neither the eclipses nor the triple, and does not link the name
   HD 245040, which comes from the Tycho-2/HD identification of Fabricius et al. 2002 (VizieR IV/25).
   **New to our knowledge.**
 
