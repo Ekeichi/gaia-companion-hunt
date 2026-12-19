@@ -216,6 +216,10 @@ def fetch_epochs(ids, chunk=4, timeout=900, tries=3, workers=10):
         got = fetch_golden(todo)
         todo = [s for s in todo if s not in got]
         print(f"  CDN : {len(got)} sources ; {len(todo)} via DataLink", flush=True)
+    if todo and os.environ.get('DATALINK') == '0':   # archive lente et VM facturée : on s'en passe
+        print(f"  DATALINK=0 : {len(todo)} sources absentes du CDN, sautées", flush=True)
+        failed.update({s: 'absente du CDN, DataLink désactivé' for s in todo})
+        todo = []
     paths = {s: CACHE for s in ids if cached(s)}
     parts = [todo[k:k + chunk] for k in range(0, len(todo), chunk)]
     n_done, t0 = 0, time.time()

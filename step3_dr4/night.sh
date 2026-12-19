@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 PY="../.venv/bin/python -u"
 export JAX_PLATFORMS=cpu
 mkdir -p hunt
+# DATALINK=0 : ne pas attendre l'archive DataLink pour les sources absentes du CDN
 W=${W:-$(($(sysctl -n hw.ncpu 2>/dev/null || nproc) - 1))}   # cœurs de calcul ; W=6 pour un Mac silencieux
 
 $PY hunt.py sample null 5000
