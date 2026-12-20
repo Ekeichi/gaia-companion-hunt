@@ -157,7 +157,7 @@ def lightcurves(sid, ra, dec):
         m = np.isfinite(t) & np.isfinite(y) & (q == 0)
         if m.sum() > 100:
             seen.add(sec)
-            out.append((f'S{sec}', t[m], y[m] / np.nanmedian(y[m])))
+            out.append((f"S{sec}/{'qlp' if 'qlp' in f.name else 'spoc'}", t[m], y[m] / np.nanmedian(y[m])))
     return out
 
 
@@ -169,16 +169,18 @@ def detrend(t, y, P):
 
 
 def timing(segs, P, nbin=400):
-    """Template from all data folded at P, then one delay per continuous chunk (gaps > 1 d)."""
-    t = np.concatenate([s[0] for s in segs]); y = np.concatenate([s[1] for s in segs])
+    """Template from all data folded at P, then one delay per continuous chunk (gaps > 1 d).
+    segs: (label, t, flux). Returns the delays (with chunk bounds and label), the eclipse depth and the number of
+    chunks dropped because the best shift sat on the edge of the search grid."""
+    t = np.concatenate([s[1] for s in segs]); y = np.concatenate([s[2] for s in segs])
     ph0 = t % P / P
     edges = np.linspace(0, 1, nbin + 1); idx = np.digitize(ph0, edges) - 1
     tpl = np.array([np.median(y[idx == k]) if np.any(idx == k) else 1.0 for k in range(nbin)])
     tpl = np.convolve(np.r_[tpl[-2:], tpl, tpl[:2]], np.ones(5) / 5, 'valid')
     depth = 1 - tpl.min()
     model = lambda tt: np.interp(tt % P / P, (edges[:-1] + edges[1:]) / 2, tpl, period=1)
-    rows = []
-    for tt, yy in segs:
+    rows, edge = [], 0
+    for lab, tt, yy in segs:
         for ch in np.split(np.arange(len(tt)), np.flatnonzero(np.diff(tt) > 1) + 1):
             if len(ch) < 50 or np.ptp(tt[ch]) < 2 * P:
                 continue
@@ -191,27 +193,42 @@ def timing(segs, P, nbin=400):
                 chi.append(np.sum((f - 1 - s * mdl) ** 2))
             chi = np.array(chi); k = int(np.argmin(chi))
             if k in (0, len(grid) - 1):
+                edge += 1
                 continue
             sig2 = chi[k] / (len(x) - 2)
             a, b, _ = np.polyfit(grid[k - 3:k + 4], chi[k - 3:k + 4] / sig2, 2) if 3 <= k <= len(grid) - 4 else (np.nan,) * 3
             err = np.sqrt(1 / a) if a > 0 else np.nan
-            rows.append(dict(t=x.mean(), dt=grid[k] if not np.isfinite(b) else -b / (2 * a), err=err, n=len(x)))
-    return pd.DataFrame(rows), depth
+            rows.append(dict(t=x.mean(), dt=grid[k] if not np.isfinite(b) else -b / (2 * a), err=err, n=len(x),
+                             t0=x.min(), t1=x.max(), seg=lab))
+    return pd.DataFrame(rows), depth, edge
+
+
+def zchunk(tm, r):
+    """Light-travel term of each timing point, averaged over its chunk (a chunk can last 25 d, a sizeable part of
+    a short outer orbit); plain value at the chunk mid-time when the bounds are not stored."""
+    if 't0' not in tm:
+        return z_days(tm.t.values, r)
+    u = np.linspace(0, 1, 9)
+    tt = tm.t0.values[:, None] + (tm.t1.values - tm.t0.values)[:, None] * u[None, :]
+    return z_days(tt.ravel(), r).reshape(tt.shape).mean(axis=1)
 
 
 def ltte_fit(tm, r):
-    """Linear ephemeris vs linear + A z(t)/c; returns A, its error, chi2 of both, dof."""
+    """Linear ephemeris vs linear + A z(t)/c (and vs a quadratic); returns A, its error scaled by the reduced chi2
+    and unscaled, the chi2 of the three models and the dof."""
     t, y, w = tm.t.values, tm.dt.values, 1 / tm.err.values ** 2
     X0 = np.c_[np.ones_like(t), t - t.mean()]
-    X1 = np.c_[X0, z_days(t, r)]
+    X1 = np.c_[X0, zchunk(tm, r)]
     Xq = np.c_[X0, ((t - t.mean()) / 1000) ** 2]
     out = {}
     for name, X in (('lin', X0), ('ltte', X1), ('quad', Xq)):
         C = np.linalg.inv(X.T @ (X * w[:, None])); p = C @ X.T @ (w * y)
         out[name] = (float(np.sum(w * (y - X @ p) ** 2)), p, C)
     A, dof = out['ltte'][1][2], len(t) - 3
-    sA = np.sqrt(out['ltte'][2][2, 2] * max(1.0, out['ltte'][0] / max(dof, 1)))   # error scaled by the reduced chi2
-    return dict(A=A, sA=sA, chi2_lin=out['lin'][0], chi2_quad=out['quad'][0], chi2_ltte=out['ltte'][0], dof=dof)
+    sA_formal = np.sqrt(out['ltte'][2][2, 2])
+    sA = sA_formal * np.sqrt(max(1.0, out['ltte'][0] / max(dof, 1)))   # error scaled by the reduced chi2
+    return dict(A=A, sA=sA, sA_formal=sA_formal, chi2_lin=out['lin'][0], chi2_quad=out['quad'][0], chi2_ltte=out['ltte'][0],
+                dof=dof)
 
 
 def one(sid, P_in=None):
@@ -223,15 +240,15 @@ def one(sid, P_in=None):
         r = with_delay(o[o.solution_type.isin(OUTER)].sort_values('significance').tail(1).copy()).iloc[0]
         r['P_in'] = np.nan
     P = P_in or r.P_in
-    segs = [(t, detrend(t, y, P)) for _, t, y in lightcurves(sid, r.ra, r.dec)]
+    segs = [(lab, t, detrend(t, y, P)) for lab, t, y in lightcurves(sid, r.ra, r.dec)]
     if not segs:
         return dict(source_id=sid, n_chunks=0)
-    tm, depth = timing(segs, P)
+    tm, depth, edge = timing(segs, P)
     if tm.empty:
-        return dict(source_id=sid, n_chunks=0, error='no usable TESS chunk')
-    res = dict(source_id=sid, P_in=P, P_out=r.period, solution_type=r.solution_type, ltte_min=r.ltte_min,
-               n_chunks=len(tm), depth=depth, span_d=np.ptp(tm.t) if len(tm) else 0)
+        return dict(source_id=sid, n_chunks=0, n_edge=edge, error='no usable TESS chunk')
     tm = tm[np.isfinite(tm.err)]
+    res = dict(source_id=sid, P_in=P, P_out=r.period, solution_type=r.solution_type, ltte_min=r.ltte_min,
+               n_chunks=len(tm), n_edge=edge, depth=depth, span_d=np.ptp(tm.t) if len(tm) else 0)
     if len(tm) >= 4:
         res.update(ltte_fit(tm, r))
     (OUT / 'timing').mkdir(exist_ok=True)
@@ -250,7 +267,7 @@ def plot(ids, path):
     for ax, sid in zip(axs.flat, ids):
         r, tm = c.loc[sid], pd.read_csv(OUT / 'timing' / f'{sid}.csv').dropna()
         t, y, w = tm.t.values, tm.dt.values, 1 / tm.err.values ** 2
-        X = np.c_[np.ones_like(t), t - t.mean(), z_days(t, r)]
+        X = np.c_[np.ones_like(t), t - t.mean(), zchunk(tm, r)]
         p = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * y))
         tt = np.linspace(t.min() - 30, t.max() + 30, 3000)
         base = p[0] + p[1] * (t - t.mean())
@@ -276,7 +293,7 @@ def graded(d, c, shift=0.0, series=None):
     d['dq'], d['red'], d['Asig'] = d.chi2_quad - d.chi2_ltte, d.chi2_ltte / d.dof.clip(lower=1), (d.A / d.sA).abs()
     d = d[(d.Asig > 5) & (d.dq > 25) & (d.red < 5) & (d.n_chunks >= 5)].copy()
     groups, cover, jk_sig, jk_dev = [], [], [], []
-    for sid, A0, sA0 in zip(d.source_id, d.A, d.sA):
+    for sid, A0, sF0, red0 in zip(d.source_id, d.A, d.sA_formal, d.red):
         tm = (series[sid] if series is not None else pd.read_csv(OUT / 'timing' / f'{sid}.csv')).dropna().sort_values('t')
         r = c.loc[sid].copy()
         r['t_periastron'] += shift * r.period
@@ -286,7 +303,9 @@ def graded(d, c, shift=0.0, series=None):
         fits = [ltte_fit(tm[grp != k], r) for k in range(grp[-1] + 1) if (grp != k).sum() >= 4]
         untestable = len(fits) < grp[-1] + 1                     # a group whose removal leaves < 4 points counts as a failure
         jk_sig.append(0.0 if untestable else min((abs(f['A']) / f['sA'] for f in fits), default=0.0))  # weakest without one group
-        jk_dev.append(max((abs(f['A'] - A0) / np.hypot(f['sA'], sA0) for f in fits), default=np.inf))  # largest change of A
+        # nested least squares: var(A_sub - A_full) = var_sub - var_full (formal), scaled by the full fit's reduced chi2
+        jk_dev.append(max((abs(f['A'] - A0) / np.sqrt(max(f['sA_formal'] ** 2 - sF0 ** 2, 1e-30) * max(1.0, red0))
+                           for f in fits), default=np.inf))
     d['groups'], d['cover'], d['jk_min_sig'], d['jk_max_dev'] = groups, cover, jk_sig, jk_dev
     d['robust'] = (d.jk_min_sig > 3) & (d.jk_max_dev < 3)
     spec = d.solution_type.isin(['AstroSpectroSB1', 'SB1'])
@@ -364,14 +383,22 @@ def catalog(workers=6):
                     x.loc[res['source_id'], col] = v
     x.rename_axis('source_id').reset_index().to_csv(cache, index=False)
     d = d.merge(x.rename_axis('source_id').reset_index(), on='source_id', how='left')
-    d['known_triple'] = d[['MSC', 'Czavalinga23', 'SB9', 'Borkovits16', 'Hajdu19', 'Kostov22']].fillna(False).astype(bool).any(axis=1)
+    multi = ['MSC', 'WDS', 'SB9', 'Czavalinga23', 'Borkovits16', 'Hajdu19', 'Kostov22']     # any catalogue of multiple stars
+    d['known_triple'] = d[multi].fillna(False).astype(bool).any(axis=1)
     d.to_csv(OUT / 'catalog.csv', index=False)
     print(f"{len(d)} confirmed (grades: {d.grade.value_counts().to_dict()}); already known as multiple: {int(d.known_triple.sum())}")
 
 
+def _job(sid):
+    try:
+        return one(sid)
+    except Exception as exc:
+        return dict(source_id=sid, error=f'{type(exc).__name__}: {exc}'[:200])
+
+
 def run(n, workers, kinds=('AstroSpectroSB1', 'SB1')):
     """The n candidates with a spectroscopic outer orbit and the largest predicted delay, in parallel."""
-    from concurrent.futures import ThreadPoolExecutor
+    from concurrent.futures import ProcessPoolExecutor
     c = pd.read_csv(OUT / 'candidates.csv')
     spec = c.solution_type.isin(['AstroSpectroSB1', 'SB1'])
     keep = c.solution_type.isin(kinds) & np.where(spec, c.ltte_min.between(0.5, 120), c.ltte_min.between(2, 60))
@@ -380,13 +407,8 @@ def run(n, workers, kinds=('AstroSpectroSB1', 'SB1')):
     res_file = OUT / 'ltte.jsonl'
     done = {json.loads(l)['source_id'] for l in open(res_file) if '"error"' not in l} if res_file.exists() else set()
 
-    def job(sid):
-        try:
-            return one(sid)
-        except Exception as exc:
-            return dict(source_id=sid, error=f'{type(exc).__name__}: {exc}'[:200])
-    with ThreadPoolExecutor(workers) as ex:
-        for k, res in enumerate(ex.map(job, [s for s in c.source_id if s not in done]), 1):
+    with ProcessPoolExecutor(workers) as ex:              # the timing is CPU-bound: processes, not threads
+        for k, res in enumerate(ex.map(_job, [s for s in c.source_id if s not in done], chunksize=4), 1):
             with open(res_file, 'a') as fh:
                 fh.write(json.dumps({k: (v.item() if hasattr(v, 'item') else v) for k, v in res.items()}) + '\n')
             print(k, res.get('source_id'), res.get('A'), res.get('error', ''), flush=True)
