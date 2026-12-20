@@ -140,11 +140,11 @@ def fap(items, series, cc, n_orbits=1000, n_max=10000):
     0.6-0.85 of the period, half complete orbits of other systems of the same kind) with which its timing series still
     passes the detection criteria and the amplitude cut. items: (source_id, orbit row actually tested). Fractions near
     the 0.01 threshold of the validated tier (0.003-0.02) are refined in blocks of n_orbits up to n_max orbits; each
-    source has its own random stream, so the result does not depend on the order of the calculation."""
+    (source, orbit) pair has its own random stream, so the result does not depend on the order of the calculation."""
     kinds = {k: [s for s in series if cc.loc[s].solution_type in sel] for k, sel in (('spec', SPEC), ('astro', ['Orbital', 'OrbitalAlternative']))}
     out = []
     for s, r0 in items:
-        tm, rng = series[s], np.random.default_rng(int(s))
+        tm, rng = series[s], np.random.default_rng([int(s), int(round(r0.period * 1e3)), int(round(abs(r0.t_periastron) * 1e3))])
         pool = [x for x in kinds['spec' if cc.loc[s].solution_type in SPEC else 'astro'] if x != s]
         hits = n = 0
         while n < n_orbits or (n < n_max and 0.003 <= hits / n < 0.02):
@@ -318,7 +318,8 @@ def czavalinga(res, c, cat):
             'AB': len(hit), 'P_ratio_dr4_dr3_q': q(ratio), 'P_within_10pct': int(np.sum(np.abs(np.array(ratio) - 1) < 0.1)),
             'mismatch_n': len(mis), 'mismatch_Pdr4_range': [round(float(min(cc.loc[mis].period)), 0), round(float(max(cc.loc[mis].period)), 0)] if mis else None,
             'mismatch_Pdr3_range': [round(float(min(zz.loc[mis].P_out_dr3)), 0), round(float(max(zz.loc[mis].P_out_dr3)), 0)] if mis else None,
-            'mismatch_validated': len(set(mis) & val), 'mismatch_max_ratio': round(float(max(r_ for r_ in ratio)), 2)}
+            'mismatch_validated': len(set(mis) & val), 'mismatch_ratio_range': [round(float(min(rt for s_, rt in zip(hit, ratio) if s_ in mis)), 2),
+                                                                round(float(max(rt for s_, rt in zip(hit, ratio) if s_ in mis)), 2)] if mis else None}
 
 
 def external(cat, cc, series):
@@ -403,10 +404,10 @@ def external(cat, cc, series):
             row['resid_frac'] = np.std(ours - X @ p) / amp
             q, *_ = np.linalg.lstsq(X[:, 1:], ours - kep, rcond=None)               # alpha fixed to +1
             row['resid_fixed'] = np.std(ours - kep - X[:, 1:] @ q) / amp
-            tm = series[r.source_id]
-            row['chi2_tess_Plit'] = tess_chi2(tm, o, r.P_lit)
-            row['chi2_tess_Pgaia'] = tess_chi2(tm, o, o.period)
-            row['n_tess'] = len(tm)
+        tm = series[r.source_id]
+        row['chi2_tess_Plit'] = tess_chi2(tm, o, r.P_lit)
+        row['chi2_tess_Pgaia'] = tess_chi2(tm, o, o.period)
+        row['n_tess'] = len(tm)
         out.append(row)
     d = pd.DataFrame(out).drop(columns=['Index'])
     d.to_csv(f, index=False)
@@ -752,7 +753,7 @@ def main():
         o_ = cc.loc[r.orbit_of].copy()
         o_['t_periastron'] += r.shift * o_.period
         items.append((r.source_id, o_))
-    nr['fap'] = fap(items, series, cc, n_orbits=200)
+    nr['fap'] = fap(items, series, cc)
     nr.to_csv(HERE / 'null_detections.csv', index=False)
     n['fa_validated_count'] = round(float((nr.robust & (nr.fap < 0.01)).sum()) / n['null_n_trials'], 1)
     n['fa_validated_on_det'] = round(float((nr.robust & (nr.fap < 0.01) & nr.on_detection).sum()) / n['null_n_trials'], 1)
@@ -881,14 +882,18 @@ def table_external(ext):
     for r in ext.itertuples():
         full = np.isfinite(r.asini_lit_rsun) if hasattr(r, 'asini_lit_rsun') else False
         if full:
-            extra = (f' & ${r.asini_lit_rsun:.0f}\\pm{r.asini_lit_err:.0f}$ & {r.asini_ours_rsun:.0f} & ${r.e_lit:.2f}\\pm{r.e_lit_err:.2f}$ & '
+            fa = '.1f' if r.asini_lit_err < 1 else '.0f'
+            fe = '.3f' if r.e_lit_err < 0.005 else '.2f'
+            extra = (f' & ${r.asini_lit_rsun:{fa}}\\pm{r.asini_lit_err:{fa}}$ & {r.asini_ours_rsun:.0f} & ${r.e_lit:{fe}}\\pm{r.e_lit_err:{fe}}$ & '
                      f'${r.e_gaia:.2f}\\pm{r.e_err:.2f}$ & {r.w_lit:.0f} & {r.w_gaia:.0f} & ${r.dphase:+.2f}\\pm{r.dphase_err:.2f}$ & '
                      f'${r.alpha:+.2f}$ & {100 * r.resid_frac:.0f} & {100 * r.resid_fixed:.0f}')
         else:
             extra = ' & -- & -- & -- & -- & -- & -- & -- & -- & -- & --'
         cyc = f' ({r.cycles})' if isinstance(r.cycles, str) and r.cycles else ''
-        plit = f'${r.P_lit:.0f}\\pm{r.P_lit_err:.0f}$' if np.isfinite(r.P_lit_err) else f'{r.P_lit:.0f}'
-        lines.append(f'{r.name} & {plit}{cyc} & ${r.P_out_gaia:.0f}\\pm{r.P_err:.0f}${extra} & {r.ref} \\\\')
+        fp = '.1f' if r.P_lit_err < 1 else '.0f'
+        plit = f'${r.P_lit:{fp}}\\pm{r.P_lit_err:{fp}}$' if np.isfinite(r.P_lit_err) else f'{r.P_lit:.0f}'
+        fg = '.1f' if r.P_err < 1 else '.0f'
+        lines.append(f'{r.name} & {plit}{cyc} & ${r.P_out_gaia:{fg}}\\pm{r.P_err:{fg}}${extra} & {r.ref} \\\\')
     (HERE / 'table_external.tex').write_text('\n'.join(lines) + '\n\\bottomrule\n')
 
 
@@ -1041,7 +1046,7 @@ def latex(n):
     m.update({'netratioLo': pct(min(ratios)), 'netratioHi': pct(max(ratios))})
     czn = n['czavalinga']
     m.update({'Czmis': k(czn['mismatch_n']), 'CzmisLo': k(czn['mismatch_Pdr4_range'][0]), 'CzmisHi': k(czn['mismatch_Pdr4_range'][1]),
-              'Czmisval': k(czn['mismatch_validated']), 'Czmismax': f"{czn['mismatch_max_ratio']:.2f}"})
+              'Czmisval': k(czn['mismatch_validated']), 'Czmislo': f"{czn['mismatch_ratio_range'][0]:.2f}", 'Czmismax': f"{czn['mismatch_ratio_range'][1]:.2f}"})
     ex = pd.read_csv(HERE / 'external_validation.csv')
     good = ex[(ex.ref == 'B16') & (ex.cycles != '<1')]
     bad = ex[(ex.ref == 'B16') & (ex.cycles == '<1')].iloc[0]
@@ -1053,12 +1058,20 @@ def latex(n):
               'badPhase': f"{bad.dphase:+.2f}", 'badPhaseErr': f"{bad.dphase_err:.2f}", 'badAlpha': f"{bad.alpha:.2f}",
               'badRes': pct(bad.resid_frac), 'badFix': pct(bad.resid_fixed), 'badPlit': k(bad.P_lit), 'badPliterr': k(bad.P_lit_err),
               'badPg': k(bad.P_out_gaia), 'badChiLit': k(bad.chi2_tess_Plit), 'badChiG': k(bad.chi2_tess_Pgaia), 'badN': k(bad.n_tess)})
+    m['giesChi'] = k(ex[ex.ref == 'G15'].iloc[0].chi2_tess_Plit)
     eight = ex[ex.name == 'KIC 8192840'].iloc[0]
     m.update({'eightChiLit': k(eight.chi2_tess_Plit), 'eightChiG': k(eight.chi2_tess_Pgaia), 'eightPlit': k(eight.P_lit),
               'eightPg': k(eight.P_out_gaia)})
     pub = pd.read_csv(HERE / 'triples_catalog.csv').set_index('gaia_dr4_source_id')
     keplerok = [2135203138210361984, 2101042991264326912, 2076013163123350656]
     m['Nkepout'] = ['none', 'one', 'two', 'all'][int((~pub.loc[keplerok, 'validated']).sum())]
+    m['kepoutPwo'] = ' and '.join(f"{x:.2f}" for x in sorted(pub.loc[keplerok][~pub.loc[keplerok, 'validated']].p_wo))
+    dr_, injt = n['detection_rates'], n['injection']['typical']
+    for key_, types in (('cuSB', ['SB1']), ('cuASB', ['AstroSpectroSB1']), ('cuAstro', ['Orbital', 'OrbitalAlternative'])):
+        nn, dd = sum(dr_[t_]['n'] for t_ in types), sum(dr_[t_]['det'] for t_ in types)
+        net = n['net_rates'][{'cuSB': 'SB1', 'cuASB': 'AstroSpectroSB1', 'cuAstro': 'astrometric'}[key_]] * nn
+        c_ = injt[{'cuSB': 'SB1', 'cuASB': 'AstroSpectroSB1', 'cuAstro': 'astrometric'}[key_]]
+        m[key_] = pct(np.hypot(np.sqrt(dd) / net, np.sqrt(c_ * (1 - c_) / (5 * nn)) / c_))   # Poisson on detections, binomial on completeness
     rob = pub[pub.grade.isin(['A', 'B']) & pub.robust]
     m['Nnearthr'] = k(int(rob.p_wo.between(0.008, 0.012, inclusive='left').sum()))   # within 2 sigma (binomial, 10000 orbits) of 0.01
     m['ratMatch'] = m['ratMatcha'] if m['ratMatcha'] == m['ratMatchc'] else f"{m['ratMatcha']}--{m['ratMatchc']}"
