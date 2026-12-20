@@ -266,6 +266,51 @@ CATS = {'VSX': 'B/vsx/vsx', 'MSC': 'J/ApJS/235/6', 'WDS': 'B/wds/wds', 'SB9': 'B
         'Kostov25': 'J/ApJS/279/50', 'Czavalinga23': 'J/A+A/670/A75'}
 
 
+def graded(d, c, shift=0.0):
+    """Strong light-travel detections among fitted rows d, with epoch groups, outer-phase coverage, masses and grade.
+    c: candidates indexed by source_id; shift moves each Gaia periastron by that fraction of the period (null test)."""
+    d = d[d.A.notna()].copy()
+    d['dq'], d['red'], d['Asig'] = d.chi2_quad - d.chi2_ltte, d.chi2_ltte / d.dof.clip(lower=1), (d.A / d.sA).abs()
+    d = d[(d.Asig > 5) & (d.dq > 25) & (d.red < 5) & (d.n_chunks >= 5)].copy()
+    groups, cover = [], []
+    for sid in d.source_id:
+        tm = pd.read_csv(OUT / 'timing' / f'{sid}.csv').dropna().sort_values('t')
+        r = c.loc[sid]
+        groups.append(1 + int((np.diff(tm.t) > 150).sum()))
+        cover.append(len(set((((tm.t - (GAIA_T0 + r.t_periastron)) / r.period + shift) % 1 * 10).astype(int))) / 10)
+    d['groups'], d['cover'] = groups, cover
+    spec = d.solution_type.isin(['AstroSpectroSB1', 'SB1'])
+    A = d.A.abs()
+    o = c.loc[d.source_id]
+    fM = 1.0361e-7 * (1 - o.eccentricity.values ** 2) ** 1.5 * o.semi_amplitude_primary.values ** 3 * o.period.values
+    d['M_EB_sin3i'] = np.where(spec, fM * (1 + A) ** 2, np.nan)
+    d['M1_sin3i'] = A * d.M_EB_sin3i
+    plausible = np.where(spec, d.M1_sin3i < 6, A.between(0.3, 3))
+    d['grade'] = np.where(~plausible | (d.groups < 3), 'C', np.where((d.groups >= 4) & (d.cover >= 0.4) & (d.red < 3), 'A', 'B'))
+    return d
+
+
+def null(shifts=(0.0, 0.25, 0.75)):
+    """False-alarm test: refit every measured delay series with its Gaia orbit moved by a fraction of a period
+    (not 0.5, which only flips the sign of a circular orbit) and count what still passes as a detection."""
+    import json
+    c = pd.read_csv(OUT / 'candidates.csv').set_index('source_id')
+    ids = {r['source_id'] for r in map(json.loads, open(OUT / 'ltte.jsonl')) if r.get('A') is not None}
+    series = {s: pd.read_csv(OUT / 'timing' / f'{s}.csv').dropna() for s in ids if s in c.index}
+    for f in shifts:
+        rows = []
+        for s, tm in series.items():
+            o = c.loc[s].copy()
+            o['t_periastron'] += f * o.period
+            if len(tm) >= 4:
+                rows.append(dict(source_id=s, solution_type=o.solution_type, n_chunks=len(tm), **ltte_fit(tm, o)))
+        d = pd.DataFrame(rows)
+        g = graded(d, c, f)
+        for kind, sel in (('spectroscopic', ['AstroSpectroSB1', 'SB1']), ('astrometric', ['Orbital', 'OrbitalAlternative'])):
+            n, gk = d.solution_type.isin(sel).sum(), g[g.solution_type.isin(sel)]
+            print(f'shift {f:.2f} {kind:13s} fitted {n:5d}  strong {len(gk):4d}  grade A {(gk.grade == "A").sum():3d}  B {(gk.grade == "B").sum():3d}')
+
+
 def catalog(workers=6):
     """Grade every fitted source, keep the confirmed triples, cross-match them with known catalogues.
     -> data/nss/triples/catalog.csv (one row per confirmed triple)."""
@@ -276,27 +321,9 @@ def catalog(workers=6):
     for line in open(OUT / 'ltte.jsonl'):
         r = json.loads(line)
         rows[r['source_id']] = r                  # last attempt wins
-    d = pd.DataFrame(rows.values())
-    d = d[d.A.notna()].copy()
     c = pd.read_csv(OUT / 'candidates.csv').set_index('source_id')
-    d['dq'], d['red'], d['Asig'] = d.chi2_quad - d.chi2_ltte, d.chi2_ltte / d.dof.clip(lower=1), (d.A / d.sA).abs()
-    d = d[(d.Asig > 5) & (d.dq > 25) & (d.red < 5) & (d.n_chunks >= 5)].copy()
-    groups, cover = [], []
-    for sid in d.source_id:
-        tm = pd.read_csv(OUT / 'timing' / f'{sid}.csv').dropna().sort_values('t')
-        r = c.loc[sid]
-        groups.append(1 + int((np.diff(tm.t) > 150).sum()))
-        cover.append(len(set((((tm.t - (GAIA_T0 + r.t_periastron)) / r.period) % 1 * 10).astype(int))) / 10)
-    d['groups'], d['cover'] = groups, cover
-    spec = d.solution_type.isin(['AstroSpectroSB1', 'SB1'])
-    A = d.A.abs()
-    o = c.loc[d.source_id]
-    fM = 1.0361e-7 * (1 - o.eccentricity.values ** 2) ** 1.5 * o.semi_amplitude_primary.values ** 3 * o.period.values
-    d['M_EB_sin3i'] = np.where(spec, fM * (1 + A) ** 2, np.nan)
-    d['M1_sin3i'] = A * d.M_EB_sin3i
-    plausible = np.where(spec, d.M1_sin3i < 6, A.between(0.3, 3))
-    d['grade'] = np.where(~plausible | (d.groups < 3), 'C', np.where((d.groups >= 4) & (d.cover >= 0.4) & (d.red < 3), 'A', 'B'))
-    d[['ra', 'dec']] = o[['ra', 'dec']].values
+    d = graded(pd.DataFrame(rows.values()), c)
+    d[['ra', 'dec']] = c.loc[d.source_id, ['ra', 'dec']].values
 
     def cone(row):
         out = {'source_id': row.source_id}
@@ -352,6 +379,8 @@ if __name__ == '__main__':
         print(one(int(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else None))
     elif cmd == 'catalog':
         catalog()
+    elif cmd == 'null':
+        null()
     elif cmd == 'run':                       # run [N] [W] [kinds,comma-separated]
         run(int(sys.argv[2]) if len(sys.argv) > 2 else 300, int(sys.argv[3]) if len(sys.argv) > 3 else 6,
             tuple(sys.argv[4].split(',')) if len(sys.argv) > 4 else ('AstroSpectroSB1', 'SB1'))
