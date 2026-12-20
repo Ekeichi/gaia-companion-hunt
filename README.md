@@ -18,7 +18,8 @@ published by ESA.
   29 % of the fitted systems with five or more eclipse times (about 1,300) carry the predicted delay curve. For three Kepler triples, the DR4 orbit and
   the TESS amplitude predict the delays Kepler measured a decade earlier. Outer orbits around eclipsing binaries are
   also preferentially edge-on, most strongly in compact systems, which points to low mutual inclinations.
-  Paper, catalogue and figures: [`step4_nss/triples_paper/`](step4_nss/triples_paper/); pipeline: `step4_nss/triples.py`.
+  Paper, catalogue and figures: [`step4_nss/triples_paper/`](step4_nss/triples_paper/); pipeline: `step4_nss/triples.py`;
+  preprint: [doi:10.5281/zenodo.25456684](https://doi.org/10.5281/zenodo.25456684).
 - **Pre-registered search** of 15,067 stars: 1048 candidates above the frozen threshold, 188 without
   a flag, 179 that pass the vetting tests. None has an orbit in Gaia DR4; 17 have one in DR3, 16 of
   them at the same period. That leaves 162 orbits absent from the Gaia catalogues, to be treated as

@@ -53,6 +53,7 @@ def examples():
             ax.errorbar(t, (y - p[0] - p[1] * (t - t.mean())) * 1440, tm.err * 1440, fmt='o', ms=3.5, color=INK, mfc='white',
                         mew=1, elinewidth=0.8)
             kind = 'spec.' if r.solution_type in SPEC else 'astr.'
+            kind += {2076286902851413376: ', KIC 4848423'}.get(sid, '')     # the Kepler system of Sect. 4.3
             fp = '< 0.001' if a.loc[sid].fap < 0.001 else f'= {a.loc[sid].fap:.3f}'
             ax.set_title(f'{label}: {sid} ({kind})\n$P_{{\\rm in}}$ = {r.P_in:.3f} d, $P_{{\\rm out}}$ = {r.period:.0f} d, '
                          f'$p_{{\\rm wo}}$ {fp}', fontsize=7, color=INK, loc='left')
@@ -93,7 +94,7 @@ def detection():
                    rasterized=True)
     ax.axvline(5, color=INK2, ls='--', lw=0.8); ax.axhline(25, color=INK2, ls='--', lw=0.8)
     ax.set(xscale='log', yscale='log', xlabel=r'$|A|/\sigma_A$', ylabel=r'$\chi^2_{\rm quad}-\chi^2_{\rm LTTE}$', xlim=(0.1, 300), ylim=(0.1, 1e5))
-    ax.legend(frameon=False, fontsize=6.5, loc='upper left', markerscale=3)
+    ax.legend(frameon=False, fontsize=6.5, loc='lower right', markerscale=3)
     save(fig, 'fig_detection')
 
 

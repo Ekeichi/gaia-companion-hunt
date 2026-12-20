@@ -266,6 +266,7 @@ def injection(series, cc, n_real=5):
             g = T.graded(d, cc, series=inj)
             g = g[g.grade.isin(['A', 'B'])]
             d['rec'] = d.source_id.isin(g.source_id)
+            d['elig'] = d.chi2_ltte / d.dof.clip(lower=1) < 5
             d['rob'] = d.source_id.isin(g[g.robust].source_id)
             rec.append(d.assign(real=k))
         d = pd.concat(rec)
@@ -273,7 +274,8 @@ def injection(series, cc, n_real=5):
             d.groupby('source_id').rec.mean().reset_index().to_csv(HERE / 'injection_rows.csv', index=False)
         d['delay'] = [abs(a_sp if cc.loc[s].solution_type in SPEC else a_as) * cc.loc[s].ltte_min for s in d.source_id]
         o = {'A_spec': a_sp, 'absA_astro': a_as, 'all': round(float(d.rec.mean()), 3), 'robust': round(float(d.rob.mean()), 3),
-             'all_sd': round(float(d.groupby('real').rec.mean().std(ddof=1)), 4)}
+             'all_sd': round(float(d.groupby('real').rec.mean().std(ddof=1)), 4),
+             'eligible': round(float(d.elig.mean()), 3), 'efficiency': round(float(d[d.elig].rec.mean()), 3)}
         for name, sel in (('SB1', ['SB1']), ('AstroSpectroSB1', ['AstroSpectroSB1']), ('astrometric', ['Orbital', 'OrbitalAlternative'])):
             o[name] = round(float(d[d.solution_type.isin(sel)].rec.mean()), 3)
         o['by_delay'] = {f'{lo}-{hi}': round(float(d[d.delay.between(lo, hi, inclusive='left')].rec.mean()), 3)
@@ -520,8 +522,9 @@ def inclination(c, cat, res):
     control weighted by the injection completeness at each inclination; and DR4 variables that do not eclipse."""
     from scipy import stats
     import pyarrow.dataset as ds
-    cols = ['source_id', 'solution_type', 'period', 'significance', 'parallax', 'eccentricity', 'inclination', 'inclination_error']
-    o = ds.dataset(T.NSS / 'NssTwoBodyOrbit', format='parquet').to_table(columns=cols).to_pandas()
+    cols = ['source_id', 'solution_type', 'period', 'significance', 'parallax', 'eccentricity', 'inclination', 'inclination_error',
+            'semi_major_axis', 'semi_amplitude_primary']
+    o = T.with_delay(ds.dataset(T.NSS / 'NssTwoBodyOrbit', format='parquet').to_table(columns=cols).to_pandas())
     key = lambda d: (np.floor(np.log10(d.period) / 0.1).astype(int).astype(str) + '_' + np.floor(np.log10(d.significance) / 0.1).astype(int).astype(str)  # noqa: E731
                      + '_' + np.floor(np.log10(d.parallax) / 0.15).astype(int).astype(str) + '_' + np.floor(d.eccentricity / 0.1).astype(int).astype(str))
     cosv = lambda d: np.abs(np.cos(np.radians(d.inclination.values)))  # noqa: E731
@@ -569,6 +572,8 @@ def inclination(c, cat, res):
             res_k['depth_terciles'] = [round(float(v), 4) for v in qs]
             # timing detections against the matched control weighted by the completeness at each |cos i| (injection)
             det = pair[pair.source_id.isin(cat[cat.grade.isin(['A', 'B'])].source_id)]
+            cut = ctrl[ctrl.ltte_min.between(2, 60)]           # same 2-60 min cut as the tested pairings: a0 sin i / parallax
+            kc, xc = key(cut), cosv(cut)
             kd = key(det)
             wd = kc.map(kd.value_counts() / kc.value_counts()).fillna(0).values      # control matched to the detections
             inj = pd.read_csv(HERE / 'injection_rows.csv')
@@ -678,7 +683,12 @@ def main():
     import pyarrow.dataset as ds
     nso = ds.dataset(T.NSS / 'NssTwoBodyOrbit', format='parquet').to_table(columns=['source_id', 'solution_type']).to_pandas()
     nso = nso[nso.solution_type.isin(T.OUTER) & nso.source_id.isin(c.source_id)]
-    n['multi_outer'] = int((nso.groupby('source_id').solution_type.nunique() > 1).sum())     # pairings with a choice of orbit type
+    multi = nso.groupby('source_id').solution_type.nunique() > 1
+    n['multi_outer'] = int(multi.sum())                                                          # pairings with a choice of orbit type
+    n['multi_AB'] = int(multi.reindex(list(abid)).fillna(False).sum())
+    led = [res[s]['ltte_min'] for s in fit.source_id if res[s].get('n_edge', 0) > 0]
+    lno = [res[s]['ltte_min'] for s in fit.source_id if not res[s].get('n_edge', 0) > 0]
+    n['edge_ltte_median'] = [round(float(np.median(led)), 1), round(float(np.median(lno)), 1)]
 
     spec = cat.solution_type.isin(SPEC)
     n['strong'] = len(cat)
@@ -732,6 +742,15 @@ def main():
 
     series = {s: tm for s in fit.source_id if len(tm := pd.read_csv(T.OUT / 'timing' / f'{s}.csv').dropna(subset=['t', 'dt', 'err'])) >= 4}
     ab_ids = set(ab.source_id)
+    gof = [0, 0]
+    for s, tm in series.items():
+        if len(tm) >= 5:
+            o_ = cc.loc[s].copy()
+            for j, sh in enumerate((0.0, 0.25)):
+                o_['t_periastron'] = cc.loc[s].t_periastron + sh * o_.period
+                f_ = T.ltte_fit(tm, o_)
+                gof[j] += f_['chi2_ltte'] / max(f_['dof'], 1) < 5
+    n['gof_true_shift'] = [int(x) for x in gof]
     n.update(null_tests(series, cc, n, ab_ids))
     n['sampling'] = {'n': len(series), 'ge3': int(sum(1 + int((np.diff(np.sort(tm.t.values)) > 150).sum()) >= 3 for tm in series.values())),
                      'ge4': int(sum(1 + int((np.diff(np.sort(tm.t.values)) > 150).sum()) >= 4 for tm in series.values()))}
@@ -858,8 +877,9 @@ def tables(ab, grid, ext, n):
                      f'${r.A:.3f}\\pm{r.sA:.3f}$ & {mass} & {fapf(r.fap)} & {r.grade}{"v" if r.validated else ""} \\\\')
     (HERE / 'table_spec.tex').write_text('\n'.join(lines) + '\n\\bottomrule\n')     # \bottomrule cannot follow \input
     lines = []
+    kic = pd.read_csv(HERE / 'external_validation.csv').query("ref == 'B16'").set_index('source_id').name.str.replace(' ', '~')
     for r in ab[~ab.solution_type.isin(SPEC) & (ab.grade == 'A') & ab.validated].sort_values(['fap', 'dq'], ascending=[True, False]).head(20).itertuples():
-        lines.append(f'{r.source_id}{sym(r)} & {gfmt(r.G_dr4)} & {r.P_in:.4f} & {r.P_out:.0f} & {r.e_out:.2f} & '
+        lines.append(f'{r.source_id}{sym(r)}{" (" + kic[r.source_id] + ")" if r.source_id in kic.index else ""} & {gfmt(r.G_dr4)} & {r.P_in:.4f} & {r.P_out:.0f} & {r.e_out:.2f} & '
                      f'${abs(r.A):.3f}\\pm{r.sA:.3f}$ & {r.a_EB_au:.2f} & {r.f_EB:.3f} & {fapf(r.fap)} \\\\')
     (HERE / 'table_astro.tex').write_text('\n'.join(lines) + '\n\\bottomrule\n')
     lines = [f"{int(r.Asig)} & {int(r.dchi2)} & {int(r.red)} & {int(r.true)} & {r.null:.1f} & {100 * r.rate:.0f} \\\\" for r in grid.itertuples()]
@@ -1059,6 +1079,9 @@ def latex(n):
               'badRes': pct(bad.resid_frac), 'badFix': pct(bad.resid_fixed), 'badPlit': k(bad.P_lit), 'badPliterr': k(bad.P_lit_err),
               'badPg': k(bad.P_out_gaia), 'badChiLit': k(bad.chi2_tess_Plit), 'badChiG': k(bad.chi2_tess_Pgaia), 'badN': k(bad.n_tess)})
     m['giesChi'] = k(ex[ex.ref == 'G15'].iloc[0].chi2_tess_Plit)
+    m.update({'complElig': pct(inj['typical']['eligible']), 'complEff': pct(inj['typical']['efficiency']),
+              'gofTrue': k(n['gof_true_shift'][0]), 'gofShift': k(n['gof_true_shift'][1]), 'NmultiAB': k(n['multi_AB']),
+              'edgeLtte': f"{n['edge_ltte_median'][0]:.1f}", 'noedgeLtte': f"{n['edge_ltte_median'][1]:.1f}"})
     eight = ex[ex.name == 'KIC 8192840'].iloc[0]
     m.update({'eightChiLit': k(eight.chi2_tess_Plit), 'eightChiG': k(eight.chi2_tess_Pgaia), 'eightPlit': k(eight.P_lit),
               'eightPg': k(eight.P_out_gaia)})
