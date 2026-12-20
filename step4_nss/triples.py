@@ -5,7 +5,8 @@ HD 245040 to be a triple).
 
   triples.py select              -> data/nss/triples/candidates.csv (EB solution + orbit >= 5x longer)
   triples.py tess <sid> [P_in]   -> timing and light-travel fit for one source (P_in to override Gaia's)
-  triples.py run [N] [W]         -> the N best-ranked candidates -> data/nss/triples/ltte.csv
+  triples.py run [N] [W] [kinds] -> the N best-ranked candidates -> data/nss/triples/ltte.jsonl
+  triples.py catalog             -> grades, jackknife, DR3 parameters, catalogue matches -> data/nss/triples/catalog.csv
 
 Model of the eclipse delays: c0 + c1 t + A z(t)/c, with z(t) the line-of-sight position of the Gaia
 primary on its orbit, all orbital elements fixed to Gaia. A ~ +1 if the eclipsing pair is the Gaia
@@ -263,22 +264,31 @@ def plot(ids, path):
 
 
 CATS = {'VSX': 'B/vsx/vsx', 'MSC': 'J/ApJS/235/6', 'WDS': 'B/wds/wds', 'SB9': 'B/sb9/main', 'Prsa22': 'J/ApJS/258/16',
-        'Kostov25': 'J/ApJS/279/50', 'Czavalinga23': 'J/A+A/670/A75'}
+        'Kostov25': 'J/ApJS/279/50', 'Czavalinga23': 'J/A+A/670/A75', 'Borkovits16': 'J/MNRAS/455/4136',
+        'Hajdu19': 'J/MNRAS/485/2562', 'Kostov22': 'J/ApJS/259/66'}
 
 
-def graded(d, c, shift=0.0):
-    """Strong light-travel detections among fitted rows d, with epoch groups, outer-phase coverage, masses and grade.
-    c: candidates indexed by source_id; shift moves each Gaia periastron by that fraction of the period (null test)."""
+def graded(d, c, shift=0.0, series=None):
+    """Strong light-travel detections among fitted rows d, with epoch groups, outer-phase coverage, a jackknife over
+    epoch groups, masses and grade. c: candidates indexed by source_id; shift moves each Gaia periastron by that
+    fraction of the period (null test); series: timing tables by source_id when they differ from the files (injection)."""
     d = d[d.A.notna()].copy()
     d['dq'], d['red'], d['Asig'] = d.chi2_quad - d.chi2_ltte, d.chi2_ltte / d.dof.clip(lower=1), (d.A / d.sA).abs()
     d = d[(d.Asig > 5) & (d.dq > 25) & (d.red < 5) & (d.n_chunks >= 5)].copy()
-    groups, cover = [], []
-    for sid in d.source_id:
-        tm = pd.read_csv(OUT / 'timing' / f'{sid}.csv').dropna().sort_values('t')
-        r = c.loc[sid]
-        groups.append(1 + int((np.diff(tm.t) > 150).sum()))
-        cover.append(len(set((((tm.t - (GAIA_T0 + r.t_periastron)) / r.period + shift) % 1 * 10).astype(int))) / 10)
-    d['groups'], d['cover'] = groups, cover
+    groups, cover, jk_sig, jk_dev = [], [], [], []
+    for sid, A0, sA0 in zip(d.source_id, d.A, d.sA):
+        tm = (series[sid] if series is not None else pd.read_csv(OUT / 'timing' / f'{sid}.csv')).dropna().sort_values('t')
+        r = c.loc[sid].copy()
+        r['t_periastron'] += shift * r.period
+        grp = np.r_[0, np.cumsum(np.diff(tm.t.values) > 150)]
+        groups.append(int(grp[-1]) + 1)
+        cover.append(len(set((((tm.t - (GAIA_T0 + r.t_periastron)) / r.period) % 1 * 10).astype(int))) / 10)
+        fits = [ltte_fit(tm[grp != k], r) for k in range(grp[-1] + 1) if (grp != k).sum() >= 4]
+        untestable = len(fits) < grp[-1] + 1                     # a group whose removal leaves < 4 points counts as a failure
+        jk_sig.append(0.0 if untestable else min((abs(f['A']) / f['sA'] for f in fits), default=0.0))  # weakest without one group
+        jk_dev.append(max((abs(f['A'] - A0) / np.hypot(f['sA'], sA0) for f in fits), default=np.inf))  # largest change of A
+    d['groups'], d['cover'], d['jk_min_sig'], d['jk_max_dev'] = groups, cover, jk_sig, jk_dev
+    d['robust'] = (d.jk_min_sig > 3) & (d.jk_max_dev < 3)
     spec = d.solution_type.isin(['AstroSpectroSB1', 'SB1'])
     A = d.A.abs()
     o = c.loc[d.source_id]
@@ -291,27 +301,6 @@ def graded(d, c, shift=0.0):
     plausible = np.where(spec, d.M1_sin3i < 6, A.between(0.3, 3))
     d['grade'] = np.where(~plausible | (d.groups < 3), 'C', np.where((d.groups >= 4) & (d.cover >= 0.4) & (d.red < 3), 'A', 'B'))
     return d
-
-
-def null(shifts=(0.0, 0.25, 0.75)):
-    """False-alarm test: refit every measured delay series with its Gaia orbit moved by a fraction of a period
-    (not 0.5, which only flips the sign of a circular orbit) and count what still passes as a detection."""
-    import json
-    c = pd.read_csv(OUT / 'candidates.csv').set_index('source_id')
-    ids = {r['source_id'] for r in map(json.loads, open(OUT / 'ltte.jsonl')) if r.get('A') is not None}
-    series = {s: pd.read_csv(OUT / 'timing' / f'{s}.csv').dropna() for s in ids if s in c.index}
-    for f in shifts:
-        rows = []
-        for s, tm in series.items():
-            o = c.loc[s].copy()
-            o['t_periastron'] += f * o.period
-            if len(tm) >= 4:
-                rows.append(dict(source_id=s, solution_type=o.solution_type, n_chunks=len(tm), **ltte_fit(tm, o)))
-        d = pd.DataFrame(rows)
-        g = graded(d, c, f)
-        for kind, sel in (('spectroscopic', ['AstroSpectroSB1', 'SB1']), ('astrometric', ['Orbital', 'OrbitalAlternative'])):
-            n, gk = d.solution_type.isin(sel).sum(), g[g.solution_type.isin(sel)]
-            print(f'shift {f:.2f} {kind:13s} fitted {n:5d}  strong {len(gk):4d}  grade A {(gk.grade == "A").sum():3d}  B {(gk.grade == "B").sum():3d}')
 
 
 def dr3_params(ids):
@@ -349,25 +338,33 @@ def catalog(workers=6):
     d = d.merge(dr3_params(d.source_id), on='source_id', how='left')
     d['oba'] = (d.teff_gspphot >= 7500) | (d.teff_esphs >= 7500)   # the Teff cut of the Gaia DR4 OBA triple candidates
 
-    def cone(row):
-        out = {'source_id': row.source_id}
-        for k, cat in CATS.items():
-            url = (f'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source={cat.replace("+", "%2B")}&-c={row.ra}+{row.dec}'
-                   f'&-c.rs={10 if k == "WDS" else 5}&-out.max=2&-out.add=_r')
-            txt = ''
-            for _ in range(3):
-                txt = subprocess.run(['curl', '-s', '-m', '60', url], capture_output=True, text=True).stdout
-                if txt:
-                    break
-            lines = [x for x in txt.splitlines() if x and not x.startswith('#')]
-            out[k] = (len(lines) > 3) if txt else None
-            if k == 'VSX' and len(lines) > 3:
-                out['vsx_name'] = lines[3].split('\t')[2].strip()
+    def cone(job):
+        sid, ra, dec, k = job
+        url = (f'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source={CATS[k].replace("+", "%2B")}&-c={ra}+{dec}'
+               f'&-c.rs={10 if k == "WDS" else 5}&-out.max=2&-out.add=_r')
+        txt = ''
+        for _ in range(3):
+            txt = subprocess.run(['curl', '-s', '-m', '60', url], capture_output=True, text=True).stdout
+            if txt:
+                break
+        lines = [x for x in txt.splitlines() if x and not x.startswith('#')]
+        out = {'source_id': sid, k: (len(lines) > 3) if txt else None}
+        if k == 'VSX' and len(lines) > 3:
+            out['vsx_name'] = lines[3].split('\t')[2].strip()
         return out
+    cache = OUT / 'xmatch.csv'                         # catalogue matches do not change: query each (source, catalogue) once
+    x = (pd.read_csv(cache) if cache.exists() else pd.DataFrame(columns=['source_id'])).set_index('source_id')
+    x = x.reindex(sorted(set(x.index) | set(d.source_id)))
+    jobs = [(r.source_id, r.ra, r.dec, k) for r in d.itertuples() for k in CATS
+            if k not in x.columns or pd.isna(x.at[r.source_id, k])]
     with ThreadPoolExecutor(workers) as ex:
-        x = pd.DataFrame(ex.map(cone, d.itertuples()))
-    d = d.merge(x, on='source_id')
-    d['known_triple'] = d.MSC.fillna(False) | d.Czavalinga23.fillna(False) | d.SB9.fillna(False)
+        for res in ex.map(cone, jobs):
+            for col, v in res.items():
+                if col != 'source_id':
+                    x.loc[res['source_id'], col] = v
+    x.rename_axis('source_id').reset_index().to_csv(cache, index=False)
+    d = d.merge(x.rename_axis('source_id').reset_index(), on='source_id', how='left')
+    d['known_triple'] = d[['MSC', 'Czavalinga23', 'SB9', 'Borkovits16', 'Hajdu19', 'Kostov22']].fillna(False).astype(bool).any(axis=1)
     d.to_csv(OUT / 'catalog.csv', index=False)
     print(f"{len(d)} confirmed (grades: {d.grade.value_counts().to_dict()}); already known as multiple: {int(d.known_triple.sum())}")
 
@@ -403,8 +400,6 @@ if __name__ == '__main__':
         print(one(int(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else None))
     elif cmd == 'catalog':
         catalog()
-    elif cmd == 'null':
-        null()
     elif cmd == 'run':                       # run [N] [W] [kinds,comma-separated]
         run(int(sys.argv[2]) if len(sys.argv) > 2 else 300, int(sys.argv[3]) if len(sys.argv) > 3 else 6,
             tuple(sys.argv[4].split(',')) if len(sys.argv) > 4 else ('AstroSpectroSB1', 'SB1'))

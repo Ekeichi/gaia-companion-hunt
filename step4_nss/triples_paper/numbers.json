@@ -34,6 +34,9 @@
   "C_astro": 45
  },
  "AB": 426,
+ "AB_robust": 257,
+ "A_robust": 129,
+ "AB_dev_fail": 30,
  "AB_spec": 32,
  "AB_astro": 394,
  "xmatch_AB": {
@@ -43,7 +46,10 @@
   "SB9": 4,
   "Prsa22": 15,
   "Kostov25": 32,
-  "Czavalinga23": 15
+  "Czavalinga23": 15,
+  "Borkovits16": 4,
+  "Hajdu19": 0,
+  "Kostov22": 0
  },
  "xmatch_AB_tess_union": 47,
  "known_AB": 25,
@@ -208,27 +214,140 @@
   0.434,
   2.187
  ],
+ "fa_robust_count": 17.5,
+ "fa_robust": 0.068,
+ "fa_robust_A_count": 6.5,
+ "fa_robust_A": 0.051,
  "null": {
-  "0.25": {
-   "strong_spec": 5,
-   "strong_astro": 43,
+  "shift_0.2": {
+   "AB_spec": 3,
+   "AB_astro": 50,
+   "A": 20,
+   "AB_robust": 25,
+   "A_robust": 8
+  },
+  "shift_0.25": {
    "AB_spec": 4,
    "AB_astro": 35,
-   "A_spec": 1,
-   "A_astro": 9
+   "A": 10,
+   "AB_robust": 13,
+   "A_robust": 4
   },
-  "0.75": {
-   "strong_spec": 4,
-   "strong_astro": 44,
+  "shift_0.3": {
+   "AB_spec": 3,
+   "AB_astro": 30,
+   "A": 13,
+   "AB_robust": 15,
+   "A_robust": 8
+  },
+  "shift_0.7": {
+   "AB_spec": 2,
+   "AB_astro": 37,
+   "A": 11,
+   "AB_robust": 20,
+   "A_robust": 4
+  },
+  "shift_0.75": {
    "AB_spec": 3,
    "AB_astro": 33,
-   "A_spec": 1,
-   "A_astro": 9
+   "A": 10,
+   "AB_robust": 18,
+   "A_robust": 5
+  },
+  "shift_0.8": {
+   "AB_spec": 2,
+   "AB_astro": 38,
+   "A": 15,
+   "AB_robust": 17,
+   "A_robust": 7
+  },
+  "swap_0": {
+   "AB_spec": 3,
+   "AB_astro": 39,
+   "A": 12,
+   "AB_robust": 18,
+   "A_robust": 6
+  },
+  "swap_1": {
+   "AB_spec": 1,
+   "AB_astro": 45,
+   "A": 12,
+   "AB_robust": 17,
+   "A_robust": 7
+  },
+  "swap_2": {
+   "AB_spec": 1,
+   "AB_astro": 46,
+   "A": 18,
+   "AB_robust": 16,
+   "A_robust": 11
+  },
+  "swap_3": {
+   "AB_spec": 2,
+   "AB_astro": 38,
+   "A": 13,
+   "AB_robust": 14,
+   "A_robust": 7
+  },
+  "swap_4": {
+   "AB_spec": 1,
+   "AB_astro": 44,
+   "A": 9,
+   "AB_robust": 19,
+   "A_robust": 5
   }
  },
- "fa_A": 0.06,
- "fa_AB": 0.088,
- "fa_AB_count": 37.5,
+ "null_n_trials": 11,
+ "fa_AB_count": 41.8,
+ "fa_AB_count_sd": 5.6,
+ "fa_AB": 0.098,
+ "fa_A_count": 13.0,
+ "fa_A": 0.078,
+ "fa_spec_AB_count": 2.3,
+ "sampling": {
+  "n": 5246,
+  "ge3": 4085,
+  "ge4": 1999
+ },
+ "injection": {
+  "typical": {
+   "A_spec": -0.76,
+   "absA_astro": 1.16,
+   "spec": 0.088,
+   "astro": 0.085,
+   "all": 0.085,
+   "robust": 0.05
+  },
+  "small": {
+   "A_spec": -0.5,
+   "absA_astro": 0.8,
+   "spec": 0.065,
+   "astro": 0.063,
+   "all": 0.063,
+   "robust": 0.035
+  }
+ },
+ "czavalinga": {
+  "n": 403,
+  "paired": 217,
+  "tested": 171,
+  "fitted": 134,
+  "AB": 15,
+  "strong": 18
+ },
+ "prior_variant": {
+  "0.0": 746,
+  "0.25": 251,
+  "0.75": 242
+ },
+ "completeness_limits": {
+  "pass_Asig": 0.41,
+  "pass_dq": 0.31,
+  "pass_red": 0.42,
+  "pass_groups3": 0.78,
+  "pass_n5": 0.87,
+  "median_red_residuals": 7.0
+ },
  "inclination": {
   "Orbital": {
    "control": {
@@ -248,6 +367,19 @@
     "median": 0.336,
     "frac_lt_0.1": 0.168,
     "ks_p_vs_control": 8.155733433559601e-20
+   },
+   "matched_control": {
+    "median": 0.522,
+    "frac_lt_0.1": 0.091,
+    "ks_p_pairings": 7.310049960485199e-245,
+    "bins_covered": 0.999
+   },
+   "mixture": {
+    "f_aligned": 0.337,
+    "f_aligned_sd": 0.022,
+    "sigma_deg": 16.3,
+    "sigma_deg_sd": 1.5,
+    "median_inclination_error_deg": 4.4
    }
   },
   "OrbitalAlternative": {
@@ -288,6 +420,19 @@
     "median": 0.236,
     "frac_lt_0.1": 0.346,
     "ks_p_vs_control": 0.00390703659244418
+   },
+   "matched_control": {
+    "median": 0.42,
+    "frac_lt_0.1": 0.126,
+    "ks_p_pairings": 1.8416843935016661e-34,
+    "bins_covered": 0.947
+   },
+   "mixture": {
+    "f_aligned": 0.569,
+    "f_aligned_sd": 0.05,
+    "sigma_deg": 6.1,
+    "sigma_deg_sd": 1.3,
+    "median_inclination_error_deg": 1.9
    }
   }
  }

@@ -1,6 +1,0 @@
-shift 0.00 spectroscopic fitted   432  strong   36  grade A   9  B  23
-shift 0.00 astrometric   fitted  4814  strong  439  grade A 157  B 237
-shift 0.25 spectroscopic fitted   432  strong    5  grade A   1  B   3
-shift 0.25 astrometric   fitted  4814  strong   43  grade A   9  B  26
-shift 0.75 spectroscopic fitted   432  strong    4  grade A   1  B   2
-shift 0.75 astrometric   fitted  4814  strong   44  grade A   9  B  24

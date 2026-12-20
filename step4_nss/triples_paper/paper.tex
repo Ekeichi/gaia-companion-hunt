@@ -9,11 +9,13 @@
 \newcommand{\Pin}{P_{\rm in}}
 \newcommand{\Pout}{P_{\rm out}}
 \newcommand{\Msun}{M_\odot}
+\newcommand{\MEB}{M_{\rm EB}}
+\input{numbers.tex}   % every count and fraction below is written by stats.py
 
 \begin{document}
 
 \title{Hierarchical triple stars from \Gaia\ DR4 outer orbits confirmed by TESS eclipse timing}
-\subtitle{A catalogue of 426 systems and evidence for orbital alignment}
+\subtitle{A catalogue of \NAB\ systems and the alignment of inner and outer orbits}
 
 \author{Antoine Boub\'ee\inst{1}\orcidlink{0009-0006-4781-8354}}
 \institute{Independent researcher, Paris, France\\ \email{antoineboubee1@gmail.com}}
@@ -21,44 +23,67 @@
 \date{Received ...; accepted ...}
 
 \abstract
-{An eclipsing binary that also carries a much longer \Gaia\ orbital solution is a candidate hierarchical triple: the long orbit should belong to the motion of the eclipsing pair and a third star about their common centre of mass. Such pairings have been listed from \Gaia\ DR3 and DR4, but each one needs confirmation.}
-{We test every pairing of an eclipsing binary with a longer \Gaia\ DR4 orbit for the light-travel-time effect that the \Gaia\ orbit itself predicts in the eclipse times.}
-{We selected 16\,741 pairings with $\Pout > 5\,\Pin$ and measured eclipse times in TESS light curves for the 13\,928 with a predicted delay semi-amplitude of at least 0.5\,min (spectroscopic) or 2\,min (astrometric orbits). The delays were fitted with a linear ephemeris plus the \Gaia\ light-travel curve, all orbital elements fixed, so that a single amplitude $A$ is free. We graded the detections and measured the false-alarm rate by repeating the fits with the \Gaia\ orbit shifted by a quarter and three quarters of a period.}
-{Of 5\,246 systems with usable timing, 426 show the predicted delay curve (166 of grade A, 260 of grade B), with an expected 37 false alarms (9\%; 6\% for grade A). Of these 426 systems, 401 are absent from catalogues of multiple stars, and 123 of those are hot enough to be among the \Gaia\ DR4 candidate triples of OBA stars. For all 32 spectroscopic outer orbits $A<0$, as expected when the radial-velocity star is the tertiary, and the outer mass function yields inner-pair masses of typically $1.7\,\Msun\,\sin^{-3}i$. For astrometric orbits, $|A|\simeq1.2$ and the masses show that the eclipsing pair usually dominates the light. Independently of the timing, outer orbits around eclipsing binaries are strongly concentrated towards edge-on inclinations compared with all \Gaia\ orbits of the same type, which indicates a preference for coplanar inner and outer orbits.}
-{A single-parameter timing test turns \Gaia\ DR4 orbit pairings into confirmed triples at a rate of about one in twelve systems with TESS coverage. The catalogue, timing data and code are public.}
+{An eclipsing binary that also has a much longer \Gaia\ orbital solution is a candidate hierarchical triple, in which the long orbit describes the motion of the eclipsing pair and a third star about their common centre of mass. Thousands of such pairings exist in \Gaia\ DR4, but a pairing of periods alone does not establish a triple.}
+{We test every pairing of an eclipsing binary with a longer \Gaia\ DR4 orbit for the light-travel delay that the \Gaia\ orbit itself predicts in the eclipse times, and we measure the purity and completeness of the test.}
+{From \Ncand\ pairings with $\Pout>5\,\Pin$ we measured eclipse times in TESS light curves for \Nfit\ systems. The delays were fitted with a linear ephemeris plus the light-travel curve of the \Gaia\ orbit, all orbital elements held fixed, leaving a single free amplitude $A$. We calibrated false alarms by refitting with the wrong orbit (shifted in phase or taken from another system, \Ntrials\ trials), completeness by injecting signals into the measured residuals, and robustness by a jackknife over the epochs of observation.}
+{\NAB\ systems show the predicted delay curve (\NA\ of grade A, \NB\ of grade B), with an expected \faAB\,$\pm$\,\faABsd\ false alarms (\faABpct\%). The \Nrobust\ systems that pass the jackknife have a false-alarm rate of \faRobpct\%. \Nnew\ systems are not listed in catalogues of multiple stars. All \NABspec\ spectroscopic outer orbits give $A<0$, as expected when the radial-velocity star is the tertiary, and yield masses of $1.3$--$4.0\,\Msun$ for the eclipsing pairs whose outer inclination is known. For astrometric orbits the amplitudes show that the eclipsing pair usually dominates the light. The detection rate is close to the completeness for a typical signal, which implies that most pairings with TESS timing are genuine triples. Independently of the timing, the outer orbits of eclipsing binaries are concentrated towards edge-on inclinations relative to all \Gaia\ orbits of the same type ($p<10^{-30}$): about \mixFO\% of the astrometric and \mixFS\% of the combined astrometric-spectroscopic pairings are consistent with near-coplanar inner and outer orbits.}
+{A single-parameter timing test turns \Gaia\ DR4 orbit pairings into confirmed triples with a measured false-alarm rate. The catalogue, eclipse times, fits of all tested systems and code are public.}
 
 \keywords{binaries: eclipsing -- binaries: spectroscopic -- astrometry -- catalogs -- stars: multiple}
 
 \maketitle
 
-%-------------------------------------------------------------------
+%===================================================================
 \section{Introduction}
 
-Compact hierarchical triples, in which a close binary is orbited by a third star on a period of months to years, test models of star formation and of secular dynamics, and their outer orbits are the reservoir from which inner binaries can be tightened \citep{Tokovinin2006}. Eclipsing binaries are their most efficient tracers: the tertiary moves the inner pair along the line of sight, which delays and advances the eclipses by the light-travel time \citep{Irwin1952}. Eclipse timing with \textit{Kepler} produced the first large sample, about 220 triples \citep{Borkovits2016}, and TESS \citep{Ricker2015} extended it, for example with 135 candidates in its northern continuous viewing zone \citep{Mitnyan2024}.
+Compact hierarchical triples, in which a close binary is orbited by a third star with a period of months to years, are laboratories for secular dynamics. The tertiary can drive von Zeipel--Lidov--Kozai cycles in the inner orbit and, combined with tidal friction, shrink it; this is thought to produce many close binaries \citep{Fabrycky2007,Naoz2016,Moe2018}. Most close binaries have a tertiary \citep{Tokovinin2006}, and the mutual inclination of the two orbits records how the system formed and evolved \citep{Tokovinin2017}.
 
-\Gaia\ offers a second route. Its non-single-star (NSS) catalogue gives astrometric and spectroscopic orbits, and an eclipsing binary that also has an orbit much longer than its eclipse period is a candidate triple. \citet{Czavalinga2023} applied this idea to \Gaia\ DR3 \citep{Arenou2023}: they found 403 candidates, of which 192 showed non-linear eclipse timing variations in TESS, and they modelled the light-travel effect of 22. \Gaia\ DR4 \citep{GaiaDR4} multiplies the number of orbits, and the DR4 study of massive and intermediate-mass stars lists 3\,735 candidate triples among OBA stars from period pairs alone \citep{Mahy2026}.
+Eclipsing binaries are the most efficient tracers of such systems. The tertiary moves the inner pair along the line of sight, so the eclipses arrive early and late by the light-travel time \citep{Irwin1952}. Eclipse timing with \textit{Kepler} yielded the first large homogeneous samples \citep{Rappaport2013,Borkovits2016}, followed by OGLE \citep{Hajdu2019} and TESS \citep{Ricker2015,Mitnyan2024}. These searches need a long, dense timing baseline for each target, and the outer period, eccentricity and phase must all be fitted from the eclipse times themselves.
 
-A pairing of periods is not yet a triple: the long orbit may be spurious, or belong to an unrelated star blended with the eclipsing one. The \Gaia\ orbit, however, predicts more than a period. Its phase, eccentricity and orientation fix the shape and the timing of the light-travel curve, leaving only the amplitude to be measured. Here we apply this test to every eclipsing binary with a longer \Gaia\ DR4 orbit and TESS photometry. The method was first used to show that HD~245040 is a triple with a giant tertiary \citep{Boubee2026}.
+\Gaia\ provides the outer orbit independently. Its non-single-star (NSS) catalogue contains astrometric and spectroscopic orbits, and an eclipsing binary that also has an orbit much longer than its eclipse period is a candidate triple. \citet{Czavalinga2023} applied this idea to \Gaia\ DR3 \citep{Arenou2023}: of 403 candidates, 192 showed non-linear eclipse timing variations in TESS, and the light-travel effect was modelled for 22. \Gaia\ DR4 \citep{GaiaDR4} multiplies the number of orbits, and the DR4 study of massive and intermediate-mass stars lists 3\,735 candidate triples among OBA stars from period pairs alone \citep{Mahy2026}.
 
-%-------------------------------------------------------------------
+A pairing of periods is not yet a triple. The long orbit may be spurious, or belong to an unrelated star blended with the eclipsing one. But a \Gaia\ orbit predicts more than a period: its phase, eccentricity and orientation fix the shape and timing of the light-travel curve, and leave only its amplitude to be measured. Here we apply this test to every eclipsing binary with a longer \Gaia\ DR4 orbit and TESS photometry. The test was first used on HD~245040, a triple with a giant tertiary \citep{Boubee2026}. We calibrate its false-alarm rate and completeness, publish the resulting catalogue, and use the \Gaia\ inclinations to show that the inner and outer orbits of these triples tend to be aligned.
+
+%===================================================================
 \section{Sample and data}\label{sec:data}
 
 \subsection{Pairings of an eclipsing binary with a longer orbit}
 
-We took the eclipse period $\Pin$ from the DR4 NSS eclipsing-binary solutions (7\,159 sources) and, for sources without one, from the frequency of the DR4 \texttt{vari\_eclipsing\_binary} table (9\,582 further sources). Each was matched with the most significant NSS orbit of type \texttt{Orbital}, \texttt{OrbitalAlternative}, \texttt{SB1} or \texttt{AstroSpectroSB1} of the same source with $\Pout > 5\,\Pin$. This gave 16\,741 pairings, of which 15\,669 have an astrometric orbit, 259 an alternative astrometric orbit, 491 a single-lined spectroscopic orbit and 322 a combined astrometric-spectroscopic orbit.
+We took the eclipse period $\Pin$ from the DR4 NSS eclipsing-binary solutions (\NnssEB\ sources) and, for sources without one, from the frequency in the DR4 \texttt{vari\_eclipsing\_binary} table (\Nvari\ further sources). Each was matched with the most significant NSS orbit of type \texttt{Orbital}, \texttt{OrbitalAlternative}, \texttt{SB1} or \texttt{AstroSpectroSB1} of the same source, if $\Pout>5\,\Pin$. This gave \Ncand\ pairings (Table~\ref{tab:funnel}). Because both periods come from \Gaia, which resolves stars separated by more than about 0.5\arcsec, the eclipses and the orbit belong to the same \Gaia\ source.
 
-For each pairing we computed the projected semi-major axis of the \Gaia\ source, $a_1\sin i = K_1\Pout\sqrt{1-e^2}/2\pi$ for spectroscopic orbits and $a_0\sin i/\varpi$ for astrometric ones, where $a_0$ is the photocentre semi-major axis, and the corresponding light-travel semi-amplitude $a_1\sin i/c$. We kept spectroscopic pairings with a predicted semi-amplitude between 0.5 and 120\,min and astrometric ones between 2 and 60\,min (Sect.~\ref{sec:model} explains why astrometric amplitudes are less directly predictive). This left 13\,928 pairings: 609 with a spectroscopic and 13\,319 with an astrometric outer orbit.
+For each pairing we computed the projected semi-major axis of the \Gaia\ source, $a_1\sin i = K_1\Pout\sqrt{1-e^2}/2\pi$ for spectroscopic orbits and $a_0\sin i/\varpi$ for astrometric ones ($a_0$ is the angular semi-major axis of the photocentre and $\varpi$ the parallax), and the predicted light-travel semi-amplitude $a_1\sin i/c$. We kept spectroscopic pairings with a predicted semi-amplitude of 0.5--120\,min and astrometric pairings with 2--60\,min. The higher lower limit for astrometric orbits allows for the photocentre dilution discussed in Sect.~\ref{sec:model}, and the upper limits remove orbits with implausibly large amplitudes. This left \Ntested\ pairings.
+
+\begin{table}
+\caption{From \Gaia\ DR4 pairings to the catalogue.}
+\label{tab:funnel}
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Pairings with $\Pout>5\,\Pin$ & \Ncand \\
+\quad astrometric (standard + alternative) & \NOrb\ + \NOrbAlt \\
+\quad spectroscopic (SB1 + astro-spectro.) & \NSBone\ + \NASB \\
+Predicted delay in the accepted range & \Ntested \\
+\quad without SPOC or QLP light curve & \Nnolc \\
+\quad fewer than four eclipse times & \Nfew \\
+Light-travel fit (spec. + astr.) & \Nfit\ (\Nfitspec\ + \Nfitastro) \\
+Detections passing all criteria & \Nstrong \\
+\quad grade A / B / C & \NA\ / \NB\ / \NC \\
+\quad grades A and B robust to the jackknife & \Nrobust \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{TESS light curves}
 
-For each target we identified the TIC counterpart \citep{Stassun2019} and the TESS sectors that observed it, and retrieved the TESS-SPOC light curve of each sector \citep{Caldwell2020}, or the QLP light curve when no SPOC product exists \citep{Huang2020}, from all sectors available at MAST in December 2026. We kept cadences with zero quality flag and normalised each sector. Of the 13\,928 targets, 7\,415 have neither a SPOC nor a QLP light curve, and 1\,267 gave fewer than four usable eclipse times (including seven failures of the pipeline). The remaining 5\,246 systems (432 spectroscopic, 4\,814 astrometric outer orbits) were fitted; they have a median of eight eclipse-time measurements over a median baseline of 1\,840\,d.
+For each target we identified the TIC counterpart \citep{Stassun2019} and the TESS sectors that observed it, and retrieved the TESS-SPOC light curve of each sector \citep{Caldwell2020}, or the QLP light curve when no SPOC product exists \citep{Huang2020}, for all sectors available at MAST in December 2026. We kept cadences with a zero quality flag and normalised each sector. Of the \Ntested\ targets, \Nnolc\ have neither a SPOC nor a QLP light curve, and \Nfew\ gave fewer than four usable eclipse times (including \Ncrash\ failures of the pipeline). The remaining \Nfit\ systems have a median of \medchunks\ eclipse-time measurements over a median baseline of \medspan\,d.
 
-%-------------------------------------------------------------------
+%===================================================================
 \section{Method}\label{sec:method}
 
 \subsection{Eclipse times}
 
-Each light curve was divided by a running median over a window of $\max(1\,{\rm d}, 2\Pin)$, which removes slow trends but keeps the eclipses. A template was built by folding all sectors of a target at $\Pin$ in 400 phase bins and smoothing it. Each continuous stretch of data (gaps $<1$\,d, at least 50 cadences and two inner periods) then gives one eclipse-time offset: the template, with a free depth scale, was shifted over a grid of $\pm\min(0.05\,\Pin, 0.03\,{\rm d})$, the minimum of $\chi^2$ was refined with a parabola, and the uncertainty was taken from its curvature after rescaling $\chi^2$ to unit reduced value. Because all eclipses of a stretch enter one measurement, the offsets reach a precision of seconds to a minute even for shallow eclipses. A small error in $\Pin$ only adds a linear trend, which the ephemeris absorbs.
+Each light curve was divided by a running median over a window of $\max(1\,{\rm d}, 2\Pin)$, which removes slow trends but keeps the eclipses. A template was built by folding all sectors of a target at $\Pin$ in 400 phase bins and smoothing it. Each continuous stretch of data (no gap longer than 1\,d, at least 50 cadences and two inner periods) gives one eclipse-time offset: the template, with a free depth scale, is shifted over a grid of $\pm\min(0.05\,\Pin, 0.03\,{\rm d})$, the minimum of $\chi^2$ is refined with a parabola, and the uncertainty follows from its curvature after rescaling $\chi^2$ to unit reduced value. All eclipses of a stretch, typically one TESS orbit of 13\,d, contribute to one measurement, which reaches a precision of seconds to a minute even for shallow eclipses. An error in $\Pin$ only adds a linear trend, which the ephemeris absorbs.
 
 \subsection{Light-travel model}\label{sec:model}
 
@@ -69,104 +94,142 @@ The offsets $\Delta t$ were fitted with
 \end{equation}
 \begin{equation}
 z_{\rm G}(t) = a_1\sin i\,\frac{1-e^2}{1+e\cos\nu}\,\sin(\omega+\nu),
+\label{eq:z}
 \end{equation}
-where $z_{\rm G}$ is the line-of-sight displacement of the \Gaia\ source on its orbit, with true anomaly $\nu(t)$ computed from the DR4 period, eccentricity, argument of periastron and time of periastron, all held fixed. The model is linear in $c_0$, $c_1$ and $A$, so it is solved by weighted least squares. The uncertainty of $A$ is scaled by the square root of the reduced $\chi^2$ when this exceeds one; it does not include the uncertainties of the \Gaia\ elements.
+where $z_{\rm G}$ is the line-of-sight displacement of the \Gaia\ source on its orbit and the true anomaly $\nu(t)$ follows from the DR4 period, eccentricity, argument of periastron and time of periastron, all held fixed. The model is linear in $c_0$, $c_1$ and $A$ and is solved by weighted least squares. The uncertainty $\sigma_A$ is scaled by the square root of the reduced $\chi^2$ when this exceeds one; it does not include the uncertainties of the \Gaia\ elements.
 
-The amplitude $A$ links the motion of the eclipsing pair to that of the \Gaia\ source. For a spectroscopic orbit, \Gaia\ measures the radial velocity of the star that dominates the RVS spectrum. If that star is the tertiary, of mass $M_3$, the pair of mass $M_{\rm EB}$ moves in opposition and $A = -M_3/M_{\rm EB}$; if the radial-velocity star belonged to the eclipsing pair, $A \simeq +1$. The outer mass function $f(M) = M_{\rm EB}^3\sin^3 i/(M_{\rm EB}+M_3)^2$ then gives
+The amplitude $A$ relates the motion of the eclipsing pair to that of the \Gaia\ source. A spectroscopic orbit describes the radial velocity of the star that dominates the RVS spectrum. If that star is the tertiary, of mass $M_3$, the pair of mass $\MEB$ moves in opposition, and $A=-M_3/\MEB$; if the radial-velocity star belonged to the eclipsing pair, $A\simeq+1$. With the outer mass function $f(M)=\MEB^3\sin^3 i/(\MEB+M_3)^2$,
 \begin{equation}
-M_{\rm EB}\sin^3 i = f(M)\,(1+|A|)^2, \qquad M_3\sin^3 i = |A|\,M_{\rm EB}\sin^3 i .
+\MEB\sin^3 i = f(M)\,(1+|A|)^2, \qquad M_3\sin^3 i = |A|\,\MEB\sin^3 i .
 \label{eq:masses}
 \end{equation}
-For an astrometric orbit, $a_0$ describes the photocentre. If the tertiary carries a fraction $B=M_3/M_{\rm tot}$ of the mass and $\beta$ of the light, the pair moves on an orbit of semi-major axis $a_{\rm EB}=B\,a$ and the photocentre on $a_0=|B-\beta|\,a$. Thus $|A| = B/|B-\beta|$ and, whatever the light ratio,
+An astrometric orbit describes the photocentre. If the tertiary carries a fraction $B=M_3/M_{\rm tot}$ of the mass and $\beta$ of the light, the pair moves on an orbit of semi-major axis $a_{\rm EB}=B\,a$ and the photocentre on $a_0=|B-\beta|\,a$ (in physical units). Hence $|A|=B/|B-\beta|$, which exceeds one when the tertiary is underluminous for its mass share, and, whatever the light ratio,
 \begin{equation}
-a_{\rm EB} = |A|\,a_0/\varpi, \qquad f_{\rm EB} \equiv \frac{a_{\rm EB}^3}{\Pout^2} = \frac{M_3^3}{M_{\rm tot}^2},
+a_{\rm EB} = |A|\,\frac{a_0}{\varpi}, \qquad f_{\rm EB} \equiv \frac{a_{\rm EB}^3}{\Pout^2} = \frac{M_3^3}{M_{\rm tot}^2},
 \label{eq:fEB}
 \end{equation}
-in au, years and solar masses, with no $\sin i$ factor. Astrometry alone does not tell which way the orbit runs along the line of sight, so the sign of $A$ is undetermined for these systems and only $|A|$ is used.
+in au, years and solar masses, with no $\sin i$ factor. Astrometry alone does not tell which way the orbit runs along the line of sight \citep{Halbwachs2023}, so the sign of $A$ is undetermined for astrometric orbits and only $|A|$ is used.
 
-\subsection{Detection criteria and grades}
+\subsection{Detection criteria, grades and jackknife}\label{sec:criteria}
 
-We compared Eq.~(\ref{eq:model}) with a linear ephemeris ($A=0$) and with a quadratic one, which has the same number of free parameters and absorbs any slow period change. A system was retained when $|A|/\sigma_A>5$, $\chi^2_{\rm quad}-\chi^2_{\rm LTTE}>25$, $\chi^2_{\rm LTTE}/{\rm dof}<5$, and at least five timing points were available: 475 systems.
+We compared Eq.~(\ref{eq:model}) with a linear ephemeris ($A=0$) and with a quadratic one, which has the same number of free parameters and absorbs a slow period change. A system was retained when $|A|/\sigma_A>5$, $\chi^2_{\rm quad}-\chi^2_{\rm LTTE}>25$, $\chi^2_{\rm LTTE}/{\rm dof}<5$ and at least five timing points were available. These thresholds were set after inspecting the first 206 spectroscopic systems and applied unchanged to the full sample; their false-alarm rate is measured below.
 
-The grade reflects how well the outer orbit is sampled and whether the amplitude is physical. Timing points separated by more than 150\,d define epoch groups, and the phase coverage is the fraction of ten bins of outer phase that contain a point. Grade C marks fewer than three groups or an implausible amplitude: $M_3\sin^3 i \ge 6\,\Msun$ for spectroscopic orbits, or $|A|$ outside 0.3--3 for astrometric ones. Grade A requires at least four groups, a phase coverage of at least 0.4 and $\chi^2_{\rm LTTE}/{\rm dof}<3$; the rest is grade B. The catalogue contains 166 systems of grade A (9 spectroscopic, 157 astrometric), 260 of grade B (23 and 237) and 49 of grade C (4 and 45). We discuss grades A and B below.
+The grade describes how well the outer orbit is sampled and whether the amplitude is physical. Timing points separated by more than 150\,d define epoch groups, and the phase coverage is the fraction of ten bins of outer phase that contain a point. Grade C marks fewer than three groups or an implausible amplitude: $M_3\sin^3 i\ge6\,\Msun$ for spectroscopic orbits, or $|A|$ outside 0.3--3 for astrometric ones. Grade A requires at least four groups, a phase coverage of at least 0.4 and $\chi^2_{\rm LTTE}/{\rm dof}<3$; the remaining detections are grade B. Of the \Nstrong\ detections, \NA\ are of grade A (\NAspec\ spectroscopic, \NAastro\ astrometric), \NB\ of grade B (\NBspec\ and \NBastro) and \NC\ of grade C (\NCspec\ and \NCastro). The catalogue, and the rest of this paper, use grades A and B.
+
+As a robustness test we refitted each detection once without each epoch group. A detection is called robust if $|A|/\sigma_A>3$ for every subset and $A$ never changes by more than $3\sigma$. \Nrobust\ of the \NAB\ systems are robust (\NArobust\ of grade A). Most failures lose significance when one of only three or four groups is removed; only \Ndevfail\ systems show a significant change of $A$, a number comparable with the expected false alarms. We also inspected all \NAB\ delay curves by eye: none shows corrupted timing or a detection carried by a single outlying point.
 
 \subsection{False alarms}\label{sec:null}
 
-A delay curve can be mimicked by spot migration, apsidal motion, a different companion, or sparse sampling of an unrelated variation. To measure how often such signals pass our criteria, we refitted the 5\,246 timing series with the \Gaia\ orbit shifted by a quarter and by three quarters of its period, keeping all other elements. We avoided a half-period shift, which only reverses the sign of a circular orbit. With shifted orbits, 39 and 36 systems pass as grade A or B, against 426 with the true orbits (Fig.~\ref{fig:amplitude}). We therefore expect about 37 false alarms in grades A and B (9\%), and 10 among the 166 grade-A systems (6\%). This is an upper limit, because a genuine delay curve still partly projects onto a shifted orbit.
+A delay curve can be mimicked by spot migration, apsidal motion, an unrelated variation that is sparsely sampled, or by noise. To measure how often such signals pass our criteria, we refitted all \Nfit\ timing series with the wrong orbit, in \Ntrials\ trials (Table~\ref{tab:null}): six with the \Gaia\ orbit shifted by 0.2 to 0.8 of its period (a shift of one half only reverses the sign of a circular orbit, and small shifts return nearly the true orbit), and five in which each series received the orbit of another system of the same kind. All other steps, including grading and the jackknife, were identical. The wrong orbits yield \faAB\,$\pm$\,\faABsd\ systems of grades A and B, against \NAB\ with the true orbits. We therefore expect \faAB\ false alarms in the catalogue (\faABpct\%), \faA\ among the \NA\ grade-A systems (\faApct\%), \faRob\ among the \Nrobust\ robust systems (\faRobpct\%), and \faRobA\ among the \NArobust\ robust grade-A systems (\faRobApct\%). For spectroscopic outer orbits the expectation is \faSpec\ of \NABspec. The shifted-orbit trials are conservative, because a genuine delay curve still partly projects onto a shifted orbit.
 
-As a check of the whole chain, we ran it on HD~245040, which has no \Gaia\ eclipsing solution and is therefore not in the sample. With its eclipse period it gives $A = -1.00\pm0.11$, consistent with $-0.845\pm0.028$ from the dedicated analysis of \citet{Boubee2026}.
+\begin{table}
+\caption{Systems passing as grade A or B with the wrong \Gaia\ orbit.}
+\label{tab:null}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Trial & spec. & astr. & grade A & robust \\
+\midrule
+\input{table_null.tex}
+\end{tabular}
+\end{table}
 
-%-------------------------------------------------------------------
+\subsection{Completeness}\label{sec:completeness}
+
+To measure completeness we subtracted the best-fitting model from each of the \Nfit\ timing series, so that no real signal remained, added a light-travel curve of typical amplitude ($A=-0.76$ for spectroscopic and $|A|=1.16$ for astrometric orbits, the medians of the detections) computed with the system's own \Gaia\ orbit, and applied the full detection and grading. \compl\% of the injected signals are recovered as grade A or B (\complsmall\% for amplitudes two-thirds as large), and \complrob\% as robust detections. Completeness is limited by the timing data rather than by the sampling, since \passgroups\% of the series have at least three epoch groups. The residuals scatter more than their formal errors (median reduced $\chi^2$ of \medredres, from spots, residual trends and the simplified template), so that only \passred\% of the injected series meet $\chi^2_{\rm LTTE}/{\rm dof}<5$, and with few groups a quadratic ephemeris often mimics the delay curve (only \passdq\% meet the $\Delta\chi^2$ criterion). The test therefore favours purity over completeness.
+
+\subsection{Choice of the fixed-element test}
+
+We also tried freeing the period, time of periastron, eccentricity and argument of periastron within their \Gaia\ uncertainties, as Gaussian priors. This raises the number of grade A and B detections to \Nprior, but the wrong orbits then yield \Npriornull\ (\priorpct\%), because the uncertainty of the time of periastron is often large enough to bring a shifted orbit back into phase. We therefore keep all elements fixed: the test is less complete but much purer.
+
+As a check of the whole chain we ran it on HD~245040, which has no \Gaia\ eclipsing solution and is therefore not in the sample. With its eclipse period it gives $A=-1.00\pm0.11$ from eight eclipse times, consistent with $-0.845\pm0.028$ from the dedicated analysis of \citet{Boubee2026}.
+
+%===================================================================
 \section{Results}\label{sec:results}
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.92\textwidth]{fig_examples.pdf}
-\caption{Eclipse-time offsets in TESS (points, after subtraction of the fitted linear ephemeris) and the light-travel curve predicted by the \Gaia\ DR4 outer orbit, with only its amplitude fitted (line). Shown are the three new grade-A systems of each kind with the strongest preference for the \Gaia\ orbit over a quadratic ephemeris. Labels give the \Gaia\ DR4 source identifier.}
+\caption{Eclipse-time offsets in TESS (points, after subtraction of the fitted linear ephemeris) and the light-travel curve predicted by the \Gaia\ DR4 outer orbit, with only its amplitude fitted (line). Shown are the three new grade-A systems of each kind with the largest $\chi^2_{\rm quad}-\chi^2_{\rm LTTE}$. Labels give the \Gaia\ DR4 source identifier.}
 \label{fig:examples}
 \end{figure*}
 
 \subsection{The catalogue}
 
-Grades A and B contain 426 systems: 32 with a spectroscopic and 394 with an astrometric outer orbit. Figure~\ref{fig:examples} shows examples, and Table~\ref{tab:spec} and Table~\ref{tab:astro} list the spectroscopic systems and the best astrometric ones; the full catalogue of 475 timing detections is available in machine-readable form (Table~\ref{tab:columns}). Inner periods range from 0.37 to 2.6\,d (10th to 90th percentile, median 0.92\,d) and outer periods from 410 to 1\,840\,d (median 1\,040\,d), so that $\Pout/\Pin$ is typically several hundred (Fig.~\ref{fig:periods}). The fitted delay semi-amplitudes are 3--13\,min. The stars have $G=10.5$--13.8 and lie at 0.5--1.9\,kpc (10th to 90th percentiles, as for all ranges below). The tightest system, \Gaia\ DR4 6148808535395675648, has $\Pout=45.6$\,d and $\Pout/\Pin=42$, where dynamical perturbations of the inner orbit may add to the light-travel delay.
+The catalogue contains \NAB\ systems of grades A and B: \NABspec\ with a spectroscopic and \NABastro\ with an astrometric outer orbit. Figure~\ref{fig:examples} shows examples, Tables~\ref{tab:spec} and \ref{tab:astro} list the spectroscopic systems and the best astrometric ones, and the machine-readable catalogue (Table~\ref{tab:columns}) gives all \Nstrong\ detections with their grade and jackknife flag. We also release the fit of every one of the \Nfit\ tested systems, detected or not. Unless stated otherwise, ranges below are 10th to 90th percentiles. Inner periods range from 0.37 to 2.6\,d (median 0.92\,d) and outer periods from 410 to 1\,840\,d (median 1\,040\,d), so that $\Pout/\Pin$ is typically several hundred (Fig.~\ref{fig:periods}). The fitted delay semi-amplitudes are 3--13\,min. The stars have $G=10.5$--13.8 and lie at 0.5--1.9\,kpc.
+
+The most compact system, \Gaia\ DR4 6148808535395675648, has $\Pout=45.6$\,d and $\Pout/\Pin=42$. Its six eclipse times, spread over 48 outer cycles, follow the \Gaia\ curve when folded on the outer period; at this period ratio, dynamical perturbations of the inner orbit may add to the light-travel delay.
 
 \begin{figure}
 \centering
 \includegraphics[width=\columnwidth]{fig_periods.pdf}
-\caption{Inner (eclipse) versus outer (\Gaia) period for all 16\,741 pairings (grey), and for the timing detections of grade A (filled) and B (open). Squares mark systems already listed as multiple.}
+\caption{Inner (eclipse) versus outer (\Gaia) period for all \Ncand\ pairings (grey) and for the detections of grade A (filled) and B (open). Squares mark systems already listed as multiple.}
 \label{fig:periods}
 \end{figure}
 
+\subsection{What the non-detections mean}
+
+The detection rate, after subtraction of the expected false alarms, is $(\NAB-\faAB)/\Nfit=\detrate$\%, close to the completeness of \compl\% for a typical signal. Taken at face value, about \fractriple\% of the fitted pairings would be genuine triples with amplitudes like those detected. This estimate depends on the assumed amplitude distribution, but it shows that the non-detections are limited by the timing data and are not evidence against a tertiary. The same holds for the DR3 candidates of \citet{Czavalinga2023}: \Czpaired\ of their \Czn\ systems are among our pairings, \Czfit\ have a light-travel fit, and \CzAB\ of these (\Czpct\%) are detected, in line with the completeness.
+
 \subsection{Comparison with known systems}\label{sec:known}
 
-We searched within 5\arcsec\ (10\arcsec\ for WDS) of each system in VSX \citep{Watson2006}, the Multiple Star Catalog \citep[MSC;][]{Tokovinin2018}, the Washington Double Star catalogue \citep{Mason2001}, SB9 \citep{Pourbaix2004}, the TESS eclipsing-binary catalogues of \citet{Prsa2022} and \citet{Kostov2025}, and the DR3 triple candidates of \citet{Czavalinga2023}. Of the 426 systems, 376 are in VSX, which mostly records the eclipses (including the \Gaia\ DR3 eclipsing binaries of \citealt{Mowlavi2023}), and 47 are in the TESS catalogues, without mention of a third body. Twenty-five are listed in the MSC, in \citet{Czavalinga2023} or in SB9, which we treat as previously known multiples. The remaining 401 systems (152 of grade A and 249 of grade B, 29 of them with a spectroscopic outer orbit) are, to our knowledge, newly confirmed triples. None of the 475 systems appears, by \Gaia\ or TIC identifier, in the source files of the TESS eclipse-timing survey of \citet{Mitnyan2024} or of the \Gaia\ DR4 studies of multiple systems \citep{Mahy2026,Segransan2026}.%TODO before submission: SIMBAD bibliography of all 426 (service down 2026-12-20)
+We searched within 5\arcsec\ (10\arcsec\ for WDS) of each system in VSX \citep{Watson2006}, the Multiple Star Catalog \citep[MSC;][]{Tokovinin2018}, the Washington Double Star catalogue \citep{Mason2001}, SB9 \citep{Pourbaix2004}, the TESS eclipsing-binary catalogues of \citet{Prsa2022} and \citet{Kostov2025}, the triple candidates of \citet{Czavalinga2023}, the \textit{Kepler} triples of \citet{Borkovits2016}, the OGLE timing variations of \citet{Hajdu2019} and the TESS quadruple candidates of \citet{Kostov2022}. Of the \NAB\ systems, \NVSX\ are in VSX, which records the eclipses (including the \Gaia\ DR3 eclipsing binaries of \citealt{Mowlavi2023}), and \NTESScat\ are in the TESS eclipsing-binary catalogues, without mention of a third body. \Nknown\ are listed as multiple (MSC: \NMSC, \citealt{Czavalinga2023}: \NCz, SB9: \NSBnine, \citealt{Borkovits2016}: \NBork, with overlaps). The remaining \Nnew\ systems (\NnewA\ of grade A and \NnewB\ of grade B, \Nnewspec\ of them with a spectroscopic outer orbit) are, to our knowledge, newly confirmed triples. None of the \Nstrong\ detections appears, by \Gaia\ or TIC identifier, in the source files of the TESS eclipse-timing survey of \citet{Mitnyan2024} or of the \Gaia\ DR4 studies of multiple systems \citep{Mahy2026,Segransan2026}.%TODO before submission: SIMBAD bibliography of all systems (service down on 2026-12-20)
 
+The 3\,735 OBA candidates of \citet{Mahy2026} are not published individually, but they were selected from the same NSS tables with an effective temperature of at least 7\,500\,K. With \Gaia\ DR3 temperatures \citep{Creevey2023}, \Nnewoba\ of our \Nnew\ new systems meet that limit and may be among them; for these our contribution is the confirmation. The other systems are cooler (median $T_{\rm eff}=6\,800$\,K for the catalogue) or lack a temperature.
 
-The list of 3\,735 OBA candidates of \citet{Mahy2026} is not published, but it was selected from the same NSS tables with an effective temperature of at least 7\,500\,K. Using \Gaia\ DR3 temperatures \citep{Creevey2023}, 123 of our 401 new systems meet that limit and may be among those candidates; for them our contribution is the confirmation. The other systems are cooler (median $T_{\rm eff}=6\,800$\,K for the catalogue) or lack a temperature.
+One system had drawn attention for another reason. HD~300327 (\Gaia\ DR4 5307540956005282560) is listed by \citet{Rowan2026} among \Gaia\ single-lined binaries with large minimum companion masses (3.6\,$\Msun$), with the remark that TESS shows eclipses. Its eclipse times follow the 212.8-d \Gaia\ orbit with $A=-0.855\pm0.040$. With the \Gaia\ inclination of 87.5\degr, Eq.~(\ref{eq:masses}) gives $\MEB=4.2\,\Msun$ for the 1.15-d eclipsing pair and $M_3=3.6\,\Msun$ for the radial-velocity star: the massive unseen companion is the eclipsing pair. Such triples are a known source of false positives in searches for dark companions \citep{Tanikawa2026}. The brightest system, HD~29501 (\Gaia\ DR4 3186122738649706240, $G=8.2$, at 150\,pc), has $\Pin=0.362$\,d, $\Pout=168$\,d and $A=-0.86\pm0.02$.
 
-One system had attracted attention for another reason. HD~300327 (\Gaia\ DR4 5307540956005282560) is listed by \citet{Rowan2026} among \Gaia\ single-lined binaries with large minimum companion masses (3.6\,$\Msun$), with the remark that TESS shows eclipses. Its eclipse times follow the 212.8-d \Gaia\ orbit with $A=-0.855\pm0.040$, and with the \Gaia\ inclination of 87.5\degr\ Eq.~(\ref{eq:masses}) gives $M_{\rm EB}=4.2\,\Msun$ for the 1.15-d eclipsing pair and $M_3=3.6\,\Msun$ for the radial-velocity star: the massive unseen companion is the eclipsing pair. Such triples are a known source of false positives in searches for dark companions \citep{Tanikawa2026}. The brightest system, HD~29501 (\Gaia\ DR4 3186122738649706240, $G=8.2$, at 150\,pc), has $\Pin=0.362$\,d, $\Pout=168$\,d and $A=-0.86\pm0.02$, and would suit spectroscopic follow-up.
+\subsection{Masses and light ratios}\label{sec:masses}
 
-\subsection{Masses and light ratios}
+All \NABspec\ spectroscopic outer orbits give $A<0$ (median $-0.76$, range $-0.96$ to $-0.55$; Fig.~\ref{fig:amplitude}), whereas the wrong orbits give either sign. The radial-velocity star is therefore the tertiary in every case. This is expected: the lines of a short-period pair are broadened and shift by tens of km\,s$^{-1}$ within a night, and with $M_3=|A|\,\MEB\gtrsim\MEB/2$ the tertiary is at least as massive as the lighter component of the pair. Equation~(\ref{eq:masses}) gives $\MEB\sin^3 i=1.0$--$3.6\,\Msun$ (median 1.7) and $M_3\sin^3 i=0.5$--$2.9\,\Msun$ (median 1.3). For the \NASBab\ combined astrometric-spectroscopic orbits the inclination is known, and $\MEB=1.3$--$4.0\,\Msun$ (median 2.3) and $M_3=0.9$--$3.2\,\Msun$ (median 1.8), the masses of A- and F-type main-sequence stars.
 
-The 32 spectroscopic outer orbits all give $A<0$ (median $-0.76$; Fig.~\ref{fig:amplitude}), whereas the sign is random for false alarms. The radial-velocity star is therefore the tertiary in every case, as expected: the lines of a short-period pair are broadened and blended, and with $M_3 = |A|\,M_{\rm EB} \gtrsim M_{\rm EB}/2$ the tertiary is at least as massive as the lighter component of the pair and is often the most luminous single star. Equation~(\ref{eq:masses}) gives $M_{\rm EB}\sin^3 i = 1.0$--3.6\,$\Msun$ (median 1.7) and $M_3\sin^3 i = 0.5$--2.9\,$\Msun$ (median 1.3). For the 26 combined astrometric-spectroscopic orbits the inclination is known, and the masses are $M_{\rm EB}=1.3$--4.0\,$\Msun$ (median 2.3) and $M_3=0.9$--3.2\,$\Msun$ (median 1.8).
-
-For astrometric orbits, $|A|$ ranges from 0.8 to 2.1 with a median of 1.16, and the signs split evenly (201 negative, 193 positive), as expected from the orientation ambiguity. If the eclipsing pair contributed no light, the photocentre would follow the tertiary and the total mass would be $a_0^3(1+|A|)^3/(\varpi^3\Pout^2)$, with a median of 0.43\,$\Msun$: far too small for stars with absolute magnitudes $M_G=1.1$--3.9 (median 2.5). The pair must therefore contribute much of the light, so that the photocentre orbit is diluted and $|A|=B/(B-\beta)\gtrsim1$. Equation~(\ref{eq:fEB}) gives $a_{\rm EB}=0.4$--1.6\,au and $f_{\rm EB}=0.013$--0.45\,$\Msun$ (median 0.072); for a pair of 2.5\,$\Msun$ this corresponds to a tertiary of 0.5--2.1\,$\Msun$ (median 0.95).
+For astrometric orbits, $|A|$ ranges from 0.8 to 2.1 (median 1.16), and the signs are evenly split (\NAneg\ negative, \NApos\ positive), as expected from the orientation ambiguity. If the eclipsing pair contributed no light, the photocentre would follow the tertiary and the total mass would be $a_0^3(1+|A|)^3/(\varpi^3\Pout^2)$, with a median of 0.43\,$\Msun$: far too small for stars of absolute magnitude $M_G=1.1$--3.9. The pair must therefore contribute much of the light, so that the photocentre orbit is diluted and $|A|=B/(B-\beta)\gtrsim1$. Equation~(\ref{eq:fEB}) gives $a_{\rm EB}=0.4$--1.6\,au and $f_{\rm EB}=0.013$--$0.45\,\Msun$ (median 0.072); for a pair of 2.5\,$\Msun$ this corresponds to tertiaries of 0.5--2.1\,$\Msun$ (median 0.95).
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.92\textwidth]{fig_amplitude.pdf}
-\caption{Fitted light-travel amplitude for systems of grades A and B with the true \Gaia\ orbit (blue) and, averaged over the two trials, with the orbit shifted by a quarter and three quarters of a period (orange). Left: $|A|$ for astrometric outer orbits. Right: $A$ for spectroscopic outer orbits, all negative with the true orbit.}
+\caption{Light-travel amplitude of the grade A and B systems with the true \Gaia\ orbit (blue) and, averaged over \Ntrials\ trials, with the wrong orbit (orange). Left: $|A|$ for astrometric outer orbits. Right: $A$ for spectroscopic outer orbits, all negative with the true orbit.}
 \label{fig:amplitude}
 \end{figure*}
 
-\subsection{Outer orbits are aligned with the eclipsing orbit}\label{sec:incl}
+\subsection{Alignment of the inner and outer orbits}\label{sec:incl}
 
-An eclipsing inner orbit is seen nearly edge-on. If the outer orbit had an independent orientation, the distribution of $|\cos i_{\rm out}|$ would follow that of all \Gaia\ orbits of the same type. It does not (Fig.~\ref{fig:inclination}). For \texttt{Orbital} solutions, the median $|\cos i_{\rm out}|$ is 0.52 for the 3.4 million DR4 orbits without an eclipsing pairing, consistent with random orientations, but 0.39 for the 15\,669 pairings with an eclipsing binary; the fraction within about 6\degr\ of edge-on ($|\cos i_{\rm out}|<0.1$) rises from 9\% to 16\%, and a Kolmogorov--Smirnov test rejects a common distribution with $p\sim10^{-258}$. The effect is stronger for combined astrometric-spectroscopic orbits: median 0.40 for the 252\,911 control orbits, whose radial-velocity detection favours high inclinations, and 0.17 for the 322 pairings, with 37\% within 6\degr\ of edge-on ($p\sim10^{-31}$). The timing detections follow the pairings.
+An eclipsing inner orbit is seen nearly edge-on. If the outer orbit were oriented independently, the distribution of $|\cos i_{\rm out}|$ would match that of all \Gaia\ orbits of the same type. It does not (Fig.~\ref{fig:inclination}). For \texttt{Orbital} solutions, the median $|\cos i_{\rm out}|$ is \incCtrlMedO\ for the \incCtrlNO\ DR4 orbits without an eclipsing pairing, as for random orientations, but \incPairMedO\ for the \incPairNO\ pairings with an eclipsing binary; the fraction within about 6\degr\ of edge-on ($|\cos i_{\rm out}|<0.1$) rises from \incCtrlLowO\% to \incPairLowO\%, and a Kolmogorov--Smirnov test gives $p\sim10^{\incKSO}$. For combined astrometric-spectroscopic orbits the median is \incCtrlMedS\ for the \incCtrlNS\ control orbits, whose radial-velocity detection favours high inclinations, and \incPairMedS\ for the \incPairNS\ pairings, \incPairLowS\% of which lie within 6\degr\ of edge-on ($p\sim10^{\incKSS}$). The timing detections follow the pairings (medians \incDetMedO\ and \incDetMedS).
 
-This test uses only the \Gaia\ inclinations and does not depend on the timing analysis. Spurious or unrelated orbits would have random inclinations, so the excess near edge-on must come from genuine triples whose outer orbit is close to the plane of the inner one. This agrees with the preference for low mutual inclinations found from eclipse timing of \textit{Kepler} triples \citep{Borkovits2016} and from \Gaia\ DR4 astrometric systems with two companions \citep{Segransan2026}, and extends it to thousands of eclipsing binaries. Because the outer node is unknown, $i_{\rm out}\simeq90\degr$ is necessary but not sufficient for coplanarity, so the fraction of coplanar systems is at least as large as the excess seen here. The edge-on outer orbits are also the systems in which the tertiary may itself eclipse the pair.
+The difference is not a selection effect in the quantities that control the precision of a \Gaia\ orbit. Reweighting the control orbits to match the pairings in period, significance, parallax and eccentricity leaves their median at \incMatchMedO\ (\incMatchMedS\ for combined orbits), and the pairings still differ with $p\sim10^{\incMatchKSO}$ ($10^{\incMatchKSS}$). Spurious or unrelated orbits would have random orientations, so the excess near edge-on must come from triples whose outer orbit lies close to the plane of the inner one. We fitted the pairings as a mixture of the matched control and of aligned systems, with mutual inclinations drawn from a Rayleigh distribution of width $\sigma$, an eclipsing inner orbit, random nodes, and the quoted inclination errors. The aligned fraction is $\mixFO\pm\mixFsdO$\% with $\sigma=\mixSigO\pm\mixSigsdO\degr$ for astrometric pairings, and $\mixFS\pm\mixFsdS$\% with $\sigma=\mixSigS\pm\mixSigsdS\degr$ for combined orbits, whose inclinations are more precise (median error \incErrS\degr\ against \incErrO\degr). Since some pairings are not triples, these are lower limits for the triples themselves.
+
+This agrees with the preference for low mutual inclinations found in visual triples \citep{Tokovinin2017}, in \textit{Kepler} triples from eclipse timing \citep{Borkovits2016} and in \Gaia\ DR4 astrometric systems with two companions \citep{Segransan2026}, and extends it to thousands of eclipsing binaries with outer periods of months to years. Near-coplanar orbits are expected if the tertiary formed in the same disc as the inner pair, whereas secular cycles driven by a strongly inclined tertiary would broaden the distribution \citep{Fabrycky2007,Moe2018}. The edge-on outer orbits are also the systems in which the tertiary may eclipse the pair.
 
 \begin{figure*}
 \centering
 \includegraphics[width=0.92\textwidth]{fig_inclination.pdf}
-\caption{Cumulative distribution of $|\cos i_{\rm out}|$ for \Gaia\ DR4 orbits of the same type without an eclipsing pairing (grey), for orbits paired with an eclipsing binary (blue), and for the timing detections of grades A and B (dashed orange). Random orientations follow the dotted diagonal. Eclipsing inner orbits have $|\cos i_{\rm in}|\approx0$.}
+\caption{Cumulative distribution of $|\cos i_{\rm out}|$ for \Gaia\ DR4 orbits of the same type without an eclipsing pairing (grey), for orbits paired with an eclipsing binary (blue), and for the timing detections of grades A and B (dashed orange). Random orientations follow the dotted diagonal; eclipsing inner orbits have $|\cos i_{\rm in}|\approx0$.}
 \label{fig:inclination}
 \end{figure*}
 
-%-------------------------------------------------------------------
+%===================================================================
 \section{Limitations}\label{sec:limits}
 
-The main limitation is the sampling of the outer orbit: 123 of the 426 systems have only three epoch groups, so their curve is constrained mainly by the slopes within each group. This is reflected in their grade B and in the false-alarm rate, which is computed for the catalogue as it is. The amplitude uncertainties ignore the errors of the \Gaia\ elements, which are significant for some orbits \citep{Czavalinga2023}; a joint fit of \Gaia\ epoch astrometry, radial velocities and eclipse times would remove this. Dynamical perturbations and apsidal motion are not modelled; they matter mainly for the few systems with $\Pout/\Pin<100$. The timing grid limits the offsets to $\pm\min(0.05\,\Pin, 43\,{\rm min})$ about the linear ephemeris, which excludes only the widest or most massive outer orbits around the shortest-period pairs. Finally, more than half of the tested systems lack SPOC or QLP light curves; photometry of the full-frame images would roughly double the number of systems that can be tested.
+The fixed-element test trades completeness for purity (Sect.~\ref{sec:completeness}): the catalogue misses most triples in the parent sample, and the robust subsample, with a false-alarm rate of \faRobpct\%, is the safer choice for individual follow-up. The amplitude uncertainties ignore the errors of the \Gaia\ elements; a joint fit of the \Gaia\ epoch astrometry and radial velocities with the eclipse times would remove this limitation and resolve the orientation ambiguity. Dynamical perturbations and apsidal motion are not modelled; they matter mainly for the few systems with $\Pout/\Pin<100$. The timing grid limits the offsets to $\pm\min(0.05\,\Pin, 43\,{\rm min})$ about the linear ephemeris, which excludes only the widest or most massive outer orbits around the shortest-period pairs. The temperatures used for the comparison with \citet{Mahy2026} are from DR3. Finally, \Nnolc\ of the tested systems lack SPOC or QLP light curves; photometry of the full-frame images, and the TESS sectors still to come, would extend both the number of systems and their completeness.
 
-%-------------------------------------------------------------------
+%===================================================================
 \section{Conclusions}
 
-Testing each eclipsing binary against the light-travel curve predicted by its own \Gaia\ DR4 outer orbit, with a single free amplitude, confirms 426 hierarchical triples among 5\,246 systems with TESS timing, with a measured false-alarm rate of 9\%. Of these, 401 are not listed as multiple systems. The sign of $A$ for spectroscopic orbits, the scale of $|A|$ for astrometric ones and the masses all agree with the expected configurations: a radial-velocity spectrum dominated by the tertiary, and a photocentre diluted by a bright eclipsing pair. Independently, outer orbits around eclipsing binaries are strongly concentrated towards edge-on inclinations, evidence that many of these triples are close to coplanar. The catalogue gives targets for spectroscopy, interferometry and the search for outer eclipses, and the same test can be applied to future \Gaia\ and TESS data.
+We tested every eclipsing binary that has a longer \Gaia\ DR4 orbit against the light-travel curve predicted by that orbit, with a single free amplitude, and calibrated the test with wrong orbits, injected signals and a jackknife. The main results are:
+\begin{enumerate}
+\item \NAB\ hierarchical triples are confirmed among \Nfit\ systems with TESS timing, with \faABpct\% expected false alarms (\faRobpct\% for the \Nrobust\ robust systems); \Nnew\ are not listed as multiple systems.
+\item The detection rate is close to the completeness for a typical signal, so most pairings with TESS timing are consistent with genuine triples; the non-detections reflect the timing data.
+\item The sign of $A$ for all spectroscopic orbits, the scale of $|A|$ for astrometric ones and the masses agree with the expected configurations: a radial-velocity spectrum dominated by the tertiary, and a photocentre diluted by a bright eclipsing pair.
+\item The outer orbits of eclipsing binaries are concentrated towards edge-on inclinations compared with matched control orbits, and at least a third of the pairings are consistent with near-coplanar inner and outer orbits.
+\end{enumerate}
+The catalogue provides targets for spectroscopy, interferometry and the search for outer eclipses, and the same test can be applied to future \Gaia\ and TESS data.
 
 \section*{Data availability}
-The catalogue (Table~\ref{tab:columns}), the eclipse-time measurements of all 475 detections and the code that reproduces every number and figure are available at \url{https://github.com/Ekeichi/gaia-companion-hunt} (directory \texttt{step4\_nss}) and will be archived on Zenodo.
+The catalogue (Table~\ref{tab:columns}), the eclipse-time measurements of all \Nstrong\ detections, the light-travel fits of all \Nfit\ tested systems, and the code that reproduces every number, table and figure of this paper are available at \url{https://github.com/Ekeichi/gaia-companion-hunt} (directory \texttt{step4\_nss}) and archived on Zenodo.
 
 \begin{acknowledgements}
-This work has made use of data from the European Space Agency (ESA) mission \Gaia\ (\url{https://www.cosmos.esa.int/gaia}), processed by the \Gaia\ Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \Gaia\ Multilateral Agreement. This paper includes data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI); funding for the TESS mission is provided by the NASA Explorer Program. This research has made use of the VizieR catalogue access tool and the SIMBAD database, CDS, Strasbourg, France, and of NumPy \citep{Harris2020}, Matplotlib \citep{Hunter2007} and Astropy \citep{Astropy2022}. The analysis code and the text were developed with the assistance of an AI model (Claude, Anthropic); the author checked the analysis and takes responsibility for the content.
+This work has made use of data from the European Space Agency (ESA) mission \Gaia\ (\url{https://www.cosmos.esa.int/gaia}), processed by the \Gaia\ Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \Gaia\ Multilateral Agreement. This paper includes data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI); funding for the TESS mission is provided by the NASA Explorer Program. This research has made use of the VizieR catalogue access tool and the SIMBAD database, CDS, Strasbourg, France, and of NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}, Matplotlib \citep{Hunter2007} and Astropy \citep{Astropy2022}. The analysis code and the text were developed with the assistance of an AI model (Claude, Anthropic); the author checked the analysis and takes responsibility for the content.
 \end{acknowledgements}
 
 \begin{thebibliography}{}
@@ -176,26 +239,35 @@ This work has made use of data from the European Space Agency (ESA) mission \Gai
 \bibitem[{Caldwell et~al.(2020)}]{Caldwell2020} Caldwell, D.~A., Tenenbaum, P., Twicken, J.~D., et~al. 2020, RNAAS, 4, 201
 \bibitem[{Creevey et~al.(2023)}]{Creevey2023} Creevey, O.~L., Sordo, R., Pailler, F., et~al. 2023, A\&A, 674, A26
 \bibitem[{Czavalinga et~al.(2023)}]{Czavalinga2023} Czavalinga, D.~R., Mitnyan, T., Rappaport, S.~A., et~al. 2023, A\&A, 670, A75
+\bibitem[{Fabrycky \& Tremaine(2007)}]{Fabrycky2007} Fabrycky, D., \& Tremaine, S. 2007, ApJ, 669, 1298
 \bibitem[{{Gaia Collaboration} et~al.(2023)}]{Arenou2023} {Gaia Collaboration}, Arenou, F., Babusiaux, C., et~al. 2023, A\&A, 674, A34
 \bibitem[{{Gaia Collaboration} et~al.(2026a)}]{GaiaDR4} {Gaia Collaboration}, Brown, A.~G.~A., Vallenari, A., et~al. 2026a, arXiv:2612.06191
 \bibitem[{{Gaia Collaboration} et~al.(2026b)}]{Mahy2026} {Gaia Collaboration}, Mahy, L., Gosset, E., et~al. 2026b, arXiv:2612.04293
 \bibitem[{{Gaia Collaboration} et~al.(2026c)}]{Segransan2026} {Gaia Collaboration}, S\'egransan, D., Delisle, J.-B., et~al. 2026c, A\&A, in press, arXiv:2612.06171
+\bibitem[{Hajdu et~al.(2019)}]{Hajdu2019} Hajdu, T., Borkovits, T., Forg\'acs-Dajka, E., et~al. 2019, MNRAS, 485, 2562
+\bibitem[{Halbwachs et~al.(2023)}]{Halbwachs2023} Halbwachs, J.-L., Pourbaix, D., Arenou, F., et~al. 2023, A\&A, 674, A9
 \bibitem[{Harris et~al.(2020)}]{Harris2020} Harris, C.~R., Millman, K.~J., van der Walt, S.~J., et~al. 2020, Nature, 585, 357
 \bibitem[{Huang et~al.(2020)}]{Huang2020} Huang, C.~X., Vanderburg, A., P\'al, A., et~al. 2020, RNAAS, 4, 204
 \bibitem[{Hunter(2007)}]{Hunter2007} Hunter, J.~D. 2007, CSE, 9, 90
 \bibitem[{Irwin(1952)}]{Irwin1952} Irwin, J.~B. 1952, ApJ, 116, 211
+\bibitem[{Kostov et~al.(2022)}]{Kostov2022} Kostov, V.~B., Powell, B.~P., Rappaport, S.~A., et~al. 2022, ApJS, 259, 66
 \bibitem[{Kostov et~al.(2025)}]{Kostov2025} Kostov, V.~B., Powell, B.~P., Fornear, A.~U., et~al. 2025, ApJS, 279, 50
 \bibitem[{Mason et~al.(2001)}]{Mason2001} Mason, B.~D., Wycoff, G.~L., Hartkopf, W.~I., et~al. 2001, AJ, 122, 3466
 \bibitem[{Mitnyan et~al.(2024)}]{Mitnyan2024} Mitnyan, T., Borkovits, T., Czavalinga, D.~R., et~al. 2024, A\&A, 685, A43
+\bibitem[{Moe \& Kratter(2018)}]{Moe2018} Moe, M., \& Kratter, K.~M. 2018, ApJ, 854, 44
 \bibitem[{Mowlavi et~al.(2023)}]{Mowlavi2023} Mowlavi, N., Holl, B., Lecoeur-Ta\"ibi, I., et~al. 2023, A\&A, 674, A16
+\bibitem[{Naoz(2016)}]{Naoz2016} Naoz, S. 2016, ARA\&A, 54, 441
 \bibitem[{Pourbaix et~al.(2004)}]{Pourbaix2004} Pourbaix, D., Tokovinin, A.~A., Batten, A.~H., et~al. 2004, A\&A, 424, 727
 \bibitem[{Pr\v{s}a et~al.(2022)}]{Prsa2022} Pr\v{s}a, A., Kochoska, A., Conroy, K.~E., et~al. 2022, ApJS, 258, 16
+\bibitem[{Rappaport et~al.(2013)}]{Rappaport2013} Rappaport, S., Deck, K., Levine, A., et~al. 2013, ApJ, 768, 33
 \bibitem[{Ricker et~al.(2015)}]{Ricker2015} Ricker, G.~R., Winn, J.~N., Vanderspek, R., et~al. 2015, JATIS, 1, 014003
 \bibitem[{Rowan et~al.(2026)}]{Rowan2026} Rowan, D.~M., Kraus, S., Thompson, T.~A., et~al. 2026, PASP, 138, 024203
 \bibitem[{Stassun et~al.(2019)}]{Stassun2019} Stassun, K.~G., Oelkers, R.~J., Paegert, M., et~al. 2019, AJ, 158, 138
 \bibitem[{Tanikawa et~al.(2026)}]{Tanikawa2026} Tanikawa, A., Tajitsu, A., Honda, S., et~al. 2026, PASJ, doi:10.1093/pasj/psag041
-\bibitem[{Tokovinin et~al.(2006)}]{Tokovinin2006} Tokovinin, A., Thomas, S., Sterzik, M., \& Udry, S. 2006, A\&A, 450, 681
+\bibitem[{Tokovinin(2017)}]{Tokovinin2017} Tokovinin, A. 2017, ApJ, 844, 103
 \bibitem[{Tokovinin(2018)}]{Tokovinin2018} Tokovinin, A. 2018, ApJS, 235, 6
+\bibitem[{Tokovinin et~al.(2006)}]{Tokovinin2006} Tokovinin, A., Thomas, S., Sterzik, M., \& Udry, S. 2006, A\&A, 450, 681
+\bibitem[{Virtanen et~al.(2020)}]{Virtanen2020} Virtanen, P., Gommers, R., Oliphant, T.~E., et~al. 2020, Nature Methods, 17, 261
 \bibitem[{Watson et~al.(2006)}]{Watson2006} Watson, C.~L., Henden, A.~A., \& Price, A. 2006, SASS, 25, 47
 \end{thebibliography}
 
@@ -203,7 +275,7 @@ This work has made use of data from the European Space Agency (ESA) mission \Gai
 \section{Tables}
 
 \begin{table}[h]
-\caption{Columns of the machine-readable catalogue (475 rows).}
+\caption{Columns of the machine-readable catalogue (\Nstrong\ rows, all grades).}
 \label{tab:columns}
 \centering
 \footnotesize
@@ -219,13 +291,15 @@ Column & Description \\
 \texttt{P\_in\_d}, \texttt{P\_out\_d} & inner and outer periods (d) \\
 \texttt{e\_out}, \texttt{i\_out\_deg} & outer eccentricity and inclination \\
 \texttt{A}, \texttt{sigma\_A} & light-travel amplitude and error \\
-\texttt{n\_times}, \texttt{epoch\_groups} & timing points, groups \\
+\texttt{n\_times}, \texttt{epoch\_groups} & timing points, epoch groups \\
 \texttt{phase\_coverage} & fraction of outer phase covered \\
 \texttt{chi2\_*}, \texttt{dof} & $\chi^2$ of the three fits, dof \\
 \texttt{grade} & A, B or C \\
-\texttt{M\_EB\_sin3i}, \texttt{M3\_sin3i} & masses (spectroscopic; $\Msun$) \\
-\texttt{a\_EB\_au}, \texttt{f\_EB} & Eq.~(\ref{eq:fEB}) (astrometric) \\
-\texttt{known\_multiple} & in MSC, Czavalinga+23 or SB9 \\
+\texttt{jk\_min\_sig}, \texttt{jk\_max\_dev} & jackknife statistics \\
+\texttt{robust} & passes the jackknife \\
+\texttt{M\_EB\_sin3i}, \texttt{M3\_sin3i} & Eq.~(\ref{eq:masses}), spectroscopic ($\Msun$) \\
+\texttt{a\_EB\_au}, \texttt{f\_EB} & Eq.~(\ref{eq:fEB}), astrometric \\
+\texttt{known\_multiple} & listed as multiple (Sect.~\ref{sec:known}) \\
 \texttt{oba\_teff} & $T_{\rm eff}\ge7\,500$\,K \\
 \texttt{in\_*} & match in each catalogue of Sect.~\ref{sec:known} \\
 \bottomrule
@@ -233,19 +307,19 @@ Column & Description \\
 \end{table}
 
 \begin{table*}
-\caption{Systems of grades A and B with a spectroscopic outer orbit, ordered by outer period. $A$ is the light-travel amplitude, $M_{\rm EB}$ the mass of the eclipsing pair and $M_3$ that of the tertiary (Eq.~\ref{eq:masses}). A star marks previously known multiples.}
+\caption{Systems of grades A and B with a spectroscopic outer orbit, ordered by outer period. $A$ is the light-travel amplitude, $\MEB$ the mass of the eclipsing pair and $M_3$ that of the tertiary (Eq.~\ref{eq:masses}). A star marks previously known multiples, a dagger systems that pass the jackknife.}
 \label{tab:spec}
 \centering
 \begin{tabular}{lrrrrrrrrc}
 \toprule
-\Gaia\ DR4 source & $G$ & $\Pin$ (d) & $\Pout$ (d) & $e_{\rm out}$ & $A$ & $M_{\rm EB}\sin^3i$ & $M_3\sin^3i$ & groups & grade \\
+\Gaia\ DR4 source & $G$ & $\Pin$ (d) & $\Pout$ (d) & $e_{\rm out}$ & $A$ & $\MEB\sin^3i$ & $M_3\sin^3i$ & groups & grade \\
 \midrule
 \input{table_spec.tex}
 \end{tabular}
 \end{table*}
 
 \begin{table*}
-\caption{The 20 grade-A systems with an astrometric outer orbit and the largest $\chi^2_{\rm quad}-\chi^2_{\rm LTTE}$. $a_{\rm EB}$ and $f_{\rm EB}=M_3^3/M_{\rm tot}^2$ follow from Eq.~(\ref{eq:fEB}). A star marks previously known multiples. The full list is in the machine-readable catalogue.}
+\caption{The 20 grade-A systems with an astrometric outer orbit and the largest $\chi^2_{\rm quad}-\chi^2_{\rm LTTE}$. $a_{\rm EB}$ and $f_{\rm EB}=M_3^3/M_{\rm tot}^2$ follow from Eq.~(\ref{eq:fEB}). Symbols as in Table~\ref{tab:spec}. The full list is in the machine-readable catalogue.}
 \label{tab:astro}
 \centering
 \begin{tabular}{lrrrrrrrr}
@@ -255,7 +329,6 @@ Column & Description \\
 \input{table_astro.tex}
 \end{tabular}
 \end{table*}
-
 \end{appendix}
 
 \end{document}

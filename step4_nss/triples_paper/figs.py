@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
@@ -76,24 +77,26 @@ def periods():
 def amplitude():
     """Fitted light-travel amplitude A with the true Gaia orbit and with the orbit shifted by 1/4 and 3/4 period."""
     null = pd.read_csv(HERE / 'null_detections.csv')
-    null = null[null.grade.isin(['A', 'B'])]
+    ntr = null.trial.nunique()
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.6))
     bins = np.linspace(0, 3, 25)
     real = ab[~ab.solution_type.isin(SPEC)].A.abs()
     nul = null[~null.solution_type.isin(SPEC)].A.abs()
     a1.hist(real, bins, color=BLUE, label=f'true orbit ({len(real)})', rwidth=0.88)
-    a1.hist(nul, bins, weights=np.full(len(nul), 0.5), color=ORANGE, label=f'shifted orbit (mean {len(nul) / 2:.0f})', rwidth=0.88)
+    a1.hist(nul, bins, weights=np.full(len(nul), 1 / ntr), color=ORANGE, label=f'wrong orbit, mean of {ntr} ({len(nul) / ntr:.0f})', rwidth=0.88)
     a1.set(xlabel='$|A|$', ylabel='systems', title='astrometric outer orbits')
     bins = np.linspace(-2, 2, 21)
     real = ab[ab.solution_type.isin(SPEC)].A
     nul = null[null.solution_type.isin(SPEC)].A
     a2.hist(real, bins, color=BLUE, label=f'true orbit ({len(real)})', rwidth=0.88)
-    a2.hist(nul, bins, weights=np.full(len(nul), 0.5), color=ORANGE, label=f'shifted orbit (mean {len(nul) / 2:.1f})', rwidth=0.88)
-    a2.axvline(0, color=INK2, lw=0.6)
+    a2.hist(nul, bins, weights=np.full(len(nul), 1 / ntr), color=ORANGE, label=f'wrong orbit, mean of {ntr} ({len(nul) / ntr:.1f})', rwidth=0.88)
+    a2.axvline(0, ymax=0.7, color=INK2, lw=0.6)
+    a2.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
     a2.set(xlabel='$A$', title='spectroscopic outer orbits')
     for ax in (a1, a2):
         ax.title.set_fontsize(8); ax.title.set_color(INK); ax.title.set_ha('left'); ax.title.set_x(0)
-        ax.legend(frameon=False, fontsize=7)
+        ax.set_ylim(0, ax.get_ylim()[1] * 1.3)
+        ax.legend(frameon=False, fontsize=7, loc='upper right')
     fig.tight_layout()
     save(fig, 'fig_amplitude')
 
