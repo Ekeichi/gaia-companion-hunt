@@ -1,0 +1,294 @@
+{
+ "candidates": 16741,
+ "cand_route": {
+  "vari_eb": 9582,
+  "nss_eb": 7159
+ },
+ "cand_outer": {
+  "Orbital": 15669,
+  "SB1": 491,
+  "AstroSpectroSB1": 322,
+  "OrbitalAlternative": 259
+ },
+ "tested": 13928,
+ "tested_spec": 609,
+ "tested_astro": 13319,
+ "tess": {
+  "fitted": 5246,
+  "no_lc": 7415,
+  "few_chunks": 904,
+  "no_usable_chunk": 356,
+  "crash": 7
+ },
+ "fitted_spec": 432,
+ "fitted_astro": 4814,
+ "fit_chunks_median": 8.0,
+ "fit_span_median_d": 1837.958593268652,
+ "strong": 475,
+ "grades": {
+  "A_spec": 9,
+  "A_astro": 157,
+  "B_spec": 23,
+  "B_astro": 237,
+  "C_spec": 4,
+  "C_astro": 45
+ },
+ "AB": 426,
+ "AB_spec": 32,
+ "AB_astro": 394,
+ "xmatch_AB": {
+  "VSX": 376,
+  "MSC": 24,
+  "WDS": 6,
+  "SB9": 4,
+  "Prsa22": 15,
+  "Kostov25": 32,
+  "Czavalinga23": 15
+ },
+ "xmatch_AB_tess_union": 47,
+ "known_AB": 25,
+ "new_AB": 401,
+ "new_A": 152,
+ "new_B": 249,
+ "new_spec": 29,
+ "new_oba": 123,
+ "new_noteff": 62,
+ "AB_no_dr3": 11,
+ "P_in_q": [
+  0.367,
+  0.923,
+  2.55
+ ],
+ "P_out_q": [
+  409.636,
+  1038.663,
+  1837.319
+ ],
+ "ratio_q": [
+  307.255,
+  873.668,
+  3319.163
+ ],
+ "e_out_q": [
+  0.12,
+  0.358,
+  0.676
+ ],
+ "delay_q": [
+  2.915,
+  5.822,
+  12.507
+ ],
+ "G_q": [
+  10.525,
+  12.756,
+  13.775
+ ],
+ "dist_pc_q": [
+  490.399,
+  1070.947,
+  1914.229
+ ],
+ "teff_q": [
+  5818.021,
+  6826.371,
+  9499.458
+ ],
+ "MG_astro_q": [
+  1.129,
+  2.473,
+  3.874
+ ],
+ "groups": {
+  "3": 123,
+  "4": 276,
+  "5": 24,
+  "6": 3
+ },
+ "A_spec_q": [
+  -0.961,
+  -0.758,
+  -0.552
+ ],
+ "A_spec_neg": 32,
+ "absA_astro_q": [
+  0.807,
+  1.16,
+  2.107
+ ],
+ "A_astro_neg": 201,
+ "M_EB_sin3i_q": [
+  1.038,
+  1.699,
+  3.621
+ ],
+ "M1_sin3i_q": [
+  0.474,
+  1.343,
+  2.948
+ ],
+ "a_EB_q": [
+  0.41,
+  0.785,
+  1.623
+ ],
+ "f_EB_q": [
+  0.013,
+  0.072,
+  0.446
+ ],
+ "M3_25_q": [
+  0.482,
+  0.952,
+  2.12
+ ],
+ "n_astrospectro_AB": 26,
+ "M_EB_true_q": [
+  1.289,
+  2.32,
+  4.029
+ ],
+ "M3_true_q": [
+  0.946,
+  1.812,
+  3.187
+ ],
+ "notable": {
+  "3186122738649706240": {
+   "grade": "B",
+   "solution_type": "AstroSpectroSB1",
+   "P_in": 0.3618460414752477,
+   "P_out": 167.78232179446846,
+   "e_out": 0.2157752014757775,
+   "A": -0.8623889566257126,
+   "sA": 0.0221345761466427,
+   "M_EB_sin3i": 1.3711847677804967,
+   "M1_sin3i": 1.1824946012272926,
+   "groups": 3,
+   "phot_g_mean_mag": 8.196273,
+   "parallax_dr3": 6.693257297408371,
+   "teff_gspphot": NaN,
+   "known_triple": false
+  },
+  "5307540956005282560": {
+   "grade": "B",
+   "solution_type": "AstroSpectroSB1",
+   "P_in": 1.1510152068256363,
+   "P_out": 212.81480116531225,
+   "e_out": 0.2700081092186667,
+   "A": -0.8554020968116132,
+   "sA": 0.0396946164488453,
+   "M_EB_sin3i": 4.237523494062772,
+   "M1_sin3i": 3.624786482109769,
+   "groups": 3,
+   "phot_g_mean_mag": 9.935268,
+   "parallax_dr3": 0.6575560073182327,
+   "teff_gspphot": NaN,
+   "known_triple": false
+  },
+  "6148808535395675648": {
+   "grade": "A",
+   "solution_type": "AstroSpectroSB1",
+   "P_in": 1.078560276850598,
+   "P_out": 45.634441986886856,
+   "e_out": 0.0552626537384762,
+   "A": -0.8374862041197049,
+   "sA": 0.1306725831131298,
+   "M_EB_sin3i": 1.2961802654491852,
+   "M1_sin3i": 1.0855330903659095,
+   "groups": 4,
+   "phot_g_mean_mag": 13.225565,
+   "parallax_dr3": 3.8380882937778726,
+   "teff_gspphot": 4573.82,
+   "known_triple": false
+  }
+ },
+ "Mtot_faintpair_q": [
+  0.131,
+  0.434,
+  2.187
+ ],
+ "null": {
+  "0.25": {
+   "strong_spec": 5,
+   "strong_astro": 43,
+   "AB_spec": 4,
+   "AB_astro": 35,
+   "A_spec": 1,
+   "A_astro": 9
+  },
+  "0.75": {
+   "strong_spec": 4,
+   "strong_astro": 44,
+   "AB_spec": 3,
+   "AB_astro": 33,
+   "A_spec": 1,
+   "A_astro": 9
+  }
+ },
+ "fa_A": 0.06,
+ "fa_AB": 0.088,
+ "fa_AB_count": 37.5,
+ "inclination": {
+  "Orbital": {
+   "control": {
+    "n": 3395458,
+    "median": 0.52,
+    "frac_lt_0.1": 0.091,
+    "ks_p_vs_control": null
+   },
+   "pairings": {
+    "n": 15669,
+    "median": 0.387,
+    "frac_lt_0.1": 0.163,
+    "ks_p_vs_control": 5.020631246073987e-258
+   },
+   "detections": {
+    "n": 386,
+    "median": 0.336,
+    "frac_lt_0.1": 0.168,
+    "ks_p_vs_control": 8.155733433559601e-20
+   }
+  },
+  "OrbitalAlternative": {
+   "control": {
+    "n": 132305,
+    "median": 0.49,
+    "frac_lt_0.1": 0.103,
+    "ks_p_vs_control": null
+   },
+   "pairings": {
+    "n": 259,
+    "median": 0.372,
+    "frac_lt_0.1": 0.22,
+    "ks_p_vs_control": 0.00011596817083583459
+   },
+   "detections": {
+    "n": 8,
+    "median": 0.308,
+    "frac_lt_0.1": 0.125,
+    "ks_p_vs_control": 0.4777399109570877
+   }
+  },
+  "AstroSpectroSB1": {
+   "control": {
+    "n": 252911,
+    "median": 0.398,
+    "frac_lt_0.1": 0.127,
+    "ks_p_vs_control": null
+   },
+   "pairings": {
+    "n": 322,
+    "median": 0.173,
+    "frac_lt_0.1": 0.37,
+    "ks_p_vs_control": 8.89249321471637e-32
+   },
+   "detections": {
+    "n": 26,
+    "median": 0.236,
+    "frac_lt_0.1": 0.346,
+    "ks_p_vs_control": 0.00390703659244418
+   }
+  }
+ }
+}
