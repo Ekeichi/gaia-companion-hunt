@@ -29,7 +29,8 @@ def load():
     for line in open(T.OUT / 'ltte.jsonl'):
         r = json.loads(line)
         res[r['source_id']] = r
-    cat = pd.read_csv(HERE.parent / 'triples_results' / 'catalog.csv')
+    cat = pd.read_csv(T.OUT / 'catalog.csv')                          # written by triples.py catalog
+    cat.to_csv(HERE.parent / 'triples_results' / 'catalog.csv', index=False)   # released copy, read by figs.py
     f = HERE.parent / 'triples_results' / 'dr4_params.csv'
     if not f.exists():
         T.tap_async(DR4P.format(','.join(map(str, cat.source_id))), f)
@@ -61,6 +62,18 @@ def derange(ids):
 
 
 # ---------------------------------------------------------------------------------------------------------- tests
+def gaia_errors(cc):
+    """Uncertainties of the outer orbit actually paired with each eclipsing binary (same source, solution type and period;
+    a source can have several NSS solutions, e.g. a short spectroscopic orbit of the inner pair)."""
+    import pyarrow.dataset as ds
+    cols = ['source_id', 'solution_type', 'period', 'period_error', 't_periastron_error', 'eccentricity_error', 'arg_periastron_error']
+    er = ds.dataset(T.NSS / 'NssTwoBodyOrbit', format='parquet').to_table(columns=cols).to_pandas()
+    er = er[er.solution_type.isin(T.OUTER) & er.source_id.isin(cc.index)]
+    m = er.merge(cc[['solution_type', 'period']].rename(columns={'period': 'P_c'}).reset_index(), on=['source_id', 'solution_type'])
+    m = m.loc[(m.period - m.P_c).abs().groupby(m.source_id).idxmin()]
+    return m.set_index('source_id')
+
+
 def null_tests(series, cc, n, ab_ids):
     """False alarms: every timing series refitted with a wrong orbit, six phase shifts (0.2-0.8 of the period) and five
     exchanges with another system of the same kind (no system keeps its own). Same detection, grading and jackknife."""
@@ -122,33 +135,38 @@ def null_tests(series, cc, n, ab_ids):
     return out
 
 
-def fap(items, series, cc, n_orbits=1000):
+def fap(items, series, cc, n_orbits=1000, n_max=10000):
     """Orbit-specificity of each detection: the fraction of random wrong orbits (half phase shifts uniform in 0.15-0.4 and
     0.6-0.85 of the period, half complete orbits of other systems of the same kind) with which its timing series still
-    passes the detection criteria and the amplitude cut. items: (source_id, orbit row actually tested)."""
+    passes the detection criteria and the amplitude cut. items: (source_id, orbit row actually tested). Fractions near
+    the 0.01 threshold of the validated tier (0.003-0.02) are refined in blocks of n_orbits up to n_max orbits; each
+    source has its own random stream, so the result does not depend on the order of the calculation."""
     kinds = {k: [s for s in series if cc.loc[s].solution_type in sel] for k, sel in (('spec', SPEC), ('astro', ['Orbital', 'OrbitalAlternative']))}
     out = []
     for s, r0 in items:
-        tm = series[s]
+        tm, rng = series[s], np.random.default_rng(int(s))
         pool = [x for x in kinds['spec' if cc.loc[s].solution_type in SPEC else 'astro'] if x != s]
-        hits = 0
-        for k in range(n_orbits):
-            if k % 2 == 0:
-                r = r0.copy()
-                u = RNG.uniform(0.15, 0.65)
-                r['t_periastron'] += (u if u < 0.4 else u + 0.2) * r.period
-            else:
-                r = cc.loc[pool[RNG.integers(len(pool))]]
-            hits += passes(T.ltte_fit(tm, r), r)
-        out.append(hits / n_orbits)
+        hits = n = 0
+        while n < n_orbits or (n < n_max and 0.003 <= hits / n < 0.02):
+            for k in range(n_orbits):
+                if k % 2 == 0:
+                    r = r0.copy()
+                    u = rng.uniform(0.15, 0.65)
+                    r['t_periastron'] += (u if u < 0.4 else u + 0.2) * r.period
+                else:
+                    r = cc.loc[pool[rng.integers(len(pool))]]
+                hits += passes(T.ltte_fit(tm, r), r)
+            n += n_orbits
+        out.append(hits / n)
     return out
 
 
 def rank_test(series, cc, ab_ids, n_shift=19):
     """Population test with no detection threshold: for each fitted series with at least five points, rank the
     improvement chi2_lin - chi2_LTTE of the true Gaia orbit among n_shift phase-shifted copies (0.15-0.4 and 0.6-0.85 of
-    the period, avoiding the mirror orbit at 0.5). Without signal the true orbit ranks first with probability
-    1/(n_shift+1); the excess gives a lower bound on the fraction of series that carry the predicted delay curve."""
+    the period, avoiding the mirror orbit at 0.5). Because the shifts avoid windows around the true phase and its mirror,
+    and chi2 varies smoothly with phase, the chance rate exceeds 1/(n_shift+1); it is measured by ranking each series with
+    the orbit of an unrelated system. The excess over it bounds from below the fraction carrying the predicted curve."""
     def rank(tm, r0):
         f0 = T.ltte_fit(tm, r0)
         d0 = f0['chi2_lin'] - f0['chi2_ltte']
@@ -173,8 +191,10 @@ def rank_test(series, cc, ab_ids, n_shift=19):
     p0 = float(d.top_null.mean())                                 # compare with 1/(n_shift+1) for independent ranks
     def bound(x):
         p = x.top.mean()
+        err = np.hypot(np.sqrt(p * (1 - p) / len(x)), np.sqrt(p0 * (1 - p0) / len(d))) / (1 - p0)
         return {'n': len(x), 'p_top': round(float(p), 3), 'p_top_err': round(float(np.sqrt(p * (1 - p) / len(x))), 3),
-                'frac_lower': round(float((p - p0) / (1 - p0)), 3), 'n_lower': int(round((p - p0) / (1 - p0) * len(x)))}
+                'frac_lower': round(float((p - p0) / (1 - p0)), 3), 'frac_err': round(float(err), 3),
+                'n_lower': int(round((p - p0) / (1 - p0) * len(x)))}
     out = {'p0_empirical': round(p0, 3), 'p0_nominal': round(1 / (n_shift + 1), 3),
            'all': bound(d), 'non_detections': bound(d[~d.det]), 'detections': bound(d[d.det]),
            'det_rank_ge5': int((d[d.det]['rank'] >= 5).sum()), 'n_shift': n_shift}
@@ -225,7 +245,8 @@ def injection(series, cc, n_real=5):
     no real signal remains and each realisation is new noise of the same size), plus a light-travel curve of given
     amplitude computed with the system's own Gaia orbit; then the full detection and grading."""
     out, perrow = {}, []
-    for label, a_sp, a_as in (('typical', -0.76, 1.16), ('small', -0.51, 0.78), ('half', -0.38, 0.58)):
+    for label, a_sp, a_as, rescale in (('typical', -0.76, 1.16, True), ('small', -0.51, 0.78, True), ('half', -0.38, 0.58, True),
+                                        ('unscaled', -0.76, 1.16, False)):
         rec = []
         for k in range(n_real):
             rows, inj = [], {}
@@ -238,7 +259,8 @@ def injection(series, cc, n_real=5):
                 p = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (w * y))
                 a = a_sp if r.solution_type in SPEC else a_as
                 grp = np.r_[0, np.cumsum(np.diff(t) > 150)]          # one random sign per epoch group (wild cluster bootstrap)
-                inj[s] = tm.assign(dt=(y - X @ p) * RNG.choice([-1, 1], grp[-1] + 1)[grp] + a * z)
+                shrink = np.sqrt(len(t) / max(len(t) - 3, 1)) if rescale else 1.0   # residuals of a 3-parameter fit are shrunk
+                inj[s] = tm.assign(dt=(y - X @ p) * shrink * RNG.choice([-1, 1], grp[-1] + 1)[grp] + a * z)
                 rows.append(dict(source_id=s, solution_type=r.solution_type, n_chunks=len(tm), **T.ltte_fit(inj[s], r)))
             d = pd.DataFrame(rows)
             g = T.graded(d, cc, series=inj)
@@ -289,27 +311,33 @@ def czavalinga(res, c, cat):
     hit = sorted(fitted & set(ab.index))
     cc = c.set_index('source_id')
     ratio = [cc.loc[s].period / z.set_index('source_id').loc[s].P_out_dr3 for s in hit]
+    zz = z.set_index('source_id')
+    mis = [s for s, rt in zip(hit, ratio) if abs(rt - 1) >= 0.1]
+    val = set(cat[cat.validated].source_id)
     return {'n': len(ids), 'paired': len(ids & set(c.source_id)), 'tested': len(ids & set(res)), 'fitted': len(fitted),
-            'AB': len(hit), 'P_ratio_dr4_dr3_q': q(ratio), 'P_within_10pct': int(np.sum(np.abs(np.array(ratio) - 1) < 0.1))}
+            'AB': len(hit), 'P_ratio_dr4_dr3_q': q(ratio), 'P_within_10pct': int(np.sum(np.abs(np.array(ratio) - 1) < 0.1)),
+            'mismatch_n': len(mis), 'mismatch_Pdr4_range': [round(float(min(cc.loc[mis].period)), 0), round(float(max(cc.loc[mis].period)), 0)] if mis else None,
+            'mismatch_Pdr3_range': [round(float(min(zz.loc[mis].P_out_dr3)), 0), round(float(max(zz.loc[mis].P_out_dr3)), 0)] if mis else None,
+            'mismatch_validated': len(set(mis) & val), 'mismatch_max_ratio': round(float(max(r_ for r_ in ratio)), 2)}
 
 
-def external(cat, cc):
-    """Independent eclipse-timing outer orbits: the Kepler light-travel solutions of Borkovits et al. (2016) for catalogue
-    systems, with the Gaia uncertainties, the offset of the time of periastron in phase, and an out-of-sample test: the
+def external(cat, cc, series):
+    """Independent eclipse-timing outer orbits: the Kepler light-travel solutions of Borkovits et al. (2016, B16) for
+    catalogue systems, with uncertainties, the offset of the time of periastron in phase, and an out-of-sample test: the
     delay curve predicted over the Kepler mission (BJD 2454964-2456424) from the fixed DR4 orbit and the TESS amplitude,
-    fitted as alpha x (Kepler solution) + linear ephemeris; alpha = +-1 with a small residual means agreement. Also the
-    eclipse-timing period of Gies et al. (2015) for KIC 4848423. Cached VizieR queries."""
+    compared with the B16 solution, whose delay carries a leading minus sign (their Eq. for Delta_LTTE): fitted as alpha x
+    (B16 curve) + linear ephemeris (alpha = +1 for agreement) and with alpha fixed to +1 (a strict prediction). Also the
+    TESS timing alone fitted with the outer period fixed to the B16 value and to the Gaia value, all other elements free.
+    Plus the eclipse-timing period of Gies et al. (2015) for KIC 4848423. Cached VizieR queries."""
     f = HERE / 'external_validation.csv'
     if f.exists():
         return pd.read_csv(f)
-    import pyarrow.dataset as ds
+    from scipy.optimize import least_squares
 
     def get(url):
         t = subprocess.run(['curl', '-s', '-m', '60', url], capture_output=True, text=True).stdout
         return [x.split('\t') for x in t.splitlines() if x and not x.startswith('#') and x.strip() and not x.startswith('-')]
-    er = ds.dataset(T.NSS / 'NssTwoBodyOrbit', format='parquet').to_table(
-        columns=['source_id', 'solution_type', 'period_error', 'eccentricity_error', 'arg_periastron_error', 't_periastron_error']).to_pandas()
-    er = er[er.solution_type.isin(T.OUTER)].drop_duplicates('source_id').set_index('source_id')
+    er = gaia_errors(cc)
     ab = cat[cat.grade.isin(['A', 'B'])]
     rows = []
     for r in ab[ab.Borkovits16 == True].itertuples():  # noqa: E712
@@ -317,35 +345,68 @@ def external(cat, cc):
                                          f'&-c={r.ra}+{r.dec}&-c.rs=5&-out=KIC') if x[0].strip().isdigit()]
         for tab, cover in (('table3', '>2'), ('table4', '1-2'), ('table5', '<1')):
             for x in get(f'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/MNRAS/455/4136/{tab}&KIC={kic[0]}'
-                         '&-out=KIC,P2,asin(i2),e2,omega2,tau2'):
+                         '&-out=KIC,P2,e_P2,asin(i2),e_asin(i2),e2,e_e2,omega2,e_omega2,tau2,e_tau2'):
                 if x[0].strip() == kic[0]:
-                    rows.append(dict(source_id=r.source_id, name=f'KIC {kic[0]}', ref='B16', cycles=cover, P_lit=float(x[1]),
-                                     asini_lit_rsun=float(x[2]), e_lit=float(x[3]), w_lit=float(x[4]), tau_lit=float(x[5]) + 2400000))
+                    v = [float(y) if y.strip() else np.nan for y in x[1:]]
+                    rows.append(dict(source_id=r.source_id, name=f'KIC {kic[0]}', ref='B16', cycles=cover, P_lit=v[0], P_lit_err=v[1],
+                                     asini_lit_rsun=v[2], asini_lit_err=v[3], e_lit=v[4], e_lit_err=v[5], w_lit=v[6], w_lit_err=v[7],
+                                     tau_lit=v[8] + 2400000, tau_lit_err=v[9]))
     rows.append(dict(source_id=2076286902851413376, name='KIC 4848423', ref='G15', cycles='', P_lit=2.81 * 365.25))   # Gies et al. 2015
     d = pd.DataFrame(rows)
     A = ab.set_index('source_id').A
+
+    def b16(t, P, e, w, tau, asini_au):
+        M = 2 * np.pi * (t - tau) / P
+        E = M.copy()
+        for _ in range(50):
+            E = E - (E - e * np.sin(E) - M) / (1 - e * np.cos(E))
+        nu = 2 * np.arctan2(np.sqrt(1 + e) * np.sin(E / 2), np.sqrt(1 - e) * np.cos(E / 2))
+        return -asini_au * T.LTD * (1 - e ** 2) / (1 + e * np.cos(nu)) * np.sin(nu + np.radians(w))
+
+    def tess_chi2(tm, o, P):
+        """TESS timing alone with the outer period fixed to P; amplitude, eccentricity (<0.9), argument and time of
+        periastron free, plus the linear ephemeris (best of several starting phases)."""
+        t, y, sg = tm.t.values, tm.dt.values, tm.err.values
+        best = np.inf
+        for ph in np.linspace(0, 1, 8, endpoint=False):
+            for w0 in (0.0, 90.0, 180.0, 270.0):
+                def res(p):
+                    rr = o.copy()
+                    rr['period'], rr['t_periastron'], rr['eccentricity'], rr['arg_periastron'] = P, p[1], np.clip(p[2], 0, 0.9), p[3]
+                    m = p[4] + p[5] * (t - t.mean()) + p[0] * T.zchunk(tm, rr)
+                    return (y - m) / sg
+                p0 = [abs(A[o.name]) if o.name in A.index else 1.0, o.t_periastron + ph * P, max(o.eccentricity, 0.05), w0, 0.0, 0.0]
+                try:
+                    best = min(best, float(np.sum(least_squares(res, p0, method='trf', max_nfev=400).fun ** 2)))
+                except Exception:
+                    pass
+        return best
     out = []
     for r in d.itertuples():
-        o, e = cc.loc[r.source_id], er.loc[r.source_id]
+        o, e = cc.loc[r.source_id].copy(), er.loc[r.source_id]
+        o.name = r.source_id
         row = r._asdict()
         row.update(P_out_gaia=o.period, P_err=e.period_error, e_gaia=o.eccentricity, e_err=e.eccentricity_error, w_gaia=o.arg_periastron,
                    asini_ours_rsun=abs(A[r.source_id]) * o.a1sini_au * 215.032)
         if np.isfinite(getattr(r, 'tau_lit', np.nan)):
             tp = T.GAIA_T0 + 2457000 + o.t_periastron
             row['dphase'] = ((tp - r.tau_lit) / o.period + 0.5) % 1 - 0.5
-            row['dphase_err'] = np.hypot(e.t_periastron_error, (tp - r.tau_lit) * e.period_error / o.period) / o.period
+            row['dphase_err'] = np.sqrt(e.t_periastron_error ** 2 + ((tp - r.tau_lit) * e.period_error / o.period) ** 2
+                                        + r.tau_lit_err ** 2) / o.period
             t = np.linspace(2454964.5, 2456424.0, 400) - 2457000
             ours = A[r.source_id] * T.z_days(t, o)
-            M = 2 * np.pi * (t + 2457000 - r.tau_lit) / r.P_lit
-            E = M.copy()
-            for _ in range(50):
-                E = E - (E - r.e_lit * np.sin(E) - M) / (1 - r.e_lit * np.cos(E))
-            nu = 2 * np.arctan2(np.sqrt(1 + r.e_lit) * np.sin(E / 2), np.sqrt(1 - r.e_lit) * np.cos(E / 2))
-            kep = r.asini_lit_rsun / 215.032 * T.LTD * ((1 - r.e_lit ** 2) / (1 + r.e_lit * np.cos(nu)) * np.sin(nu + np.radians(r.w_lit)))
+            kep = b16(t + 2457000, r.P_lit, r.e_lit, r.w_lit, r.tau_lit, r.asini_lit_rsun / 215.032)
+            amp = np.ptp(kep) / 2
             X = np.c_[kep, np.ones_like(t), t - t.mean()]
             p, *_ = np.linalg.lstsq(X, ours, rcond=None)
             row['alpha'] = p[0]
-            row['resid_frac'] = np.std(ours - X @ p) / (np.ptp(kep) / 2)
+            row['resid_frac'] = np.std(ours - X @ p) / amp
+            q, *_ = np.linalg.lstsq(X[:, 1:], ours - kep, rcond=None)               # alpha fixed to +1
+            row['resid_fixed'] = np.std(ours - kep - X[:, 1:] @ q) / amp
+            tm = series[r.source_id]
+            row['chi2_tess_Plit'] = tess_chi2(tm, o, r.P_lit)
+            row['chi2_tess_Pgaia'] = tess_chi2(tm, o, o.period)
+            row['n_tess'] = len(tm)
         out.append(row)
     d = pd.DataFrame(out).drop(columns=['Index'])
     d.to_csv(f, index=False)
@@ -359,10 +420,7 @@ def prior_variant(series, cc):
     if f.exists():
         return json.load(open(f))
     from scipy.optimize import least_squares
-    import pyarrow.dataset as ds
-    cols = ['source_id', 'solution_type', 'period_error', 't_periastron_error', 'eccentricity_error', 'arg_periastron_error']
-    er = ds.dataset(T.NSS / 'NssTwoBodyOrbit', format='parquet').to_table(columns=cols).to_pandas()
-    er = er[er.solution_type.isin(T.OUTER)].drop_duplicates('source_id').set_index('source_id')
+    er = gaia_errors(cc)
 
     def fit(tm, r, e_, shift):
         y, s = tm.dt.values, tm.err.values
@@ -406,10 +464,7 @@ def prior_variant(series, cc):
 
 def per_object(cat, cc, res):
     """Dynamical-to-light-travel amplitude ratio and the phase uncertainty of the Gaia orbit at the TESS epochs."""
-    import pyarrow.dataset as ds
-    er = ds.dataset(T.NSS / 'NssTwoBodyOrbit', format='parquet').to_table(
-        columns=['source_id', 'solution_type', 'period_error', 't_periastron_error']).to_pandas()
-    er = er[er.solution_type.isin(T.OUTER)].drop_duplicates('source_id').set_index('source_id')
+    er = gaia_errors(cc)
     o = cc.loc[cat.source_id]
     sini = np.sin(np.radians(o.inclination.fillna(90).values))
     a_out = (3.0 * (o.period.values / 365.25) ** 2) ** (1 / 3)                 # au, for a 3 Msun system
@@ -524,6 +579,20 @@ def inclination(c, cat, res):
             mw = RNG.choice(md, 200000, p=(lambda wt: wt / wt.sum())(comp[np.minimum((md * 10).astype(int), 9)]))
             xd = cosv(det)
             from scipy.stats import binomtest
+            dv = det[det.source_id.isin(cat[cat.validated].source_id)]
+            kv = key(dv)
+            wv = kc.map(kv.value_counts() / kc.value_counts()).fillna(0).values
+            mv0 = RNG.choice(xc[wv > 0], 200000, p=wv[wv > 0] / wv[wv > 0].sum())
+            mv = RNG.choice(mv0, 200000, p=(lambda wt: wt / wt.sum())(comp[np.minimum((mv0 * 10).astype(int), 9)]))
+            xv = cosv(dv)
+            res_k['detections_validated'] = {'n': len(xv), 'k': int((xv < 0.1).sum()), 'low': round(float(np.mean(xv < 0.1)), 3),
+                                             'expected_low': round(float(np.mean(mv < 0.1)), 3),
+                                             'binom_p': float(binomtest(int((xv < 0.1).sum()), len(xv), float(np.mean(mv < 0.1)),
+                                                                        alternative='greater').pvalue)}
+            pin_med = pair.P_in.median()
+            res_k['pin_split'] = {f'{lo}-{hi}': [round(float(np.mean(cosv(pair[(pair.period >= lo) & (pair.period < hi) & sel]) < 0.1)), 3)
+                                                 for sel in (pair.P_in < pin_med, pair.P_in >= pin_med)]
+                                  for lo, hi in ((0, 200), (200, 400), (400, 800), (800, 1600), (1600, 1e5))}
             res_k['detections'] = {'n': len(xd), 'median': round(float(np.median(xd)), 3), 'low': round(float(np.mean(xd < 0.1)), 3),
                                    'binom_p': float(binomtest(int((xd < 0.1).sum()), len(xd), float(np.mean(mw < 0.1)), alternative='greater').pvalue),
                                    'expected_median': round(float(np.median(mw)), 3), 'expected_low': round(float(np.mean(mw < 0.1)), 3),
@@ -669,13 +738,13 @@ def main():
     n['grid_rate_range'] = [float(grid.rate.min()), float(grid.rate.max())]
     n['injection'] = injection(series, cc)
     n['detection_rates'] = detection_rates(res, t, cat)
-    n['czavalinga'] = czavalinga(res, c, cat)
     n['prior_variant'] = prior_variant(series, cc)
     n['rank'] = rank_test(series, cc, set(cat[cat.grade.isin(['A', 'B'])].source_id))
     po = per_object(cat, cc, res)
     cat = cat.merge(po, on='source_id')
     cat['fap'] = fap([(s, cc.loc[s]) for s in cat.source_id], series, cc)
     cat['validated'] = cat.grade.isin(['A', 'B']) & cat.robust & (cat.fap < 0.01)
+    n['czavalinga'] = czavalinga(res, c, cat)
     # expected false alarms in the validated tier: the null passes that are robust and themselves orbit-specific
     nr = pd.read_csv(HERE / 'null_detections.csv')
     items = []
@@ -714,7 +783,7 @@ def main():
     n['scaled_ok'] = int(ab.scaled_ok.sum())
     nr = pd.read_csv(HERE / 'null_detections.csv')
     n['scaled_ok_null'] = round(float(((nr.dq / nr.red.clip(lower=1)) > 25).sum()) / n['null_n_trials'], 1)
-    ext = external(cat, cc)
+    ext = external(cat, cc, series)
     n['simbad'] = simbad_check(cat)
     n['external'] = ext.to_dict(orient='records')
     var_queries()
@@ -749,7 +818,7 @@ def public(cat, cc, fit, series):
         'flag_few_groups': cat.groups < 3,
         'flag_implausible_A': ~cat.plausible.astype(bool), 'validated': cat.validated,
         'jk_min_sig': cat.jk_min_sig.round(2), 'jk_max_dev': cat.jk_max_dev.round(2), 'robust': cat.robust,
-        'fap': cat.fap.round(4), 'scaled_dchi2_ok': cat.scaled_ok, 'dyn_ratio': cat.dyn_ratio.round(3),
+        'p_wo': cat.fap.round(4), 'scaled_dchi2_ok': cat.scaled_ok, 'dyn_ratio': cat.dyn_ratio.round(3),
         'sigma_phase': cat.sigma_phase.round(3),
         'M_EB_sin3i': cat.M_EB_sin3i.round(3), 'M3_sin3i': cat.M1_sin3i.round(3), 'a_EB_au': cat.a_EB_au.round(3),
         'f_EB': cat.f_EB.round(4), 'known_multiple': cat.known_triple, 'oba_teff': cat.oba})
@@ -812,12 +881,14 @@ def table_external(ext):
     for r in ext.itertuples():
         full = np.isfinite(r.asini_lit_rsun) if hasattr(r, 'asini_lit_rsun') else False
         if full:
-            extra = (f' & {r.asini_lit_rsun:.0f} & {r.asini_ours_rsun:.0f} & {r.e_lit:.2f} & ${r.e_gaia:.2f}\\pm{r.e_err:.2f}$ & '
-                     f'{r.w_lit:.0f} & {r.w_gaia:.0f} & ${r.dphase:+.2f}\\pm{r.dphase_err:.2f}$ & ${r.alpha:+.2f}$ & {100 * r.resid_frac:.0f}')
+            extra = (f' & ${r.asini_lit_rsun:.0f}\\pm{r.asini_lit_err:.0f}$ & {r.asini_ours_rsun:.0f} & ${r.e_lit:.2f}\\pm{r.e_lit_err:.2f}$ & '
+                     f'${r.e_gaia:.2f}\\pm{r.e_err:.2f}$ & {r.w_lit:.0f} & {r.w_gaia:.0f} & ${r.dphase:+.2f}\\pm{r.dphase_err:.2f}$ & '
+                     f'${r.alpha:+.2f}$ & {100 * r.resid_frac:.0f} & {100 * r.resid_fixed:.0f}')
         else:
-            extra = ' & -- & -- & -- & -- & -- & -- & -- & -- & --'
+            extra = ' & -- & -- & -- & -- & -- & -- & -- & -- & -- & --'
         cyc = f' ({r.cycles})' if isinstance(r.cycles, str) and r.cycles else ''
-        lines.append(f'{r.name} & {r.P_lit:.0f}{cyc} & ${r.P_out_gaia:.0f}\\pm{r.P_err:.0f}${extra} & {r.ref} \\\\')
+        plit = f'${r.P_lit:.0f}\\pm{r.P_lit_err:.0f}$' if np.isfinite(r.P_lit_err) else f'{r.P_lit:.0f}'
+        lines.append(f'{r.name} & {plit}{cyc} & ${r.P_out_gaia:.0f}\\pm{r.P_err:.0f}${extra} & {r.ref} \\\\')
     (HERE / 'table_external.tex').write_text('\n'.join(lines) + '\n\\bottomrule\n')
 
 
@@ -938,7 +1009,7 @@ def latex(n):
               'rkDetTop': pct(rk['detections']['p_top']), 'rkDetLow': k(rk['det_rank_ge5']), 'rkShift': k(rk['n_shift']),
               'rkSBone': pct(rk['SB1']['frac_lower']), 'rkASB': pct(rk['AstroSpectroSB1']['frac_lower']), 'rkAstro': pct(rk['astrometric']['frac_lower']),
               'netSBone': pct1(n['net_rates']['SB1']), 'netASB': pct1(n['net_rates']['AstroSpectroSB1']), 'netAstro': pct1(n['net_rates']['astrometric']),
-              'complhalf': pct1(inj['half']['all']), 'Nedgecat': k(n['edge_cat_chunks']), 'Nedgecatsys': k(n['edge_cat_systems']),
+              'complhalf': pct1(inj['half']['all']), 'complunsc': pct1(inj['unscaled']['all']), 'Nedgecat': k(n['edge_cat_chunks']), 'Nedgecatsys': k(n['edge_cat_systems']),
               'Nmulti': k(n['multi_outer']), 'detBinom': f"{int(np.floor(np.log10(max(de2['binom_p'], 1e-300))))}"})
     if 'amplitude' in inc:
         a_ = inc['amplitude']
@@ -957,14 +1028,52 @@ def latex(n):
         key_ = {'a': '5-300', 'b': '300-1000', 'c': '1000-1000000000.0'}[lab]
         m[f'ratLo{lab}'] = pct(inc['Orbital']['by_ratio'][key_]['low_ci'][0]); m[f'ratHi{lab}'] = pct(inc['Orbital']['by_ratio'][key_]['low_ci'][1])
     m['incLowSlo'] = pct(inc['AstroSpectroSB1']['low_ci'][0]); m['incLowShi'] = pct(inc['AstroSpectroSB1']['low_ci'][1])
+    dv = inc['Orbital']['detections_validated']
+    m.update({'rkFracErr': pct(rk['all']['frac_err']), 'dvN': k(dv['n']), 'dvK': k(dv['k']), 'dvLow': pct(dv['low']),
+              'dvExp': pct(dv['expected_low']), 'dvBinom': f"{int(np.floor(np.log10(max(dv['binom_p'], 1e-300))))}"})
+    ps = inc['Orbital']['pin_split']
+    m.update({'pinLoA': pct(ps['0-200'][0]), 'pinHiA': pct(ps['0-200'][1]), 'pinLoE': pct(ps['1600-100000.0'][0]),
+              'pinHiE': pct(ps['1600-100000.0'][1])})
+    bd_ = inj['typical']['by_delay']
+    m.update({'cdA': pct1(bd_['0-4']), 'cdB': pct1(bd_['4-8']), 'cdC': pct1(bd_['8-16']), 'cdD': pct1(bd_['16-1000.0'])})
+    ratios = [n['net_rates'][k_] / inj['typical'][k2] for k_, k2 in (('SB1', 'SB1'), ('AstroSpectroSB1', 'AstroSpectroSB1'),
+                                                                     ('astrometric', 'astrometric'))]
+    m.update({'netratioLo': pct(min(ratios)), 'netratioHi': pct(max(ratios))})
+    czn = n['czavalinga']
+    m.update({'Czmis': k(czn['mismatch_n']), 'CzmisLo': k(czn['mismatch_Pdr4_range'][0]), 'CzmisHi': k(czn['mismatch_Pdr4_range'][1]),
+              'Czmisval': k(czn['mismatch_validated']), 'Czmismax': f"{czn['mismatch_max_ratio']:.2f}"})
+    ex = pd.read_csv(HERE / 'external_validation.csv')
+    good = ex[(ex.ref == 'B16') & (ex.cycles != '<1')]
+    bad = ex[(ex.ref == 'B16') & (ex.cycles == '<1')].iloc[0]
+    m.update({'exAlphaLo': f"{good.alpha.min():.2f}", 'exAlphaHi': f"{good.alpha.max():.2f}",
+              'exResLo': pct(good.resid_frac.min()), 'exResHi': pct(good.resid_frac.max()),
+              'exFixLo': pct(good.resid_fixed.min()), 'exFixHi': pct(good.resid_fixed.max()),
+              'exPhase': f"{np.ceil(good.dphase.abs().max() * 100) / 100:.2f}", 'exAsini': pct((good.asini_ours_rsun / good.asini_lit_rsun - 1).abs().max()),
+              'exEsig': f"{((good.e_gaia - good.e_lit).abs() / np.hypot(good.e_err, good.e_lit_err)).max():.1f}",
+              'badPhase': f"{bad.dphase:+.2f}", 'badPhaseErr': f"{bad.dphase_err:.2f}", 'badAlpha': f"{bad.alpha:.2f}",
+              'badRes': pct(bad.resid_frac), 'badFix': pct(bad.resid_fixed), 'badPlit': k(bad.P_lit), 'badPliterr': k(bad.P_lit_err),
+              'badPg': k(bad.P_out_gaia), 'badChiLit': k(bad.chi2_tess_Plit), 'badChiG': k(bad.chi2_tess_Pgaia), 'badN': k(bad.n_tess)})
+    eight = ex[ex.name == 'KIC 8192840'].iloc[0]
+    m.update({'eightChiLit': k(eight.chi2_tess_Plit), 'eightChiG': k(eight.chi2_tess_Pgaia), 'eightPlit': k(eight.P_lit),
+              'eightPg': k(eight.P_out_gaia)})
     pub = pd.read_csv(HERE / 'triples_catalog.csv').set_index('gaia_dr4_source_id')
+    keplerok = [2135203138210361984, 2101042991264326912, 2076013163123350656]
+    m['Nkepout'] = ['none', 'one', 'two', 'all'][int((~pub.loc[keplerok, 'validated']).sum())]
+    rob = pub[pub.grade.isin(['A', 'B']) & pub.robust]
+    m['Nnearthr'] = k(int(rob.p_wo.between(0.008, 0.012, inclusive='left').sum()))   # within 2 sigma (binomial, 10000 orbits) of 0.01
+    m['ratMatch'] = m['ratMatcha'] if m['ratMatcha'] == m['ratMatchc'] else f"{m['ratMatcha']}--{m['ratMatchc']}"
+    m['ampPab'] = (f"{m['ampPa']}\\% in both bins" if m['ampPa'] == m['ampPb'] else f"{m['ampPa']}\\% and {m['ampPb']}\\% in the same bins")
+    abp = pub[pub.grade.isin(['A', 'B'])]
+    m['Gbright'] = f"{abp.G_dr4.min():.1f}"; m['Gbrightid'] = str(abp.G_dr4.idxmin())
+    new_ = abp[~abp.known_multiple]
+    assert abp.loc[abp.G_dr4.idxmin(), 'known_multiple'] and new_.G_dr4.idxmin() == 3186122738649706240, 'brightest-system sentence'
     fapf = lambda v: '<0.001' if v < 0.001 else f'{v:.3f}'  # noqa: E731
-    m['fapKICeight'] = f"{pub.loc[2076013163123350656, 'fap']:.2f}"                    # KIC 8192840, confirmed by Kepler
+    m['fapKICeight'] = f"{pub.loc[2076013163123350656, 'p_wo']:.2f}"                    # KIC 8192840, confirmed by Kepler
     mu = pub.loc[5318034351368394496]                                                     # robust AstroSpectroSB1, i_out ~ 53 deg
     words = lambda v: 'below 0.001' if v < 0.001 else f'{v:.3f}'  # noqa: E731
-    m['muIout'] = f"{mu.i_out_deg:.0f}"; m['muFap'] = words(mu.fap); m['muPhi'] = f"{90 - mu.i_out_deg - 10:.0f}"
+    m['muIout'] = f"{mu.i_out_deg:.0f}"; m['muFap'] = words(mu.p_wo); m['muPhi'] = f"{90 - mu.i_out_deg - 10:.0f}"
     hd = pub.loc[5307540956005282560]
-    m['hdFap'] = words(hd.fap); m['hdGroups'] = f"{int(hd.epoch_groups)}"
+    m['hdFap'] = words(hd.p_wo); m['hdGroups'] = f"{int(hd.epoch_groups)}"
     (HERE / 'numbers.tex').write_text('% written by stats.py\n' + ''.join(f'\\newcommand{{\\{a}}}{{{b}}}\n' for a, b in m.items()))
 
 

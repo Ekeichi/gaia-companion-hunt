@@ -13,9 +13,9 @@ published by ESA.
   preprint: [doi:10.5281/zenodo.25422486](https://doi.org/10.5281/zenodo.25422486).
 - **Hierarchical triples among Gaia DR4 eclipsing binaries, from TESS eclipse timing.** Every eclipsing binary with a
   much longer Gaia DR4 orbit (16,741 pairings) was tested for the light-travel delay that its own Gaia orbit predicts,
-  with all elements fixed. 426 systems pass (at most 10 % false alarms, measured with wrong orbits); 153 form a
+  with all elements fixed. 426 systems pass (at most 10 % false alarms, measured with wrong orbits); 149 form a
   validated tier (robust and orbit-specific, about 1 % false alarms). A threshold-free rank test shows that at least
-  29 % of all fitted systems (about 1,300) carry the predicted delay curve. For three Kepler triples, the DR4 orbit and
+  29 % of the fitted systems with five or more eclipse times (about 1,300) carry the predicted delay curve. For three Kepler triples, the DR4 orbit and
   the TESS amplitude predict the delays Kepler measured a decade earlier. Outer orbits around eclipsing binaries are
   also preferentially edge-on, most strongly in compact systems, which points to low mutual inclinations.
   Paper, catalogue and figures: [`step4_nss/triples_paper/`](step4_nss/triples_paper/); pipeline: `step4_nss/triples.py`.

@@ -33,7 +33,7 @@ def examples():
     probability, the two grade-A systems at the median of chi2_quad - chi2_LTTE, and the two three-group grade-B
     systems at that median."""
     pub = pd.read_csv(HERE / 'triples_catalog.csv').set_index('gaia_dr4_source_id')
-    a = ab.set_index('source_id').join(pub[['fap']])
+    a = ab.set_index('source_id').join(pub[['p_wo']].rename(columns={'p_wo': 'fap'}))
     best = list(a[(a.grade == 'A') & a.robust].sort_values(['fap', 'dq'], ascending=[True, False]).index[:2])   # ties: largest dq
     gA = a[(a.grade == 'A') & ~a.index.isin(best)].sort_values('dq')
     medA = list(gA.index[len(gA) // 2: len(gA) // 2 + 2])
@@ -53,9 +53,9 @@ def examples():
             ax.errorbar(t, (y - p[0] - p[1] * (t - t.mean())) * 1440, tm.err * 1440, fmt='o', ms=3.5, color=INK, mfc='white',
                         mew=1, elinewidth=0.8)
             kind = 'spec.' if r.solution_type in SPEC else 'astr.'
-            fp = '<0.001' if a.loc[sid].fap < 0.001 else f'{a.loc[sid].fap:.3f}'
+            fp = '< 0.001' if a.loc[sid].fap < 0.001 else f'= {a.loc[sid].fap:.3f}'
             ax.set_title(f'{label}: {sid} ({kind})\n$P_{{\\rm in}}$ = {r.P_in:.3f} d, $P_{{\\rm out}}$ = {r.period:.0f} d, '
-                         f'FAP = {fp}', fontsize=7, color=INK, loc='left')
+                         f'$p_{{\\rm wo}}$ {fp}', fontsize=7, color=INK, loc='left')
             ax.set_ylabel('delay (min)')
     for ax in axs[-1]:
         ax.set_xlabel('BJD $-$ 2457000')
@@ -147,16 +147,16 @@ def inclination():
     (c) fraction of outer orbits within 5.7 deg of edge-on against the period ratio, pairings and matched control."""
     d = pd.read_csv(HERE / 'incl_cos.csv')
     fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.6))
-    for ax, kind, title in ((axs[0], 'Orbital', 'astrometric outer orbits'), (axs[1], 'AstroSpectroSB1', 'astrometric + spectroscopic')):
+    for ax, kind, title in ((axs[0], 'Orbital', 'Orbital solutions'), (axs[1], 'AstroSpectroSB1', 'AstroSpectroSB1 solutions')):
         x = NUM['inclination'][kind]
-        for st, col, lab, ls in (('matched_control', GREY, f"matched control ({x['control_n']:,})", '-'),
-                                 ('pairings', BLUE, f"around eclipsing binaries ({x['n']:,})", '-')):
+        for st, col, lab, ls in (('matched_control', GREY, f"matched control\n({x['control_n']:,})", '-'),
+                                 ('pairings', BLUE, f"around eclipsing\nbinaries ({x['n']:,})", '-')):
             v = np.sort(d[(d.kind == kind) & (d.set == st)].abs_cos_i.values)
             ax.plot(v, np.arange(1, len(v) + 1) / len(v), color=col, lw=1.6, ls=ls, label=lab)
         ax.plot([0, 1], [0, 1], color=INK2, lw=0.6, ls=':')
         ax.set(xlabel=r'$|\cos i_{\rm out}|$', xlim=(0, 1), ylim=(0, 1))
         ax.set_title(title, fontsize=7.5, color=INK, loc='left')
-        ax.legend(frameon=False, fontsize=6, loc='lower right')
+        ax.legend(frameon=False, fontsize=6, loc='lower right', handlelength=1.2, borderaxespad=0.2)
     axs[0].set_ylabel('cumulative fraction')
     br = NUM['inclination']['Orbital']['by_ratio']
     labs = list(br)
@@ -166,10 +166,10 @@ def inclination():
     hi = [br[k]['low_ci'][1] - br[k]['low'] for k in labs]
     axs[2].errorbar(xs, y, yerr=[lo, hi], fmt='o', color=BLUE, ms=5, capsize=2, label='around eclipsing binaries')
     axs[2].plot(xs, [br[k]['m_low'] for k in labs], 's', color=GREY, ms=5, label='matched control')
-    axs[2].set_xticks(xs, ['5-300', '300-1000', '>1000'])
+    axs[2].set_xticks(xs, ['<300', '300–1000', '>1000'], fontsize=6.5)
     axs[2].set(xlabel=r'$P_{\rm out}/P_{\rm in}$', ylabel=r'fraction with $|\cos i_{\rm out}|<0.1$', ylim=(0, 0.4), xlim=(-0.5, 2.5))
-    axs[2].set_title('astrometric outer orbits', fontsize=7.5, color=INK, loc='left')
-    axs[2].legend(frameon=False, fontsize=6, loc='upper right')
+    axs[2].set_title('Orbital solutions', fontsize=7.5, color=INK, loc='left')
+    axs[2].legend(frameon=False, fontsize=6, loc='upper right', handletextpad=0.3, borderaxespad=0.2)
     for ax, lab in zip(axs, 'abc'):
         ax.text(-0.02, 1.08, f'({lab})', transform=ax.transAxes, fontsize=8, color=INK, fontweight='bold', ha='right')
     fig.tight_layout()
