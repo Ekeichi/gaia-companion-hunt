@@ -285,6 +285,9 @@ def graded(d, c, shift=0.0):
     fM = 1.0361e-7 * (1 - o.eccentricity.values ** 2) ** 1.5 * o.semi_amplitude_primary.values ** 3 * o.period.values
     d['M_EB_sin3i'] = np.where(spec, fM * (1 + A) ** 2, np.nan)
     d['M1_sin3i'] = A * d.M_EB_sin3i
+    a_eb = A.values * o.semi_major_axis.values / o.parallax.values     # au: inner pair's own orbit, from the photocentre orbit
+    d['a_EB_au'] = np.where(spec, np.nan, a_eb)
+    d['f_EB'] = d.a_EB_au ** 3 / (o.period.values / 365.25) ** 2           # = M3^3 / M_tot^2 (Msun), no sin i
     plausible = np.where(spec, d.M1_sin3i < 6, A.between(0.3, 3))
     d['grade'] = np.where(~plausible | (d.groups < 3), 'C', np.where((d.groups >= 4) & (d.cover >= 0.4) & (d.red < 3), 'A', 'B'))
     return d
@@ -311,6 +314,25 @@ def null(shifts=(0.0, 0.25, 0.75)):
             print(f'shift {f:.2f} {kind:13s} fitted {n:5d}  strong {len(gk):4d}  grade A {(gk.grade == "A").sum():3d}  B {(gk.grade == "B").sum():3d}')
 
 
+def dr3_params(ids):
+    """Gaia DR3 Teff (GSP-Phot, ESP-HS), G, BP-RP and parallax of the given sources (cached)."""
+    import io
+    import urllib.parse
+    f = OUT / 'dr3_params.csv'
+    have = pd.read_csv(f) if f.exists() else pd.DataFrame(columns=['source_id'])
+    todo = [s for s in ids if s not in set(have.source_id)]
+    for i in range(0, len(todo), 160):
+        q = ('SELECT a.source_id, a.teff_gspphot, a.teff_esphs, a.spectraltype_esphs, g.phot_g_mean_mag, g.bp_rp, g.parallax '
+             'FROM gaiadr3.gaia_source AS g LEFT JOIN gaiadr3.astrophysical_parameters AS a USING (source_id) '
+             f'WHERE g.source_id IN ({",".join(map(str, todo[i:i + 160]))})')
+        body = urllib.parse.urlencode(dict(REQUEST='doQuery', LANG='ADQL', FORMAT='csv', QUERY=q)).encode()
+        import urllib.request
+        txt = urllib.request.urlopen('https://gea.esac.esa.int/tap-server/tap/sync', body, timeout=300).read().decode()
+        have = pd.concat([have, pd.read_csv(io.StringIO(txt))])
+    have.to_csv(f, index=False)
+    return have[have.source_id.isin(set(ids))].rename(columns={'parallax': 'parallax_dr3'})
+
+
 def catalog(workers=6):
     """Grade every fitted source, keep the confirmed triples, cross-match them with known catalogues.
     -> data/nss/triples/catalog.csv (one row per confirmed triple)."""
@@ -324,6 +346,8 @@ def catalog(workers=6):
     c = pd.read_csv(OUT / 'candidates.csv').set_index('source_id')
     d = graded(pd.DataFrame(rows.values()), c)
     d[['ra', 'dec']] = c.loc[d.source_id, ['ra', 'dec']].values
+    d = d.merge(dr3_params(d.source_id), on='source_id', how='left')
+    d['oba'] = (d.teff_gspphot >= 7500) | (d.teff_esphs >= 7500)   # the Teff cut of the Gaia DR4 OBA triple candidates
 
     def cone(row):
         out = {'source_id': row.source_id}
