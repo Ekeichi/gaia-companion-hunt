@@ -34,7 +34,7 @@ def examples():
     systems at that median."""
     pub = pd.read_csv(HERE / 'triples_catalog.csv').set_index('gaia_dr4_source_id')
     a = ab.set_index('source_id').join(pub[['fap']])
-    best = list(a[(a.grade == 'A') & a.robust].sort_values('fap').index[:2])
+    best = list(a[(a.grade == 'A') & a.robust].sort_values(['fap', 'dq'], ascending=[True, False]).index[:2])   # ties: largest dq
     gA = a[(a.grade == 'A') & ~a.index.isin(best)].sort_values('dq')
     medA = list(gA.index[len(gA) // 2: len(gA) // 2 + 2])
     gB = a[(a.grade == 'B') & (a.groups == 3)].sort_values('dq')
@@ -53,8 +53,9 @@ def examples():
             ax.errorbar(t, (y - p[0] - p[1] * (t - t.mean())) * 1440, tm.err * 1440, fmt='o', ms=3.5, color=INK, mfc='white',
                         mew=1, elinewidth=0.8)
             kind = 'spec.' if r.solution_type in SPEC else 'astr.'
+            fp = '<0.001' if a.loc[sid].fap < 0.001 else f'{a.loc[sid].fap:.3f}'
             ax.set_title(f'{label}: {sid} ({kind})\n$P_{{\\rm in}}$ = {r.P_in:.3f} d, $P_{{\\rm out}}$ = {r.period:.0f} d, '
-                         f'FAP = {a.loc[sid].fap:.3f}', fontsize=7, color=INK, loc='left')
+                         f'FAP = {fp}', fontsize=7, color=INK, loc='left')
             ax.set_ylabel('delay (min)')
     for ax in axs[-1]:
         ax.set_xlabel('BJD $-$ 2457000')
@@ -99,7 +100,7 @@ def detection():
 def periods():
     """Inner versus outer period: all candidates sent to TESS, and the graded detections."""
     fig, ax = plt.subplots(figsize=(3.5, 3.2))
-    ax.scatter(cand.P_in, cand.period, s=1, color=GREY, lw=0, label='candidates', rasterized=True)
+    ax.scatter(cand.P_in, cand.period, s=1, color=GREY, lw=0, label='pairings', rasterized=True)
     for g, mk in (('B', 'o'), ('A', 'o')):
         s = ab[ab.grade == g]
         ax.scatter(s.P_in, s.P_out, s=9, marker=mk, facecolor='white' if g == 'B' else BLUE, edgecolor=BLUE, lw=0.7,
@@ -169,6 +170,8 @@ def inclination():
     axs[2].set(xlabel=r'$P_{\rm out}/P_{\rm in}$', ylabel=r'fraction with $|\cos i_{\rm out}|<0.1$', ylim=(0, 0.4), xlim=(-0.5, 2.5))
     axs[2].set_title('astrometric outer orbits', fontsize=7.5, color=INK, loc='left')
     axs[2].legend(frameon=False, fontsize=6, loc='upper right')
+    for ax, lab in zip(axs, 'abc'):
+        ax.text(-0.02, 1.08, f'({lab})', transform=ax.transAxes, fontsize=8, color=INK, fontweight='bold', ha='right')
     fig.tight_layout()
     save(fig, 'fig_inclination')
 

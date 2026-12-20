@@ -11,12 +11,14 @@ published by ESA.
   predicted by the Gaia orbit, which gives dynamical masses (1.98 ± 0.15 and 2.29 ± 0.08 M☉).
   Dossier and RNAAS note: [`step4_nss/dossiers/3340706106353944576/`](step4_nss/dossiers/3340706106353944576/);
   preprint: [doi:10.5281/zenodo.25422486](https://doi.org/10.5281/zenodo.25422486).
-- **426 hierarchical triples confirmed by eclipse timing.** Every eclipsing binary with a much longer
-  Gaia DR4 orbit (16,741 pairings) was tested in TESS for the light-travel delay that its own Gaia orbit
-  predicts. 426 pass (166 grade A, 260 grade B, about 9 % false alarms measured with phase-shifted
-  orbits); 401 are not in catalogues of multiple stars. Outer orbits around eclipsing binaries are
-  also strongly concentrated towards edge-on, a sign of orbital alignment. Paper, catalogue and
-  figures: [`step4_nss/triples_paper/`](step4_nss/triples_paper/); pipeline: `step4_nss/triples.py`.
+- **Hierarchical triples among Gaia DR4 eclipsing binaries, from TESS eclipse timing.** Every eclipsing binary with a
+  much longer Gaia DR4 orbit (16,741 pairings) was tested for the light-travel delay that its own Gaia orbit predicts,
+  with all elements fixed. 426 systems pass (at most 10 % false alarms, measured with wrong orbits); 153 form a
+  validated tier (robust and orbit-specific, about 1 % false alarms). A threshold-free rank test shows that at least
+  29 % of all fitted systems (about 1,300) carry the predicted delay curve. For three Kepler triples, the DR4 orbit and
+  the TESS amplitude predict the delays Kepler measured a decade earlier. Outer orbits around eclipsing binaries are
+  also preferentially edge-on, most strongly in compact systems, which points to low mutual inclinations.
+  Paper, catalogue and figures: [`step4_nss/triples_paper/`](step4_nss/triples_paper/); pipeline: `step4_nss/triples.py`.
 - **Pre-registered search** of 15,067 stars: 1048 candidates above the frozen threshold, 188 without
   a flag, 179 that pass the vetting tests. None has an orbit in Gaia DR4; 17 have one in DR3, 16 of
   them at the same period. That leaves 162 orbits absent from the Gaia catalogues, to be treated as
@@ -118,7 +120,9 @@ step4_nss/
   shortlist.py, photocentre.py
   triples.py         triple search: select, TESS timing, light-travel fit, null test, catalogue
   triples_results/   catalogue and eclipse times of the 475 timing detections
-  triples_paper/     paper (paper.tex), stats.py (every number), figs.py, triples_catalog.csv
+  triples_paper/     paper (paper.tex, numbers.tex written by stats.py), stats.py (every number, table and
+                     public file, including the Gaia archive queries), figs.py, triples_catalog.csv,
+                     ltte_all_fits.csv, timing_all.csv.gz
   dossiers/          one folder per system studied in detail
 ```
 

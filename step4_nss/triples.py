@@ -53,11 +53,38 @@ VARI_SQL = ("SELECT v.source_id, v.frequency, v.global_ranking, n.solution_type,
             "WHERE n.solution_type IN ('Orbital','OrbitalAlternative','AstroSpectroSB1','SB1') AND n.period * v.frequency > 5")
 
 
+def tap_async(query, out, tries=60):
+    """Run an ADQL query as an asynchronous job of the Gaia archive (no row limit) and save the CSV result to out."""
+    import time
+    import urllib.parse
+    import urllib.request
+    base = 'https://gea.esac.esa.int/tap-server/tap/async'
+    for _ in range(tries):                    # the archive is often overloaded right after a release
+        try:
+            body = urllib.parse.urlencode(dict(REQUEST='doQuery', LANG='ADQL', FORMAT='csv', PHASE='RUN', MAXREC=5000000,
+                                               QUERY=query)).encode()
+            job = urllib.request.urlopen(urllib.request.Request(base, body), timeout=120).geturl()
+            for _ in range(1440):
+                phase = urllib.request.urlopen(job + '/phase', timeout=60).read().decode().strip()
+                if phase in ('COMPLETED', 'ERROR', 'ABORTED'):
+                    break
+                time.sleep(10)
+            if phase == 'COMPLETED':
+                Path(out).write_bytes(urllib.request.urlopen(job + '/results/result', timeout=900).read())
+                return out
+        except Exception as exc:
+            print('Gaia archive not answering, retrying:', str(exc)[:120], flush=True)
+        time.sleep(120)
+    raise RuntimeError('Gaia archive query failed')
+
+
 def select():
     o = orbits()
     eb = o[o.solution_type.str.startswith('Eclipsing')][['source_id', 'period']].rename(columns={'period': 'P_in'})
     out = o[o.solution_type.isin(OUTER)].sort_values('significance', ascending=False).drop_duplicates('source_id')
     eb = eb.drop_duplicates('source_id').assign(route='nss_eb')
+    if not (OUT / 'vari_orbit.csv').exists():
+        tap_async(VARI_SQL, OUT / 'vari_orbit.csv')
     v = pd.read_csv(OUT / 'vari_orbit.csv')                     # Gaia vari_eclipsing_binary x NSS orbits (see VARI_SQL)
     v = v.drop_duplicates('source_id').assign(P_in=1 / v.frequency, route='vari_eb')[['source_id', 'P_in', 'route']]
     eb = pd.concat([eb, v[~v.source_id.isin(eb.source_id)]])
@@ -318,6 +345,7 @@ def graded(d, c, shift=0.0, series=None):
     d['a_EB_au'] = np.where(spec, np.nan, a_eb)
     d['f_EB'] = d.a_EB_au ** 3 / (o.period.values / 365.25) ** 2           # = M3^3 / M_tot^2 (Msun), no sin i
     plausible = np.where(spec, d.M1_sin3i < 6, A.between(0.3, 3))
+    d['plausible'] = plausible
     d['grade'] = np.where(~plausible | (d.groups < 3), 'C', np.where((d.groups >= 4) & (d.cover >= 0.4) & (d.red < 3), 'A', 'B'))
     return d
 
