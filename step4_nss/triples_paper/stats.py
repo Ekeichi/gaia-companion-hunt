@@ -30,6 +30,11 @@ def load():
         r = json.loads(line)
         res[r['source_id']] = r
     cat = pd.read_csv(T.OUT / 'catalog.csv')                          # written by triples.py catalog
+    cat = cat.merge(pd.read_csv(HERE / 'prior_art.csv').drop(columns='tic').rename(columns={'gaia_dr4_source_id': 'source_id'}),
+                    on='source_id', how='left', validate='1:1')       # written by prior_art.py
+    cat['known_triple'] |= cat.MSC2026 | cat.Mitnyan24 | cat.Borkovits26
+    cat['dr4_timing'] = cat.Badul26 | cat.Roberts26 | cat.Islam26 | cat.Taubenheim26 | cat.Skydex.notna()
+    cat['first_report'] = ~(cat.known_triple | cat.dr4_timing | cat.Doos26 | cat.SIMBAD_hint.notna())
     cat.to_csv(HERE.parent / 'triples_results' / 'catalog.csv', index=False)   # released copy, read by figs.py
     f = HERE.parent / 'triples_results' / 'dr4_params.csv'
     if not f.exists():
@@ -707,7 +712,12 @@ def main():
     n['xmatch_AB'] = {k: int((ab[k] == True).sum()) for k in T.CATS}  # noqa: E712
     n['xmatch_AB_tess_union'] = int(((ab.Prsa22 == True) | (ab.Kostov25 == True)).sum())  # noqa: E712
     n['known_AB'] = int(ab.known_triple.sum())
-    new = ab[~ab.known_triple]
+    new = ab[ab.first_report]
+    late = ab[~ab.known_triple]
+    n['prior'] = {'dr4_timing': int(late.dr4_timing.sum()), 'doos_only': int((late.Doos26 & ~late.dr4_timing).sum()),
+                  'hint_only': int((late.SIMBAD_hint.notna() & ~late.dr4_timing & ~late.Doos26).sum()),
+                  'new_tested': int(new.Roberts26_A_ratio.notna().sum()), 'new_followup': int(new.Roberts26_followup.sum()),
+                  **{k: int(ab[k].sum()) for k in ('Roberts26', 'Islam26', 'Doos26', 'Badul26')}}
     n['new_AB'] = len(new)
     n['new_A'] = int((new.grade == 'A').sum())
     n['new_B'] = int((new.grade == 'B').sum())
@@ -780,7 +790,11 @@ def main():
     ab = ab.merge(cat[['source_id', 'dyn_ratio', 'sigma_phase', 'fap', 'scaled_ok', 'validated']], on='source_id')
     val = ab[ab.validated]
     n.update({'val': len(val), 'val_A': int((val.grade == 'A').sum()), 'val_spec': int(val.solution_type.isin(SPEC).sum()),
-              'val_new': int((~val.known_triple).sum()), 'supported': n['AB'] - len(val)})
+              'val_new': int(val.first_report.sum()), 'supported': n['AB'] - len(val)})
+    for k, d in (('all', ab), ('val', val)):                          # same Gaia orbit, independent reduction of TESS
+        x = d.Roberts26_A_ratio.dropna()
+        n[f'roberts_{k}'] = {'n': len(x), 'same_sign': int((x > 0).sum()), 'within_30pct': int((x.sub(1).abs() < 0.3).sum()),
+                             'median': round(float(x.median()), 3)}
     n['fa_validated'] = round(n['fa_validated_count'] / max(len(val), 1), 3)
     n['fap_ge_005'] = int((ab.fap >= 0.05).sum())
     n['Alt1_fap_med'] = round(float(ab[(~ab.solution_type.isin(SPEC)) & (ab.A.abs() < 1)].fap.median()), 3)
@@ -841,9 +855,13 @@ def public(cat, cc, fit, series):
         'p_wo': cat.fap.round(4), 'scaled_dchi2_ok': cat.scaled_ok, 'dyn_ratio': cat.dyn_ratio.round(3),
         'sigma_phase': cat.sigma_phase.round(3),
         'M_EB_sin3i': cat.M_EB_sin3i.round(3), 'M3_sin3i': cat.M1_sin3i.round(3), 'a_EB_au': cat.a_EB_au.round(3),
-        'f_EB': cat.f_EB.round(4), 'known_multiple': cat.known_triple, 'oba_teff': cat.oba})
+        'f_EB': cat.f_EB.round(4), 'known_multiple': cat.known_triple, 'oba_teff': cat.oba,
+        'first_report': cat.first_report})
     for k in T.CATS:
         p[f'in_{k}'] = cat[k]
+    for k in ('MSC2026', 'Mitnyan24', 'Borkovits26', 'Badul26', 'Roberts26', 'Islam26', 'Taubenheim26', 'Doos26', 'Skydex',
+              'SIMBAD_hint', 'Roberts26_followup', 'Roberts26_A_ratio'):
+        p[k] = cat[k]
     p.sort_values(['grade', 'gaia_dr4_source_id']).to_csv(HERE / 'triples_catalog.csv', index=False)
     allfit = fit.merge(cc[['ra', 'dec', 'period', 'eccentricity', 'inclination', 'arg_periastron', 't_periastron', 'a1sini_au']].reset_index(),
                        on='source_id', how='left')
@@ -971,6 +989,11 @@ def latex(n):
         'Nnewspec': k(n['new_spec']), 'Nnewoba': k(n['new_oba']), 'NVSX': k(n['xmatch_AB']['VSX']),
         'NTESScat': k(n['xmatch_AB_tess_union']), 'NMSC': k(n['xmatch_AB']['MSC']), 'NCz': k(n['xmatch_AB']['Czavalinga23']),
         'NSBnine': k(n['xmatch_AB']['SB9']), 'NWDS': k(n['xmatch_AB']['WDS']), 'NBork': k(n['xmatch_AB']['Borkovits16']),
+        'NpriorDR': k(n['prior']['dr4_timing']), 'NpriorDoos': k(n['prior']['doos_only']), 'NpriorHint': k(n['prior']['hint_only']),
+        'NnewT': k(n['prior']['new_tested']), 'NnewF': k(n['prior']['new_followup']),
+        'Nrob': k(n['prior']['Roberts26']), 'Nisl': k(n['prior']['Islam26']), 'Ndoos': k(n['prior']['Doos26']),
+        'NrobT': k(n['roberts_all']['n']), 'NrobSign': k(n['roberts_all']['same_sign']), 'NrobIn': k(n['roberts_all']['within_30pct']),
+        'robMed': f"{n['roberts_all']['median']:.2f}", 'NrobVT': k(n['roberts_val']['n']), 'NrobVIn': k(n['roberts_val']['within_30pct']),
         'NASBab': k(n['n_astrospectro_AB']), 'NAneg': k(n['A_astro_neg']), 'NApos': k(n['AB_astro'] - n['A_astro_neg']),
         'NAltone': k(n['absA_astro_lt1']), 'faintlow': pct(n['Mtot_faintpair_lt1']),
         'Aspecmin': f"{n['A_spec_minmax'][0]:.2f}", 'Aspecmax': f"{n['A_spec_minmax'][1]:.2f}",
@@ -1101,7 +1124,7 @@ def latex(n):
     m['ampPab'] = (f"{m['ampPa']}\\% in both bins" if m['ampPa'] == m['ampPb'] else f"{m['ampPa']}\\% and {m['ampPb']}\\% in the same bins")
     abp = pub[pub.grade.isin(['A', 'B'])]
     m['Gbright'] = f"{abp.G_dr4.min():.1f}"; m['Gbrightid'] = str(abp.G_dr4.idxmin())
-    new_ = abp[~abp.known_multiple]
+    new_ = abp[abp.first_report]
     assert abp.loc[abp.G_dr4.idxmin(), 'known_multiple'] and new_.G_dr4.idxmin() == 3186122738649706240, 'brightest-system sentence'
     fapf = lambda v: '<0.001' if v < 0.001 else f'{v:.3f}'  # noqa: E731
     m['fapKICeight'] = f"{pub.loc[2076013163123350656, 'p_wo']:.2f}"                    # KIC 8192840, confirmed by Kepler

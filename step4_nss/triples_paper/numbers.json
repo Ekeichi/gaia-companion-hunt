@@ -65,13 +65,24 @@
   "Kostov22": 0
  },
  "xmatch_AB_tess_union": 47,
- "known_AB": 29,
- "new_AB": 397,
- "new_A": 149,
- "new_B": 248,
- "new_robust": 252,
- "new_spec": 29,
- "new_oba": 121,
+ "known_AB": 32,
+ "prior": {
+  "dr4_timing": 110,
+  "doos_only": 12,
+  "hint_only": 9,
+  "new_tested": 61,
+  "new_followup": 13,
+  "Roberts26": 94,
+  "Islam26": 36,
+  "Doos26": 23,
+  "Badul26": 10
+ },
+ "new_AB": 263,
+ "new_A": 106,
+ "new_B": 157,
+ "new_robust": 169,
+ "new_spec": 10,
+ "new_oba": 81,
  "AB_no_dr3": 11,
  "P_in_q": [
   0.364,
@@ -502,8 +513,20 @@
  "val": 153,
  "val_A": 67,
  "val_spec": 16,
- "val_new": 137,
+ "val_new": 84,
  "supported": 273,
+ "roberts_all": {
+  "n": 176,
+  "same_sign": 173,
+  "within_30pct": 148,
+  "median": 0.995
+ },
+ "roberts_val": {
+  "n": 77,
+  "same_sign": 76,
+  "within_30pct": 67,
+  "median": 0.998
+ },
  "fa_validated": 0.014,
  "fap_ge_005": 109,
  "Alt1_fap_med": 0.025,
